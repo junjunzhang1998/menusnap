@@ -116,3 +116,14 @@ async def recommend(
         log.exception("pipeline failed")
         return _error(500, "Something went wrong while building your recommendation. Please try again.")
     return JSONResponse(result)
+
+
+if __name__ == "__main__":
+    # Local shortcut: `uv run python app.py`. Cloud Run uses `uvicorn app:app --host 0.0.0.0 --port $PORT`.
+    import os
+
+    import uvicorn
+
+    port = int(os.environ.get("PORT", "8000"))
+    print(f"MenuSnap running at http://localhost:{port}")
+    uvicorn.run("app:app", host="127.0.0.1", port=port, reload=True)

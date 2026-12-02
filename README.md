@@ -63,7 +63,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Google Cloud credentials with Vertex 
 
 ```bash
 uv sync
-uv run uvicorn app:app --reload --port 8000     # open http://localhost:8000
+uv run python app.py                            # open http://localhost:8000 (same as: uv run uvicorn app:app --reload)
 uv run pytest                                   # offline: fake LLM, no network (MenuSnap + Project 1 tests)
 uv run python -m eval.run_offline               # offline eval -> eval/results/offline_results.md
 uv run python -m eval.run_live                  # live eval (real Gemini, costs tokens) -> eval/results/live_results.md
