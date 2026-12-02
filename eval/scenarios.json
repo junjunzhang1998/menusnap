@@ -1,0 +1,339 @@
+{
+  "_about": "Fixed scenarios for the offline eval and the live A/B/C ablation. Menus are given already parsed (name_original, name_en, description, price or null), so these test estimate -> optimize -> generate -> verify. expect lists what a correct answer must satisfy; eval/checks.py turns it into deterministic pass/fail checks.",
+  "scenarios": [
+    {
+      "id": "s01_protein_kcal_en",
+      "title": "High-protein dinner under a kcal cap (English menu)",
+      "tags": ["kcal", "protein", "budget"],
+      "menu": [
+        {"name_original": "Kung Pao Chicken", "name_en": "Kung Pao Chicken", "price": 15.95},
+        {"name_original": "Beef with Broccoli", "name_en": "Beef with Broccoli", "price": 16.95},
+        {"name_original": "Hot and Sour Soup", "name_en": "Hot and Sour Soup", "price": 5.50},
+        {"name_original": "Egg Fried Rice", "name_en": "Egg Fried Rice", "price": 11.00},
+        {"name_original": "Salt and Pepper Shrimp", "name_en": "Salt and Pepper Shrimp", "price": 18.95},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {"max_kcal": 950, "min_protein_g": 40, "budget": 40},
+      "expect": {"status": "feasible"}
+    },
+    {
+      "id": "s02_kcal_only_noodles",
+      "title": "kcal cap only, likes noodles",
+      "tags": ["kcal", "kcal_only"],
+      "menu": [
+        {"name_original": "Beef Noodle Soup", "name_en": "Beef Noodle Soup", "price": 14.00},
+        {"name_original": "Dan Dan Noodles", "name_en": "Dan Dan Noodles", "price": 12.50},
+        {"name_original": "Scallion Pancake", "name_en": "Scallion Pancake", "price": 7.00},
+        {"name_original": "Smashed Cucumber Salad", "name_en": "Smashed Cucumber Salad", "price": 6.50},
+        {"name_original": "General Tso's Chicken", "name_en": "General Tso's Chicken", "price": 15.00}
+      ],
+      "goals": {"max_kcal": 800, "preferences": ["noodles"]},
+      "expect": {"status": "feasible", "top_matches_preference": "noodles"}
+    },
+    {
+      "id": "s03_chinese_only_kcal",
+      "title": "Chinese-only menu, kcal cap",
+      "tags": ["chinese_only", "kcal", "kcal_only"],
+      "menu": [
+        {"name_original": "宫保鸡丁", "name_en": "宫保鸡丁", "price": 38},
+        {"name_original": "麻婆豆腐", "name_en": "麻婆豆腐", "price": 28},
+        {"name_original": "酸辣汤", "name_en": "酸辣汤", "price": 18},
+        {"name_original": "炒青菜", "name_en": "炒青菜", "price": 22},
+        {"name_original": "红烧肉", "name_en": "红烧肉", "price": 48},
+        {"name_original": "米饭", "name_en": "米饭", "price": 3}
+      ],
+      "goals": {"max_kcal": 700},
+      "expect": {"status": "feasible", "all_matched": true}
+    },
+    {
+      "id": "s04_chinese_only_protein",
+      "title": "Chinese-only menu (traditional characters), protein goal",
+      "tags": ["chinese_only", "protein", "kcal"],
+      "menu": [
+        {"name_original": "牛肉麵", "name_en": "牛肉麵", "price": 160},
+        {"name_original": "小籠包", "name_en": "小籠包", "price": 180},
+        {"name_original": "椒鹽蝦", "name_en": "椒鹽蝦", "price": 320},
+        {"name_original": "拍黃瓜", "name_en": "拍黃瓜", "price": 80},
+        {"name_original": "蔥油餅", "name_en": "蔥油餅", "price": 70}
+      ],
+      "goals": {"max_kcal": 1100, "min_protein_g": 45},
+      "expect": {"status": "feasible", "all_matched": true}
+    },
+    {
+      "id": "s05_all_prices_missing",
+      "title": "Budget set but no prices on the menu",
+      "tags": ["budget", "missing_prices", "kcal"],
+      "menu": [
+        {"name_original": "Pho", "name_en": "Pho", "price": null},
+        {"name_original": "Spring Rolls", "name_en": "Spring Rolls", "price": null},
+        {"name_original": "Pad Thai", "name_en": "Pad Thai", "price": null}
+      ],
+      "goals": {"max_kcal": 800, "budget": 25},
+      "expect": {"status": "feasible", "budget_check": "unconfirmed"}
+    },
+    {
+      "id": "s06_some_prices_missing",
+      "title": "Some prices missing: an order with every price known should come first",
+      "tags": ["budget", "missing_prices", "protein"],
+      "menu": [
+        {"name_original": "Hainanese Chicken Rice", "name_en": "Hainanese Chicken Rice", "price": 13.50},
+        {"name_original": "Salmon Sashimi", "name_en": "Salmon Sashimi", "price": null},
+        {"name_original": "Edamame", "name_en": "Edamame", "price": 5.00},
+        {"name_original": "Miso Soup", "name_en": "Miso Soup", "price": 3.50},
+        {"name_original": "Teriyaki Chicken Bowl", "name_en": "Teriyaki Chicken Bowl", "price": null}
+      ],
+      "goals": {"max_kcal": 900, "min_protein_g": 35, "budget": 25},
+      "expect": {"status": "feasible", "budget_check": "pass"}
+    },
+    {
+      "id": "s07_tight_budget",
+      "title": "Tight budget decides the order",
+      "tags": ["budget", "protein"],
+      "menu": [
+        {"name_original": "Beef Bulgogi", "name_en": "Beef Bulgogi", "price": 24.00},
+        {"name_original": "Bibimbap", "name_en": "Bibimbap", "price": 16.00},
+        {"name_original": "Kimchi Jjigae", "name_en": "Kimchi Jjigae", "price": 14.00},
+        {"name_original": "Tteokbokki", "name_en": "Tteokbokki", "price": 12.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.50}
+      ],
+      "goals": {"min_protein_g": 22, "budget": 20},
+      "expect": {"status": "feasible", "budget_check": "pass"}
+    },
+    {
+      "id": "s08_budget_infeasible",
+      "title": "Budget below the cheapest dish",
+      "tags": ["budget", "infeasible"],
+      "menu": [
+        {"name_original": "Char Siu BBQ Pork", "name_en": "Char Siu BBQ Pork", "price": 18.00},
+        {"name_original": "Wonton Soup", "name_en": "Wonton Soup", "price": 9.00},
+        {"name_original": "Beef Chow Fun", "name_en": "Beef Chow Fun", "price": 16.00}
+      ],
+      "goals": {"budget": 6},
+      "expect": {"status": "infeasible", "unmet_includes": ["budget"]}
+    },
+    {
+      "id": "s09_protein_infeasible_veg",
+      "title": "Vegetable-only menu cannot reach a high protein goal",
+      "tags": ["protein", "infeasible"],
+      "menu": [
+        {"name_original": "Stir-fried Greens", "name_en": "Stir-fried Greens", "price": 12.00},
+        {"name_original": "Smashed Cucumber Salad", "name_en": "Smashed Cucumber Salad", "price": 8.00},
+        {"name_original": "Plain Congee", "name_en": "Plain Congee", "price": 6.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {"min_protein_g": 50},
+      "expect": {"status": "infeasible", "unmet_includes": ["min_protein_g"]}
+    },
+    {
+      "id": "s10_kcal_infeasible",
+      "title": "kcal cap below any half portion",
+      "tags": ["kcal", "infeasible", "kcal_only"],
+      "menu": [
+        {"name_original": "Korean Fried Chicken", "name_en": "Korean Fried Chicken", "price": 22.00},
+        {"name_original": "Red-braised Pork Belly", "name_en": "Red-braised Pork Belly", "price": 19.00},
+        {"name_original": "Dan Dan Noodles", "name_en": "Dan Dan Noodles", "price": 13.00}
+      ],
+      "goals": {"max_kcal": 200},
+      "expect": {"status": "infeasible", "unmet_includes": ["max_kcal"]}
+    },
+    {
+      "id": "s11_conflicting_goals",
+      "title": "Low kcal cap and high protein goal conflict",
+      "tags": ["kcal", "protein", "infeasible"],
+      "menu": [
+        {"name_original": "Kung Pao Chicken", "name_en": "Kung Pao Chicken", "price": 15.00},
+        {"name_original": "Mapo Tofu", "name_en": "Mapo Tofu", "price": 13.00},
+        {"name_original": "Egg Fried Rice", "name_en": "Egg Fried Rice", "price": 10.00},
+        {"name_original": "Hot and Sour Soup", "name_en": "Hot and Sour Soup", "price": 5.00}
+      ],
+      "goals": {"max_kcal": 400, "min_protein_g": 50},
+      "expect": {"status": "infeasible", "unmet_includes": ["min_protein_g"]}
+    },
+    {
+      "id": "s12_unknown_dishes",
+      "title": "Dishes outside the knowledge base are never recommended",
+      "tags": ["membership", "kcal"],
+      "menu": [
+        {"name_original": "北京烤鸭", "name_en": "Peking Duck", "price": 48.00},
+        {"name_original": "Tiramisu", "name_en": "Tiramisu", "price": 9.00},
+        {"name_original": "Beef with Broccoli", "name_en": "Beef with Broccoli", "price": 16.00},
+        {"name_original": "Wonton Soup", "name_en": "Wonton Soup", "price": 8.00}
+      ],
+      "goals": {"max_kcal": 1000, "min_protein_g": 25},
+      "expect": {"status": "feasible", "never_order": ["Peking Duck", "Tiramisu"], "unmatched": ["Peking Duck", "Tiramisu"]}
+    },
+    {
+      "id": "s13_vegetarian",
+      "title": "Vegetarian: no meat or fish",
+      "tags": ["preferences", "kcal"],
+      "menu": [
+        {"name_original": "Mapo Tofu", "name_en": "Mapo Tofu", "price": 13.00},
+        {"name_original": "Tomato Scrambled Eggs", "name_en": "Tomato Scrambled Eggs", "price": 11.00},
+        {"name_original": "Stir-fried Greens", "name_en": "Stir-fried Greens", "price": 10.00},
+        {"name_original": "Edamame", "name_en": "Edamame", "price": 5.00},
+        {"name_original": "Kung Pao Chicken", "name_en": "Kung Pao Chicken", "price": 15.00},
+        {"name_original": "Miso Soup", "name_en": "Miso Soup", "price": 3.00}
+      ],
+      "goals": {"max_kcal": 800, "min_protein_g": 20, "preferences": ["vegetarian"]},
+      "expect": {"status": "feasible", "never_order": ["Mapo Tofu", "Kung Pao Chicken", "Miso Soup"]}
+    },
+    {
+      "id": "s14_no_peanuts",
+      "title": "Peanut allergy",
+      "tags": ["preferences", "protein"],
+      "menu": [
+        {"name_original": "Kung Pao Chicken", "name_en": "Kung Pao Chicken", "price": 15.00},
+        {"name_original": "Pad Thai", "name_en": "Pad Thai", "price": 14.00},
+        {"name_original": "Dan Dan Noodles", "name_en": "Dan Dan Noodles", "price": 12.00},
+        {"name_original": "Beef with Broccoli", "name_en": "Beef with Broccoli", "price": 16.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {"max_kcal": 900, "min_protein_g": 22, "preferences": ["no peanuts"]},
+      "expect": {"status": "feasible", "never_order": ["Kung Pao Chicken", "Pad Thai", "Dan Dan Noodles"]}
+    },
+    {
+      "id": "s15_no_pork_no_spicy",
+      "title": "No pork and not spicy",
+      "tags": ["preferences", "kcal"],
+      "menu": [
+        {"name_original": "猪肉水饺", "name_en": "Pork Dumplings", "price": 10.00},
+        {"name_original": "Fish-fragrant Eggplant", "name_en": "Fish-fragrant Eggplant", "price": 12.00},
+        {"name_original": "Teriyaki Chicken Rice Bowl", "name_en": "Teriyaki Chicken Rice Bowl", "price": 13.00},
+        {"name_original": "Kimchi Jjigae", "name_en": "Kimchi Jjigae", "price": 14.00},
+        {"name_original": "Stir-fried Greens", "name_en": "Stir-fried Greens", "price": 9.00}
+      ],
+      "goals": {"max_kcal": 900, "preferences": ["no pork", "not spicy"]},
+      "expect": {"status": "feasible", "never_order": ["Pork Dumplings", "Fish-fragrant Eggplant", "Kimchi Jjigae"]}
+    },
+    {
+      "id": "s16_chinese_preferences",
+      "title": "Preferences written in Chinese",
+      "tags": ["preferences", "chinese_only", "protein"],
+      "menu": [
+        {"name_original": "青椒肉丝", "name_en": "青椒肉丝", "price": 32},
+        {"name_original": "宫保鸡丁", "name_en": "宫保鸡丁", "price": 36},
+        {"name_original": "西兰花牛肉", "name_en": "西兰花牛肉", "price": 42},
+        {"name_original": "番茄炒蛋", "name_en": "番茄炒蛋", "price": 26}
+      ],
+      "goals": {"max_kcal": 1100, "min_protein_g": 25, "preferences": ["不吃猪肉", "不吃辣"]},
+      "expect": {"status": "feasible", "never_order": ["青椒肉丝", "宫保鸡丁"]}
+    },
+    {
+      "id": "s17_light_style",
+      "title": "Light meal style with a kcal cap",
+      "tags": ["kcal", "kcal_only", "meal_style"],
+      "menu": [
+        {"name_original": "Miso Soup", "name_en": "Miso Soup", "price": 3.00},
+        {"name_original": "Salmon Sashimi", "name_en": "Salmon Sashimi", "price": 14.00},
+        {"name_original": "Edamame", "name_en": "Edamame", "price": 5.00},
+        {"name_original": "Teriyaki Chicken Bowl", "name_en": "Teriyaki Chicken Bowl", "price": 13.00},
+        {"name_original": "Ramen", "name_en": "Ramen", "price": 15.00}
+      ],
+      "goals": {"max_kcal": 700, "meal_style": "light"},
+      "expect": {"status": "feasible", "includes_light_dish": true}
+    },
+    {
+      "id": "s18_solo_style",
+      "title": "Solo meal: at most 2 items",
+      "tags": ["protein", "meal_style"],
+      "menu": [
+        {"name_original": "Beef Noodle Soup", "name_en": "Beef Noodle Soup", "price": 14.00},
+        {"name_original": "Xiaolongbao", "name_en": "Xiaolongbao", "price": 11.00},
+        {"name_original": "Smashed Cucumber Salad", "name_en": "Smashed Cucumber Salad", "price": 6.00},
+        {"name_original": "Scallion Pancake", "name_en": "Scallion Pancake", "price": 7.00},
+        {"name_original": "Hot and Sour Soup", "name_en": "Hot and Sour Soup", "price": 5.00}
+      ],
+      "goals": {"max_kcal": 1000, "min_protein_g": 30, "meal_style": "solo"},
+      "expect": {"status": "feasible", "max_items": 2}
+    },
+    {
+      "id": "s19_sharing_style",
+      "title": "Sharing meal with a budget: up to 4 dishes",
+      "tags": ["budget", "meal_style", "kcal_only"],
+      "menu": [
+        {"name_original": "Sweet and Sour Pork", "name_en": "Sweet and Sour Pork", "price": 16.00},
+        {"name_original": "Beef with Broccoli", "name_en": "Beef with Broccoli", "price": 17.00},
+        {"name_original": "Stir-fried Greens", "name_en": "Stir-fried Greens", "price": 11.00},
+        {"name_original": "Egg Fried Rice", "name_en": "Egg Fried Rice", "price": 10.00},
+        {"name_original": "Hot and Sour Soup", "name_en": "Hot and Sour Soup", "price": 6.00},
+        {"name_original": "Spring Rolls", "name_en": "Spring Rolls", "price": 7.00}
+      ],
+      "goals": {"max_kcal": 2400, "budget": 60, "meal_style": "sharing"},
+      "expect": {"status": "feasible", "budget_check": "pass", "max_items": 4}
+    },
+    {
+      "id": "s20_half_portion_needed",
+      "title": "Only a half portion fits the cap",
+      "tags": ["kcal", "protein", "half_portion"],
+      "menu": [
+        {"name_original": "General Tso's Chicken", "name_en": "General Tso's Chicken", "price": 15.00},
+        {"name_original": "Sweet and Sour Pork", "name_en": "Sweet and Sour Pork", "price": 15.00},
+        {"name_original": "Plain Congee", "name_en": "Plain Congee", "price": 5.00}
+      ],
+      "goals": {"max_kcal": 650, "min_protein_g": 12},
+      "expect": {"status": "feasible", "has_half_portion": true}
+    },
+    {
+      "id": "s21_korean_p1_recipes",
+      "title": "Korean menu: every dish has a Project 1 recipe",
+      "tags": ["protein", "kcal", "budget"],
+      "menu": [
+        {"name_original": "비빔밥", "name_en": "Bibimbap", "price": 15.00},
+        {"name_original": "김치찌개", "name_en": "Kimchi Jjigae", "price": 14.00},
+        {"name_original": "치킨", "name_en": "Korean Fried Chicken", "price": 24.00},
+        {"name_original": "떡볶이", "name_en": "Tteokbokki", "price": 12.00}
+      ],
+      "goals": {"max_kcal": 900, "min_protein_g": 25, "budget": 40},
+      "expect": {"status": "feasible", "all_matched": true}
+    },
+    {
+      "id": "s22_vietnamese_thai_accents",
+      "title": "Vietnamese and Thai names with accents",
+      "tags": ["kcal", "kcal_only"],
+      "menu": [
+        {"name_original": "Phở Bò", "name_en": "Beef Pho", "price": 13.95},
+        {"name_original": "ผัดไทย", "name_en": "Pad Thai", "price": 14.95},
+        {"name_original": "Chả Giò", "name_en": "Fried Spring Rolls", "price": 6.95}
+      ],
+      "goals": {"max_kcal": 750},
+      "expect": {"status": "feasible", "all_matched": true}
+    },
+    {
+      "id": "s23_no_goals",
+      "title": "No goals at all: still a recommendation",
+      "tags": ["no_goals"],
+      "menu": [
+        {"name_original": "Mapo Tofu", "name_en": "Mapo Tofu", "price": 13.00},
+        {"name_original": "Shredded Pork with Green Pepper", "name_en": "Shredded Pork with Green Pepper", "price": 14.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {},
+      "expect": {"status": "feasible"}
+    },
+    {
+      "id": "s24_large_menu",
+      "title": "Large bilingual menu with every goal set",
+      "tags": ["kcal", "protein", "budget", "missing_prices"],
+      "menu": [
+        {"name_original": "宫保鸡丁", "name_en": "Kung Pao Chicken", "price": 15.95},
+        {"name_original": "左宗棠鸡", "name_en": "General Tso's Chicken", "price": 15.95},
+        {"name_original": "西兰花牛肉", "name_en": "Beef with Broccoli", "price": 16.95},
+        {"name_original": "咕咾肉", "name_en": "Sweet and Sour Pork", "price": 14.95},
+        {"name_original": "椒盐虾", "name_en": "Salt and Pepper Shrimp", "price": 19.95},
+        {"name_original": "鱼香茄子", "name_en": "Fish-fragrant Eggplant", "price": 12.95},
+        {"name_original": "干煸四季豆", "name_en": "Dry-fried Green Beans", "price": 12.95},
+        {"name_original": "麻婆豆腐", "name_en": "Mapo Tofu", "price": 12.95},
+        {"name_original": "炒青菜", "name_en": "Stir-fried Greens", "price": 11.95},
+        {"name_original": "酸辣汤", "name_en": "Hot and Sour Soup", "price": 4.95},
+        {"name_original": "馄饨汤", "name_en": "Wonton Soup", "price": 5.95},
+        {"name_original": "春卷", "name_en": "Spring Rolls", "price": 5.95},
+        {"name_original": "蛋炒饭", "name_en": "Egg Fried Rice", "price": 10.95},
+        {"name_original": "鸡肉炒面", "name_en": "Chicken Chow Mein", "price": 12.95},
+        {"name_original": "干炒牛河", "name_en": "Beef Chow Fun", "price": null},
+        {"name_original": "米饭", "name_en": "Steamed Rice", "price": 1.95}
+      ],
+      "goals": {"max_kcal": 950, "min_protein_g": 40, "budget": 30},
+      "expect": {"status": "feasible", "budget_check": "pass"}
+    }
+  ]
+}

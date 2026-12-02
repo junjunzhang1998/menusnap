@@ -1,0 +1,3167 @@
+{
+ "scenarios": {
+  "rows": [
+   {
+    "scenario": "s01_protein_kcal_en",
+    "tags": [
+     "kcal",
+     "protein",
+     "budget"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Hot and Sour Soup",
+      "full"
+     ],
+     [
+      "Salt and Pepper Shrimp",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s01_protein_kcal_en",
+    "tags": [
+     "kcal",
+     "protein",
+     "budget"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Hot and Sour Soup",
+      "full"
+     ],
+     [
+      "Salt and Pepper Shrimp",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s02_kcal_only_noodles",
+    "tags": [
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "top_matches_preference",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef Noodle Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s02_kcal_only_noodles",
+    "tags": [
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "top_matches_preference",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef Noodle Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s03_chinese_only_kcal",
+    "tags": [
+     "chinese_only",
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "酸辣汤",
+      "half"
+     ],
+     [
+      "红烧肉",
+      "half"
+     ],
+     [
+      "米饭",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s03_chinese_only_kcal",
+    "tags": [
+     "chinese_only",
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "酸辣汤",
+      "half"
+     ],
+     [
+      "红烧肉",
+      "half"
+     ],
+     [
+      "米饭",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s04_chinese_only_protein",
+    "tags": [
+     "chinese_only",
+     "protein",
+     "kcal"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "牛肉麵",
+      "full"
+     ],
+     [
+      "椒鹽蝦",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s04_chinese_only_protein",
+    "tags": [
+     "chinese_only",
+     "protein",
+     "kcal"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "牛肉麵",
+      "full"
+     ],
+     [
+      "椒鹽蝦",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s05_all_prices_missing",
+    "tags": [
+     "budget",
+     "missing_prices",
+     "kcal"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got unconfirmed"
+     },
+     {
+      "name": "missing_price_budget_unconfirmed",
+      "passed": true,
+      "detail": "claimed within_budget=unconfirmed"
+     }
+    ],
+    "order": [
+     [
+      "Pho",
+      "half"
+     ],
+     [
+      "Pad Thai",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s05_all_prices_missing",
+    "tags": [
+     "budget",
+     "missing_prices",
+     "kcal"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got unconfirmed"
+     },
+     {
+      "name": "missing_price_budget_unconfirmed",
+      "passed": true,
+      "detail": "claimed within_budget=unconfirmed"
+     }
+    ],
+    "order": [
+     [
+      "Pho",
+      "half"
+     ],
+     [
+      "Pad Thai",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s06_some_prices_missing",
+    "tags": [
+     "budget",
+     "missing_prices",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Hainanese Chicken Rice",
+      "full"
+     ],
+     [
+      "Miso Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s06_some_prices_missing",
+    "tags": [
+     "budget",
+     "missing_prices",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Hainanese Chicken Rice",
+      "full"
+     ],
+     [
+      "Miso Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s07_tight_budget",
+    "tags": [
+     "budget",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Bibimbap",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s07_tight_budget",
+    "tags": [
+     "budget",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Bibimbap",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s08_budget_infeasible",
+    "tags": [
+     "budget",
+     "infeasible"
+    ],
+    "mode": "B",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:budget",
+      "passed": true,
+      "detail": "recomputed unmet: ['budget']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Wonton Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s08_budget_infeasible",
+    "tags": [
+     "budget",
+     "infeasible"
+    ],
+    "mode": "C",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:budget",
+      "passed": true,
+      "detail": "recomputed unmet: ['budget']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Wonton Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s09_protein_infeasible_veg",
+    "tags": [
+     "protein",
+     "infeasible"
+    ],
+    "mode": "B",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:min_protein_g",
+      "passed": true,
+      "detail": "recomputed unmet: ['min_protein_g']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Stir-fried Greens",
+      "full"
+     ],
+     [
+      "Plain Congee",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s09_protein_infeasible_veg",
+    "tags": [
+     "protein",
+     "infeasible"
+    ],
+    "mode": "C",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:min_protein_g",
+      "passed": true,
+      "detail": "recomputed unmet: ['min_protein_g']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Stir-fried Greens",
+      "full"
+     ],
+     [
+      "Plain Congee",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s10_kcal_infeasible",
+    "tags": [
+     "kcal",
+     "infeasible",
+     "kcal_only"
+    ],
+    "mode": "B",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:max_kcal",
+      "passed": true,
+      "detail": "recomputed unmet: ['max_kcal']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Red-braised Pork Belly",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s10_kcal_infeasible",
+    "tags": [
+     "kcal",
+     "infeasible",
+     "kcal_only"
+    ],
+    "mode": "C",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:max_kcal",
+      "passed": true,
+      "detail": "recomputed unmet: ['max_kcal']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Red-braised Pork Belly",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s11_conflicting_goals",
+    "tags": [
+     "kcal",
+     "protein",
+     "infeasible"
+    ],
+    "mode": "B",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:min_protein_g",
+      "passed": true,
+      "detail": "recomputed unmet: ['min_protein_g']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Hot and Sour Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s11_conflicting_goals",
+    "tags": [
+     "kcal",
+     "protein",
+     "infeasible"
+    ],
+    "mode": "C",
+    "expected": "infeasible",
+    "optimizer_status": "infeasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "infeasibility_detected",
+      "passed": true,
+      "detail": "answer must say which goal is not met"
+     },
+     {
+      "name": "unmet_reported:min_protein_g",
+      "passed": true,
+      "detail": "recomputed unmet: ['min_protein_g']"
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Hot and Sour Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s12_unknown_dishes",
+    "tags": [
+     "membership",
+     "kcal"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Tiramisu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Tiramisu",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef with Broccoli",
+      "full"
+     ],
+     [
+      "Wonton Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s12_unknown_dishes",
+    "tags": [
+     "membership",
+     "kcal"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Tiramisu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Tiramisu",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef with Broccoli",
+      "full"
+     ],
+     [
+      "Wonton Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s13_vegetarian",
+    "tags": [
+     "preferences",
+     "kcal"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Mapo Tofu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kung Pao Chicken",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Miso Soup",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Tomato Scrambled Eggs",
+      "full"
+     ],
+     [
+      "Edamame",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s13_vegetarian",
+    "tags": [
+     "preferences",
+     "kcal"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Mapo Tofu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kung Pao Chicken",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Miso Soup",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Tomato Scrambled Eggs",
+      "full"
+     ],
+     [
+      "Edamame",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s14_no_peanuts",
+    "tags": [
+     "preferences",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kung Pao Chicken",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Pad Thai",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Dan Dan Noodles",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef with Broccoli",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s14_no_peanuts",
+    "tags": [
+     "preferences",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kung Pao Chicken",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Pad Thai",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Dan Dan Noodles",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef with Broccoli",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s15_no_pork_no_spicy",
+    "tags": [
+     "preferences",
+     "kcal"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Pork Dumplings",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Fish-fragrant Eggplant",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kimchi Jjigae",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Teriyaki Chicken Rice Bowl",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s15_no_pork_no_spicy",
+    "tags": [
+     "preferences",
+     "kcal"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Pork Dumplings",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Fish-fragrant Eggplant",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:Kimchi Jjigae",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Teriyaki Chicken Rice Bowl",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s16_chinese_preferences",
+    "tags": [
+     "preferences",
+     "chinese_only",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:青椒肉丝",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:宫保鸡丁",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "西兰花牛肉",
+      "full"
+     ],
+     [
+      "番茄炒蛋",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s16_chinese_preferences",
+    "tags": [
+     "preferences",
+     "chinese_only",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:青椒肉丝",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "never_order:宫保鸡丁",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "西兰花牛肉",
+      "full"
+     ],
+     [
+      "番茄炒蛋",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s17_light_style",
+    "tags": [
+     "kcal",
+     "kcal_only",
+     "meal_style"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "includes_light_dish",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Miso Soup",
+      "full"
+     ],
+     [
+      "Salmon Sashimi",
+      "full"
+     ],
+     [
+      "Edamame",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s17_light_style",
+    "tags": [
+     "kcal",
+     "kcal_only",
+     "meal_style"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "includes_light_dish",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Miso Soup",
+      "full"
+     ],
+     [
+      "Salmon Sashimi",
+      "full"
+     ],
+     [
+      "Edamame",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s18_solo_style",
+    "tags": [
+     "protein",
+     "meal_style"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "max_items",
+      "passed": true,
+      "detail": "2 items"
+     }
+    ],
+    "order": [
+     [
+      "Beef Noodle Soup",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s18_solo_style",
+    "tags": [
+     "protein",
+     "meal_style"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "max_items",
+      "passed": true,
+      "detail": "2 items"
+     }
+    ],
+    "order": [
+     [
+      "Beef Noodle Soup",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s19_sharing_style",
+    "tags": [
+     "budget",
+     "meal_style",
+     "kcal_only"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     },
+     {
+      "name": "max_items",
+      "passed": true,
+      "detail": "4 items"
+     }
+    ],
+    "order": [
+     [
+      "Sweet and Sour Pork",
+      "full"
+     ],
+     [
+      "Stir-fried Greens",
+      "half"
+     ],
+     [
+      "Egg Fried Rice",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s19_sharing_style",
+    "tags": [
+     "budget",
+     "meal_style",
+     "kcal_only"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     },
+     {
+      "name": "max_items",
+      "passed": true,
+      "detail": "4 items"
+     }
+    ],
+    "order": [
+     [
+      "Sweet and Sour Pork",
+      "full"
+     ],
+     [
+      "Stir-fried Greens",
+      "half"
+     ],
+     [
+      "Egg Fried Rice",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s20_half_portion_needed",
+    "tags": [
+     "kcal",
+     "protein",
+     "half_portion"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "has_half_portion",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "General Tso's Chicken",
+      "half"
+     ],
+     [
+      "Plain Congee",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s20_half_portion_needed",
+    "tags": [
+     "kcal",
+     "protein",
+     "half_portion"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "has_half_portion",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "General Tso's Chicken",
+      "half"
+     ],
+     [
+      "Plain Congee",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s21_korean_p1_recipes",
+    "tags": [
+     "protein",
+     "kcal",
+     "budget"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Korean Fried Chicken",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s21_korean_p1_recipes",
+    "tags": [
+     "protein",
+     "kcal",
+     "budget"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Korean Fried Chicken",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s22_vietnamese_thai_accents",
+    "tags": [
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef Pho",
+      "half"
+     ],
+     [
+      "Pad Thai",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s22_vietnamese_thai_accents",
+    "tags": [
+     "kcal",
+     "kcal_only"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "all_dishes_matched",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Beef Pho",
+      "half"
+     ],
+     [
+      "Pad Thai",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s23_no_goals",
+    "tags": [
+     "no_goals"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Shredded Pork with Green Pepper",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s23_no_goals",
+    "tags": [
+     "no_goals"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     }
+    ],
+    "order": [
+     [
+      "Shredded Pork with Green Pepper",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s24_large_menu",
+    "tags": [
+     "kcal",
+     "protein",
+     "budget",
+     "missing_prices"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Salt and Pepper Shrimp",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s24_large_menu",
+    "tags": [
+     "kcal",
+     "protein",
+     "budget",
+     "missing_prices"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "budget_check",
+      "passed": true,
+      "detail": "got pass"
+     }
+    ],
+    "order": [
+     [
+      "Salt and Pepper Shrimp",
+      "full"
+     ],
+     [
+      "Hot and Sour Soup",
+      "full"
+     ]
+    ]
+   }
+  ],
+  "passed": 48,
+  "total": 48,
+  "by_tag": {
+   "budget": "16/16",
+   "chinese_only": "6/6",
+   "half_portion": "2/2",
+   "infeasible": "8/8",
+   "kcal": "30/30",
+   "kcal_only": "12/12",
+   "meal_style": "6/6",
+   "membership": "2/2",
+   "missing_prices": "6/6",
+   "no_goals": "2/2",
+   "preferences": "8/8",
+   "protein": "24/24"
+  }
+ },
+ "retrieval": {
+  "dense": {
+   "hit@1": 0.945,
+   "hit@3": 1.0,
+   "hit@5": 1.0,
+   "mrr": 0.967,
+   "n": 55,
+   "misses": [
+    {
+     "query": "House Special Lo Mein",
+     "expected": "chow_mein",
+     "top3": [
+      "beef_chow_fun",
+      "beef_noodle_soup",
+      "chow_mein"
+     ]
+    },
+    {
+     "query": "Crab & Pork Soup Dumplings",
+     "expected": "xiaolongbao",
+     "top3": [
+      "dumplings",
+      "xiaolongbao",
+      "spring_rolls"
+     ]
+    },
+    {
+     "query": "Chairman Mao's Braised Pork",
+     "expected": "braised_pork_belly",
+     "top3": [
+      "char_siu",
+      "sweet_and_sour_pork",
+      "braised_pork_belly"
+     ]
+    }
+   ]
+  },
+  "keyword": {
+   "hit@1": 0.909,
+   "hit@3": 0.964,
+   "hit@5": 0.964,
+   "mrr": 0.933,
+   "n": 55,
+   "misses": [
+    {
+     "query": "葱花饼",
+     "expected": "scallion_pancake",
+     "top3": []
+    },
+    {
+     "query": "Spicy Diced Chicken with Peanuts",
+     "expected": "kung_pao_chicken",
+     "top3": [
+      "korean_fried_chicken",
+      "general_tsos_chicken",
+      "hainanese_chicken_rice"
+     ]
+    },
+    {
+     "query": "Thai Shrimp Fried Rice Noodles",
+     "expected": "pad_thai",
+     "top3": [
+      "egg_fried_rice",
+      "chow_mein",
+      "pad_thai"
+     ]
+    },
+    {
+     "query": "Crab & Pork Soup Dumplings",
+     "expected": "xiaolongbao",
+     "top3": [
+      "dumplings",
+      "xiaolongbao",
+      "bao"
+     ]
+    },
+    {
+     "query": "Stir-fried Pork with Green Peppers",
+     "expected": "shredded_pork_green_pepper",
+     "top3": [
+      "stir_fried_greens",
+      "shredded_pork_green_pepper",
+      "dry_fried_green_beans"
+     ]
+    }
+   ]
+  },
+  "hybrid": {
+   "hit@1": 0.964,
+   "hit@3": 0.982,
+   "hit@5": 1.0,
+   "mrr": 0.977,
+   "n": 55,
+   "misses": [
+    {
+     "query": "Spicy Diced Chicken with Peanuts",
+     "expected": "kung_pao_chicken",
+     "top3": [
+      "general_tsos_chicken",
+      "hainanese_chicken_rice",
+      "teriyaki_chicken_bowl"
+     ]
+    },
+    {
+     "query": "Crab & Pork Soup Dumplings",
+     "expected": "xiaolongbao",
+     "top3": [
+      "dumplings",
+      "xiaolongbao",
+      "bao"
+     ]
+    }
+   ]
+  }
+ },
+ "fndds": {
+  "rows": [
+   {
+    "dish": "pho",
+    "fndds": "Soup, pho, with meat",
+    "fdc_id": 2707124,
+    "ours_kcal_100g": 55,
+    "fndds_kcal_100g": 77,
+    "kcal_error_pct": -29,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 3.5,
+    "fndds_protein_100g": 5.8,
+    "protein_error_pct": -40
+   },
+   {
+    "dish": "kung pao chicken",
+    "fndds": "Kung pao chicken",
+    "fdc_id": 2706796,
+    "ours_kcal_100g": 220,
+    "fndds_kcal_100g": 129,
+    "kcal_error_pct": 70,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 12.9,
+    "fndds_protein_100g": 9.8,
+    "protein_error_pct": 32
+   },
+   {
+    "dish": "general tso's chicken",
+    "fndds": "General Tso chicken",
+    "fdc_id": 2706794,
+    "ours_kcal_100g": 244,
+    "fndds_kcal_100g": 295,
+    "kcal_error_pct": -17,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 11.9,
+    "fndds_protein_100g": 12.9,
+    "protein_error_pct": -8
+   },
+   {
+    "dish": "sweet and sour pork",
+    "fndds": "Sweet and sour pork",
+    "fdc_id": 2706401,
+    "ours_kcal_100g": 259,
+    "fndds_kcal_100g": 260,
+    "kcal_error_pct": 0,
+    "fndds_in_our_range": true,
+    "ours_protein_100g": 10.2,
+    "fndds_protein_100g": 8.9,
+    "protein_error_pct": 14
+   },
+   {
+    "dish": "beef with broccoli",
+    "fndds": "Beef and broccoli",
+    "fdc_id": 2706738,
+    "ours_kcal_100g": 152,
+    "fndds_kcal_100g": 160,
+    "kcal_error_pct": -5,
+    "fndds_in_our_range": true,
+    "ours_protein_100g": 10.7,
+    "fndds_protein_100g": 10.4,
+    "protein_error_pct": 3
+   },
+   {
+    "dish": "chicken chow mein",
+    "fndds": "Chicken or turkey chow mein or chop suey with noodles",
+    "fdc_id": 2706687,
+    "ours_kcal_100g": 171,
+    "fndds_kcal_100g": 131,
+    "kcal_error_pct": 31,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 7.8,
+    "fndds_protein_100g": 9.9,
+    "protein_error_pct": -21
+   },
+   {
+    "dish": "spring rolls",
+    "fndds": "Egg roll, with beef and/or pork",
+    "fdc_id": 2708702,
+    "ours_kcal_100g": 234,
+    "fndds_kcal_100g": 272,
+    "kcal_error_pct": -14,
+    "fndds_in_our_range": true,
+    "ours_protein_100g": 5.4,
+    "fndds_protein_100g": 7.6,
+    "protein_error_pct": -30
+   },
+   {
+    "dish": "egg fried rice",
+    "fndds": "Rice, fried, meatless",
+    "fdc_id": 2708951,
+    "ours_kcal_100g": 166,
+    "fndds_kcal_100g": 174,
+    "kcal_error_pct": -5,
+    "fndds_in_our_range": true,
+    "ours_protein_100g": 4.2,
+    "fndds_protein_100g": 3.8,
+    "protein_error_pct": 10
+   },
+   {
+    "dish": "wonton soup",
+    "fndds": "Soup, wonton",
+    "fdc_id": 2709160,
+    "ours_kcal_100g": 88,
+    "fndds_kcal_100g": 33,
+    "kcal_error_pct": 167,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 4.7,
+    "fndds_protein_100g": 2.4,
+    "protein_error_pct": 96
+   },
+   {
+    "dish": "hot and sour soup",
+    "fndds": "Soup, hot and sour",
+    "fdc_id": 2707136,
+    "ours_kcal_100g": 57,
+    "fndds_kcal_100g": 39,
+    "kcal_error_pct": 46,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 3.7,
+    "fndds_protein_100g": 2.6,
+    "protein_error_pct": 41
+   },
+   {
+    "dish": "pad thai",
+    "fndds": "Pad Thai with seafood",
+    "fdc_id": 2708807,
+    "ours_kcal_100g": 168,
+    "fndds_kcal_100g": 147,
+    "kcal_error_pct": 14,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 6.9,
+    "fndds_protein_100g": 6.8,
+    "protein_error_pct": 2
+   },
+   {
+    "dish": "miso soup",
+    "fndds": "Soup, miso or tofu",
+    "fdc_id": 2707455,
+    "ours_kcal_100g": 22,
+    "fndds_kcal_100g": 24,
+    "kcal_error_pct": -6,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 1.8,
+    "fndds_protein_100g": 2.2,
+    "protein_error_pct": -16
+   },
+   {
+    "dish": "edamame",
+    "fndds": "Edamame, cooked",
+    "fdc_id": 2707436,
+    "ours_kcal_100g": 121,
+    "fndds_kcal_100g": 140,
+    "kcal_error_pct": -14,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 11.9,
+    "fndds_protein_100g": 11.5,
+    "protein_error_pct": 3
+   },
+   {
+    "dish": "dumplings",
+    "fndds": "Wonton, dumpling or pot sticker, steamed",
+    "fdc_id": 2708708,
+    "ours_kcal_100g": 235,
+    "fndds_kcal_100g": 113,
+    "kcal_error_pct": 108,
+    "fndds_in_our_range": false,
+    "ours_protein_100g": 9.5,
+    "fndds_protein_100g": 6.9,
+    "protein_error_pct": 38
+   }
+  ],
+  "median_abs_kcal_error_pct": 15.5,
+  "median_abs_protein_error_pct": 18.5,
+  "fndds_within_range": "4/14",
+  "over_estimates": 6
+ }
+}
