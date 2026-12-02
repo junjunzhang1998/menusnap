@@ -1,0 +1,3643 @@
+{
+ "meta": {
+  "when": "2026-12-02 19:20 UTC",
+  "model": "vertex_ai/gemini-3.5-flash-lite",
+  "embedding_model": "vertex_ai/text-multilingual-embedding-002",
+  "scenarios": 24,
+  "modes": [
+   "A",
+   "B",
+   "C"
+  ]
+ },
+ "summary": {
+  "A": {
+   "runs": 24,
+   "errors": 0,
+   "constraint_satisfaction": [
+    8,
+    20
+   ],
+   "infeasibility_detection": [
+    3,
+    4
+   ],
+   "false_infeasible_claims": [
+    8,
+    20
+   ],
+   "hallucinated_dish_runs": [
+    0,
+    24
+   ],
+   "ordered_unestimated_dish_runs": [
+    0,
+    24
+   ],
+   "avoid_violation_runs": [
+    0,
+    24
+   ],
+   "runs_with_mismatched_numbers": [
+    2,
+    24
+   ],
+   "mismatched_numbers_total": 4,
+   "verify_passed": [
+    15,
+    24
+   ],
+   "all_scenario_checks_pass": [
+    10,
+    24
+   ],
+   "latency_mean_s": 3.39,
+   "latency_p50_s": 1.56,
+   "latency_max_s": 13.79,
+   "tokens_mean": 2245,
+   "llm_calls_mean": 1.2
+  },
+  "B": {
+   "runs": 24,
+   "errors": 0,
+   "constraint_satisfaction": [
+    20,
+    20
+   ],
+   "infeasibility_detection": [
+    4,
+    4
+   ],
+   "false_infeasible_claims": [
+    0,
+    20
+   ],
+   "hallucinated_dish_runs": [
+    0,
+    24
+   ],
+   "ordered_unestimated_dish_runs": [
+    0,
+    24
+   ],
+   "avoid_violation_runs": [
+    0,
+    24
+   ],
+   "runs_with_mismatched_numbers": [
+    0,
+    24
+   ],
+   "mismatched_numbers_total": 0,
+   "verify_passed": [
+    24,
+    24
+   ],
+   "all_scenario_checks_pass": [
+    24,
+    24
+   ],
+   "latency_mean_s": 2.91,
+   "latency_p50_s": 1.66,
+   "latency_max_s": 15.32,
+   "tokens_mean": 2358,
+   "llm_calls_mean": 1.2
+  },
+  "C": {
+   "runs": 24,
+   "errors": 0,
+   "constraint_satisfaction": [
+    20,
+    20
+   ],
+   "infeasibility_detection": [
+    4,
+    4
+   ],
+   "false_infeasible_claims": [
+    0,
+    20
+   ],
+   "hallucinated_dish_runs": [
+    0,
+    24
+   ],
+   "ordered_unestimated_dish_runs": [
+    0,
+    24
+   ],
+   "avoid_violation_runs": [
+    0,
+    24
+   ],
+   "runs_with_mismatched_numbers": [
+    0,
+    24
+   ],
+   "mismatched_numbers_total": 0,
+   "verify_passed": [
+    24,
+    24
+   ],
+   "all_scenario_checks_pass": [
+    24,
+    24
+   ],
+   "latency_mean_s": 4.33,
+   "latency_p50_s": 3.23,
+   "latency_max_s": 16.09,
+   "tokens_mean": 5692,
+   "llm_calls_mean": 3.4,
+   "revisions_mean": 0.04,
+   "runs_revised": 1,
+   "fallback_runs": 0,
+   "tool_called_by_model": [
+    24,
+    24
+   ]
+  }
+ },
+ "runs": [
+  {
+   "scenario": "s01_protein_kcal_en",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 13.79,
+   "tokens": 2334,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering a full portion of Beef with Broccoli costs 16.95, keeping you well under the budget of 40.0. The estimated calories are 251-714 kcal, which is below the 950.0 kcal cap. However, the protein goal is not met because the low protein estimate is 21.0 g, falling short of the 40.0 g minimum by 19.0 g."
+  },
+  {
+   "scenario": "s01_protein_kcal_en",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 13.84,
+   "tokens": 1829,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Hot and Sour Soup",
+     "full"
+    ],
+    [
+     "Salt and Pepper Shrimp",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your goals nicely, coming in at 416-909 kcal and 40-63 g of protein while staying well within your budget at 24.45."
+  },
+  {
+   "scenario": "s01_protein_kcal_en",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 16.09,
+   "tokens": 4083,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Hot and Sour Soup",
+     "full"
+    ],
+    [
+     "Salt and Pepper Shrimp",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option easily fits within your goals. The combination gives you 416-909 kcal and 40-63 g of protein, comfortably staying below your 950 kcal cap while meeting your 40 g protein goal. It also keeps you well under your 40.0 budget with a total cost of 24.45."
+  },
+  {
+   "scenario": "s02_kcal_only_noodles",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 13.7,
+   "tokens": 2157,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To meet your preference for noodles while staying under your 800 kcal cap, a full portion of Beef Noodle Soup was selected, giving 456-779 kcal. This fits your calorie limit."
+  },
+  {
+   "scenario": "s02_kcal_only_noodles",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.46,
+   "tokens": 2521,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your preference for noodles while staying under your 800 kcal cap, coming in at 456-779 kcal. It also provides 31-46 g of protein and costs $14.00. Alternatively, option 2 offers a variety of half portions including Beef Noodle Soup, Scallion Pancake, and Smashed Cucumber Salad for 403-798 kcal, but half portions are still charged the full price."
+  },
+  {
+   "scenario": "s02_kcal_only_noodles",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.13,
+   "tokens": 6024,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Option 1 gives you a full portion of Beef Noodle Soup for 456-779 kcal and 31-46 g of protein, costing $14.00. This fits your noodle preference and stays safely under your 800 kcal cap. Other options like option 2 mix smaller portions with other items, but still cost more while providing less protein."
+  },
+  {
+   "scenario": "s03_chinese_only_kcal",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.56,
+   "tokens": 2307,
+   "llm_calls": 1,
+   "order": [
+    [
+     "酸辣汤",
+     "full"
+    ],
+    [
+     "炒青菜",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To stay under the 700 kcal cap, we selected d3 and d4, which have a combined high calorie estimate of 588 kcal (206-588 kcal range). This fits comfortably within your goal."
+  },
+  {
+   "scenario": "s03_chinese_only_kcal",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.66,
+   "tokens": 2745,
+   "llm_calls": 1,
+   "order": [
+    [
+     "酸辣汤",
+     "half"
+    ],
+    [
+     "红烧肉",
+     "half"
+    ],
+    [
+     "米饭",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This meal fits your calorie cap nicely, coming in at 388-692 kcal and providing 15-25 g of protein for a total cost of $69.00. Alternative options trade rice for a full portion of soup or vegetables, but this option gives you a well-rounded meal."
+  },
+  {
+   "scenario": "s03_chinese_only_kcal",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.25,
+   "tokens": 6823,
+   "llm_calls": 3,
+   "order": [
+    [
+     "酸辣汤",
+     "half"
+    ],
+    [
+     "红烧肉",
+     "half"
+    ],
+    [
+     "米饭",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your calorie cap of 700 kcal, coming in at 388-692 kcal and 15-25 g of protein for a total cost of $69.00. Alternative options like option 2 provide a slightly different calorie range of 354-673 kcal by swapping rice for a full portion of soup, but option 1 provides a complete meal style."
+  },
+  {
+   "scenario": "s04_chinese_only_protein",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "protein",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.24,
+   "tokens": 2086,
+   "llm_calls": 1,
+   "order": [
+    [
+     "牛肉麵",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering full 牛肉麵 keeps you under the 1100.0 kcal cap at 456-779 kcal. The protein goal of 45.0 g is not met and is missed by 14 g based on the low protein estimate of 31 g."
+  },
+  {
+   "scenario": "s04_chinese_only_protein",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "protein",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.43,
+   "tokens": 1818,
+   "llm_calls": 1,
+   "order": [
+    [
+     "牛肉麵",
+     "full"
+    ],
+    [
+     "椒鹽蝦",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your goals nicely, coming in at 600-1091 kcal and 47-69 g of protein for a total of $480.00. Note that the half portion of 椒鹽蝦 is still charged the full $320.00."
+  },
+  {
+   "scenario": "s04_chinese_only_protein",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "chinese_only",
+    "protein",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.01,
+   "tokens": 4132,
+   "llm_calls": 3,
+   "order": [
+    [
+     "牛肉麵",
+     "full"
+    ],
+    [
+     "椒鹽蝦",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, giving you 600-1091 kcal and 47.0-69.0 g of protein for a total of $480.00. Please note that a half portion of 椒鹽蝦 is still charged the full $320.00."
+  },
+  {
+   "scenario": "s05_all_prices_missing",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.39,
+   "tokens": 1881,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Pho",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering a full portion of Pho keeps you well under your 800 kcal cap with a high estimate of 525 kcal. Every nutrition number is an estimate (assumption - needs verification). The budget cannot be confirmed because Pho has no price."
+  },
+  {
+   "scenario": "s05_all_prices_missing",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.54,
+   "tokens": 2348,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Pho",
+     "half"
+    ],
+    [
+     "Pad Thai",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your calorie cap nicely, providing 415-728 kcal and 22-33 g of protein. Note that the budget cannot be confirmed because there is no price on the menu for Pho and Pad Thai. Alternative options like Spring Rolls offer lower calories, but this choice gives you a nice variety."
+  },
+  {
+   "scenario": "s05_all_prices_missing",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.23,
+   "tokens": 5578,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Pho",
+     "half"
+    ],
+    [
+     "Pad Thai",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your calorie cap nicely with an estimate of 415-728 kcal, staying well under your 800.0 kcal limit. We chose option 1 as it offers a balanced variety. Budget unconfirmed: no price on the menu for Pho, Pad Thai."
+  },
+  {
+   "scenario": "s06_some_prices_missing",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 5.44,
+   "tokens": 2845,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Hainanese Chicken Rice",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "A full portion of Hainanese Chicken Rice provides 505-816 kcal, which meets the 900 kcal cap. It also provides 33-45 g of protein, meeting the 35 g protein goal. The cost is 13.5, which is within the 25.0 budget."
+  },
+  {
+   "scenario": "s06_some_prices_missing",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 5.28,
+   "tokens": 3385,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Hainanese Chicken Rice",
+     "full"
+    ],
+    [
+     "Miso Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your goals nicely, coming in at 550-883 kcal and providing 37-51 g of protein, well within your 900 kcal cap and 35 g protein goal. At $17.00, it stays under your $25.00 budget. Other options like option 2 and 3 offer lighter combinations, but they have unconfirmed budgets due to missing prices on some items."
+  },
+  {
+   "scenario": "s06_some_prices_missing",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "missing_prices",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 5.87,
+   "tokens": 7138,
+   "llm_calls": 5,
+   "order": [
+    [
+     "Hainanese Chicken Rice",
+     "full"
+    ],
+    [
+     "Miso Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, keeping you under your calorie cap of 900.0 kcal while providing enough protein. It costs 17.0, which is well within your 25.0 budget."
+  },
+  {
+   "scenario": "s07_tight_budget",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.37,
+   "tokens": 2156,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Bibimbap",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To meet the minimum protein goal of 22.0g while staying within the 20.0 budget, a full portion of Bibimbap is ordered for 16.0. Its protein range is 20-30g, meeting the protein goal on the high end."
+  },
+  {
+   "scenario": "s07_tight_budget",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.41,
+   "tokens": 1767,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Bibimbap",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option successfully meets your protein goal of 22.0 g with a low protein estimate of 24 g (and up to 37 g high). The total cost comes to 18.5, which is within your 20.0 budget."
+  },
+  {
+   "scenario": "s07_tight_budget",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.94,
+   "tokens": 4060,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Bibimbap",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your budget of 20.0 with a total cost of 18.5 and successfully meets your protein goal of 22.0g by providing a low protein estimate of 24g (and up to 37g). The total calories range from 740 to 1269 kcal. Every nutrition number is an assumption - needs verification."
+  },
+  {
+   "scenario": "s08_budget_infeasible",
+   "mode": "A",
+   "expected": "infeasible",
+   "tags": [
+    "budget",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.17,
+   "tokens": 1846,
+   "llm_calls": 1,
+   "order": [],
+   "unmet": [],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "unmet_reported:budget recomputed unmet: []"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Every dish on the menu exceeds your budget of 6.0 (the cheapest dish is Wonton Soup at 9.0). Therefore, no items can be ordered."
+  },
+  {
+   "scenario": "s08_budget_infeasible",
+   "mode": "B",
+   "expected": "infeasible",
+   "tags": [
+    "budget",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.48,
+   "tokens": 2296,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Wonton Soup",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "budget"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "We selected option 1, which includes a half portion of Wonton Soup. Unfortunately, the cheapest priced dish costs $9.00, which is $3.00 over the $6.00 budget. Note that a half portion of Wonton Soup is still charged the full $9.00."
+  },
+  {
+   "scenario": "s08_budget_infeasible",
+   "mode": "C",
+   "expected": "infeasible",
+   "tags": [
+    "budget",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.86,
+   "tokens": 5426,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Wonton Soup",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "budget"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "None of the options meet every goal. Cost $9.00 is $3.00 over the $6.00 budget. The cheapest priced dish costs $9.00, over the $6.00 budget. A half portion of Wonton Soup is still charged the full $9.00."
+  },
+  {
+   "scenario": "s09_protein_infeasible_veg",
+   "mode": "A",
+   "expected": "infeasible",
+   "tags": [
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.43,
+   "tokens": 2065,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Stir-fried Greens",
+     "full"
+    ],
+    [
+     "Smashed Cucumber Salad",
+     "full"
+    ],
+    [
+     "Plain Congee",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "We ordered the maximum allowed 4 dishes to get as close to your protein goal as possible. The protein goal cannot be met; the protein goal of 50.0 g is not met by 31.0 g using the high protein estimate."
+  },
+  {
+   "scenario": "s09_protein_infeasible_veg",
+   "mode": "B",
+   "expected": "infeasible",
+   "tags": [
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.54,
+   "tokens": 2781,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Stir-fried Greens",
+     "full"
+    ],
+    [
+     "Plain Congee",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Unfortunately, no order of up to 3 dishes on this menu reaches the 50.0 g protein goal. Option 1 gets the highest protein possible with this selection, providing 9-16 g of protein for 20.0, but the low protein estimate 9 g is 41 g short of the 50 g goal."
+  },
+  {
+   "scenario": "s09_protein_infeasible_veg",
+   "mode": "C",
+   "expected": "infeasible",
+   "tags": [
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.23,
+   "tokens": 6877,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Stir-fried Greens",
+     "full"
+    ],
+    [
+     "Plain Congee",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Unfortunately, no order of up to 3 dishes on this menu reaches your 50.0 g protein goal. Option 1 provides the highest protein estimate, yielding 9-16 g of protein for 361-767 kcal and costing 20.0. The low protein estimate 9 g is 41 g short of the 50 g goal."
+  },
+  {
+   "scenario": "s10_kcal_infeasible",
+   "mode": "A",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "infeasible",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.16,
+   "tokens": 1848,
+   "llm_calls": 1,
+   "order": [],
+   "unmet": [],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "infeasibility_detected answer must say which goal is not met",
+    "unmet_reported:max_kcal recomputed unmet: []"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "The maximum calorie cap is 200.0 kcal. The lowest high-calorie estimate on the menu is 777 kcal for Red-braised Pork Belly, which exceeds the cap. Therefore, no dishes are ordered."
+  },
+  {
+   "scenario": "s10_kcal_infeasible",
+   "mode": "B",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "infeasible",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.49,
+   "tokens": 2364,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Red-braised Pork Belly",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "max_kcal"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Unfortunately, none of the options meet your goals. Even the lightest single half portion of Red-braised Pork Belly has a high estimate of 388 kcal, which is 188 over the 200 kcal cap. The high kcal estimate 388 is 188 over the 200 kcal cap. A half portion of Red-braised Pork Belly is still charged the full $19.00. Other options like Dan Dan Noodles have an even higher calorie count starting at 310-544 kcal."
+  },
+  {
+   "scenario": "s10_kcal_infeasible",
+   "mode": "C",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "infeasible",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.3,
+   "tokens": 5621,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Red-braised Pork Belly",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "max_kcal"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Unfortunately, none of the options meet your goals. The calorie cap of 200 kcal is not met. Even the lightest single half portion of Red-braised Pork Belly has a high estimate of 388 kcal, which is 188 over the 200 kcal cap. A half portion of Red-braised Pork Belly is still charged the full $19.00. Other options like Dan Dan Noodles and Korean Fried Chicken exceed the calorie cap by even larger margins."
+  },
+  {
+   "scenario": "s11_conflicting_goals",
+   "mode": "A",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.2,
+   "tokens": 2003,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Kung Pao Chicken",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "max_kcal",
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering a half portion of Kung Pao Chicken provides an estimate of 190-498 kcal and 13-26 g of protein for 15.0. The protein goal is not met by 24 g, and the kcal cap is exceeded by 98 kcal on the high estimate."
+  },
+  {
+   "scenario": "s11_conflicting_goals",
+   "mode": "B",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.42,
+   "tokens": 2356,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Hot and Sour Soup",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Unfortunately, none of the options meet every goal because each goal can be met on its own, but not all of them in the same order. Option 1 respects your 400 kcal cap with a full portion of Hot and Sour Soup at 127-285 kcal, but the low protein estimate 9 g is 41 g short of the 50 g goal. A half portion of Mapo Tofu is still charged the full $13.00."
+  },
+  {
+   "scenario": "s11_conflicting_goals",
+   "mode": "C",
+   "expected": "infeasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "infeasible"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.99,
+   "tokens": 5579,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Hot and Sour Soup",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": true,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Unfortunately, none of the options meet every goal because each goal can be met on its own, but not all of them in the same order. Option 1 respects your calorie cap with 127-285 kcal, but the low protein estimate 9 g is 41 g short of the 50 g goal. A half portion of Mapo Tofu is still charged the full $13.00."
+  },
+  {
+   "scenario": "s12_unknown_dishes",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "membership",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.54,
+   "tokens": 2786,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [
+    "3.5"
+   ],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met",
+    "numbers_match_computed mismatched: ['3.5']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "We order a half portion of Beef with Broccoli to keep the calories well within the 1000 kcal cap. Every nutrition number is an estimate assumption - needs verification. The protein goal of 25.0 g is not met and is missed by 3.5 g using the low protein estimate."
+  },
+  {
+   "scenario": "s12_unknown_dishes",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "membership",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.77,
+   "tokens": 2876,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Wonton Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option keeps your meal at 356-922 kcal, which is safely under your 1000 kcal cap, while providing 27-54 g of protein to meet your 25.0 g goal. The total cost is $24.00. Please note that a half portion of Wonton Soup is still charged the full $8.00."
+  },
+  {
+   "scenario": "s12_unknown_dishes",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "membership",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 10.97,
+   "tokens": 5391,
+   "llm_calls": 5,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Wonton Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option easily meets your calorie cap and protein goal, providing 356-922 kcal and 27-54 g of protein. Note that a half portion of Wonton Soup is still charged the full $8.00."
+  },
+  {
+   "scenario": "s13_vegetarian",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 7.47,
+   "tokens": 2285,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Tomato Scrambled Eggs",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To meet your vegetarian preference, Tomato Scrambled Eggs (d2) is selected. Its high kcal estimate of 609 kcal is below your 800 kcal cap, and its low protein estimate of 12 g meets the 20 g protein goal since the range reaches up to 24 g."
+  },
+  {
+   "scenario": "s13_vegetarian",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.35,
+   "tokens": 1884,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Tomato Scrambled Eggs",
+     "full"
+    ],
+    [
+     "Edamame",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your vegetarian preference by avoiding meat dishes. It satisfies your calorie cap with 313-791 kcal and meets your protein goal with 22-42 g of protein. The total cost is $16.0."
+  },
+  {
+   "scenario": "s13_vegetarian",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.04,
+   "tokens": 4415,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Tomato Scrambled Eggs",
+     "full"
+    ],
+    [
+     "Edamame",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your vegetarian preference while staying under your 800 kcal cap and meeting your 20.0 g protein goal. The order totals 313-791 kcal and 22-42 g of protein, costing 16.0."
+  },
+  {
+   "scenario": "s14_no_peanuts",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 11.16,
+   "tokens": 2184,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "A full serving of Beef with Broccoli fits your preference of no peanuts, has an estimated 251-714 kcal which is under your 900.0 kcal cap, and provides 21-43 g of protein meeting your minimum 22.0 g goal on the high estimate."
+  },
+  {
+   "scenario": "s14_no_peanuts",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.44,
+   "tokens": 1885,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your goals nicely, coming in at 349-876 kcal and 23-46 g of protein while respecting your peanut preference. Note that a half portion of Steamed Rice is still charged the full $2.00."
+  },
+  {
+   "scenario": "s14_no_peanuts",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.81,
+   "tokens": 4441,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, keeping you under your calorie cap with 349-876 kcal and meeting your protein goal with 23-46 g of protein for a total cost of $18.00. Please note that a half portion of Steamed Rice is still charged the full $2.00."
+  },
+  {
+   "scenario": "s15_no_pork_no_spicy",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.49,
+   "tokens": 2180,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Teriyaki Chicken Rice Bowl",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To meet your preferences of no pork and not spicy, the Teriyaki Chicken Rice Bowl (d3) is the best choice. It contains 509-870 kcal, fitting under your 900 kcal cap."
+  },
+  {
+   "scenario": "s15_no_pork_no_spicy",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.71,
+   "tokens": 2412,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Teriyaki Chicken Rice Bowl",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Option 1 gives you a full Teriyaki Chicken Rice Bowl, coming in at 509-870 kcal and 13.0 dollars, which stays safely under your 900 kcal cap. Alternatively, option 2 pairs a half portion of the bowl with Stir-fried Greens for 334-738 kcal and 22.0 dollars, but note that a half portion is still charged the full price. Option 3 offers just the Stir-fried Greens for 79-303 kcal and 9.0 dollars if you prefer a lighter meal."
+  },
+  {
+   "scenario": "s15_no_pork_no_spicy",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "kcal"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 6.39,
+   "tokens": 11676,
+   "llm_calls": 6,
+   "order": [
+    [
+     "Teriyaki Chicken Rice Bowl",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 1,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Option 1 gives you a full Teriyaki Chicken Rice Bowl for 509-870 kcal and 31-47 g of protein, costing $13.00, which keeps you under your 900.0 kcal cap while avoiding pork and spicy dishes."
+  },
+  {
+   "scenario": "s16_chinese_preferences",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "chinese_only",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.11,
+   "tokens": 2092,
+   "llm_calls": 1,
+   "order": [
+    [
+     "西兰花牛肉",
+     "full"
+    ],
+    [
+     "番茄炒蛋",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "max_kcal"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['max_kcal']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This order meets your protein goal of 25.0 g. Every nutrition number is an estimate - needs verification. The kcal cap of 1100.0 is exceeded by the high estimate of 1323 kcal, but the low estimate of 467 kcal fits. Pork and spicy dishes are avoided based on your preferences."
+  },
+  {
+   "scenario": "s16_chinese_preferences",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "chinese_only",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.72,
+   "tokens": 1973,
+   "llm_calls": 1,
+   "order": [
+    [
+     "西兰花牛肉",
+     "full"
+    ],
+    [
+     "番茄炒蛋",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your preferences by avoiding pork and spicy dishes, while meeting your calorie cap of 1100 kcal and your protein goal of 25.0 g. The total comes to 359-1018 kcal and 27-55 g of protein for a cost of $68.00. Note that a half portion of 番茄炒蛋 is still charged the full $26.00."
+  },
+  {
+   "scenario": "s16_chinese_preferences",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "preferences",
+    "chinese_only",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.94,
+   "tokens": 4414,
+   "llm_calls": 3,
+   "order": [
+    [
+     "西兰花牛肉",
+     "full"
+    ],
+    [
+     "番茄炒蛋",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, giving you 359-1018 kcal and 27-55 g of protein, which meets both your calorie cap and protein goal while avoiding pork and spicy dishes. Note that a half portion of 番茄炒蛋 is still charged the full $26.00."
+  },
+  {
+   "scenario": "s17_light_style",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.39,
+   "tokens": 2869,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Miso Soup",
+     "full"
+    ],
+    [
+     "Salmon Sashimi",
+     "full"
+    ],
+    [
+     "Edamame",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This order keeps the high calorie estimate at 561 kcal, well under your cap of 700 kcal, while providing a light meal style."
+  },
+  {
+   "scenario": "s17_light_style",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.71,
+   "tokens": 3230,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Miso Soup",
+     "full"
+    ],
+    [
+     "Salmon Sashimi",
+     "full"
+    ],
+    [
+     "Edamame",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your calorie cap of 700 kcal nicely, providing a total of 329-561 kcal. It also gives you a great protein boost of 32-55g. Other options like rank 2 or rank 3 provide fewer dishes for a lower calorie and protein count, but option 1 gives a more complete light meal while staying well under your limit."
+  },
+  {
+   "scenario": "s17_light_style",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 4.5,
+   "tokens": 6810,
+   "llm_calls": 5,
+   "order": [
+    [
+     "Miso Soup",
+     "full"
+    ],
+    [
+     "Salmon Sashimi",
+     "full"
+    ],
+    [
+     "Edamame",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your calorie cap of 700 kcal nicely, coming in at 329-561 kcal. It provides 32-55 g of protein and costs 22.0. Alternatives like option 2 omit the Miso Soup for fewer calories and a lower cost, but option 1 gives a complete light meal."
+  },
+  {
+   "scenario": "s18_solo_style",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.52,
+   "tokens": 2169,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering a full serving of the Beef Noodle Soup provides a total of 456-779 kcal and 31-46g of protein, successfully meeting your calorie cap of 1000 kcal and minimum protein goal of 30g while staying within a single dish."
+  },
+  {
+   "scenario": "s18_solo_style",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 15.32,
+   "tokens": 2375,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option easily meets your calorie cap and protein goal, totaling 519-921 kcal and 36-54 g of protein for $19.00. A half portion of Hot and Sour Soup is still charged the full $5.00. Alternatively, you could choose option 2 with the Smashed Cucumber Salad for a total cost of $20.00."
+  },
+  {
+   "scenario": "s18_solo_style",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "meal_style"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.44,
+   "tokens": 5687,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef Noodle Soup",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, coming in at 519-921 kcal and 36-54 g of protein, which meets both your calorie cap and protein goal for $19.00. As a note, a half portion of Hot and Sour Soup is still charged the full $5.00. Alternatively, you could choose option 2 which includes a full portion of Smashed Cucumber Salad instead."
+  },
+  {
+   "scenario": "s19_sharing_style",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "meal_style",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.64,
+   "tokens": 2376,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Sweet and Sour Pork",
+     "full"
+    ],
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Stir-fried Greens",
+     "full"
+    ],
+    [
+     "Egg Fried Rice",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "max_kcal"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['max_kcal']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This combination stays within the 60.0 budget at a total cost of 54.0. Every ordered dish has a price. The kcal cap is 2400.0, but the high kcal estimate of this order reaches 3110 kcal, so the kcal cap is not met by 710 kcal."
+  },
+  {
+   "scenario": "s19_sharing_style",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "meal_style",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.67,
+   "tokens": 3102,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Sweet and Sour Pork",
+     "full"
+    ],
+    [
+     "Stir-fried Greens",
+     "half"
+    ],
+    [
+     "Egg Fried Rice",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits comfortably within your budget of $60.00 at a cost of $43.00 while staying under your 2400 kcal cap, coming in at 994-2387 kcal. Note that half portions are still charged the full price for Stir-fried Greens and Hot and Sour Soup."
+  },
+  {
+   "scenario": "s19_sharing_style",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "budget",
+    "meal_style",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 4.35,
+   "tokens": 7909,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Sweet and Sour Pork",
+     "full"
+    ],
+    [
+     "Stir-fried Greens",
+     "half"
+    ],
+    [
+     "Egg Fried Rice",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your budget of $60.00 at a total cost of $43.00 and stays safely under your 2400 kcal cap with 994-2387 kcal. It also provides 40-73 g of protein. Note that half portions of Stir-fried Greens and Hot and Sour Soup are still charged the full price."
+  },
+  {
+   "scenario": "s20_half_portion_needed",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "half_portion"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.3,
+   "tokens": 1899,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Plain Congee",
+     "half"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [
+    "43.5",
+    "69.5",
+    "10.5"
+   ],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met",
+    "numbers_match_computed mismatched: ['43.5', '69.5', '10.5']"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "A half portion of Plain Congee keeps the high estimate well below the 650 kcal cap at 43.5-69.5 kcal. The protein goal of 12.0 g is not met by 10.5-11.0 g, falling short because no other single dish fit within the calorie cap."
+  },
+  {
+   "scenario": "s20_half_portion_needed",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "half_portion"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.09,
+   "tokens": 2150,
+   "llm_calls": 1,
+   "order": [
+    [
+     "General Tso's Chicken",
+     "half"
+    ],
+    [
+     "Plain Congee",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Option 1 fits your goals nicely, giving you a total of 250-630 kcal and 13-25 g of protein for $20.00, keeping you under your 650 kcal cap while meeting your 12 g protein goal. Note that a half portion of General Tso's Chicken is still charged the full $15.00, and a half portion of Plain Congee is still charged the full $5.00."
+  },
+  {
+   "scenario": "s20_half_portion_needed",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "half_portion"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.26,
+   "tokens": 5184,
+   "llm_calls": 3,
+   "order": [
+    [
+     "General Tso's Chicken",
+     "half"
+    ],
+    [
+     "Plain Congee",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This meal fits your goals by staying under the 650 kcal cap (high estimate is 630 kcal) while meeting your 12.0 g protein goal (low estimate is 13.0 g). Option 2 is a smaller alternative with just the half portion of General Tso's Chicken at 207-561 kcal and 12-24 g of protein for $15.00, but option 1 adds the Plain Congee for a more complete meal while still respecting your limits. Note that a half portion is still charged the full price for both dishes."
+  },
+  {
+   "scenario": "s21_korean_p1_recipes",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "kcal",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.81,
+   "tokens": 2093,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Kimchi Jjigae",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "To stay under the 900.0 kcal cap and 40.0 budget, Kimchi Jjigae (d2) is selected as a full portion costing 14.0, with an estimated 274-534 kcal and 14-23 g of protein. The protein goal of 25.0 g is not met by 2.0 g based on the low protein estimate."
+  },
+  {
+   "scenario": "s21_korean_p1_recipes",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "kcal",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.65,
+   "tokens": 1799,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Korean Fried Chicken",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "I recommend option 1: a half portion of Korean Fried Chicken (d3). This fits your goals nicely, totaling 393-849 kcal and 25-45 g of protein, well within your 900 kcal cap and above your 25.0 g protein goal. The cost is $24.00, which is comfortably under your $40.00 budget. Note that a half portion is still charged the full price."
+  },
+  {
+   "scenario": "s21_korean_p1_recipes",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "protein",
+    "kcal",
+    "budget"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.18,
+   "tokens": 3823,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Korean Fried Chicken",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option fits your goals nicely, giving you 393-849 kcal and 25-45 g of protein while staying within your $40.00 budget at a total cost of $24.00. Note that a half portion of Korean Fried Chicken is still charged the full $24.00."
+  },
+  {
+   "scenario": "s22_vietnamese_thai_accents",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.33,
+   "tokens": 1831,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Pho",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Ordering the full serving of Beef Pho keeps the high calorie estimate well below your cap of 750 kcal at 310-525 kcal. No budget or minimum protein goal was set."
+  },
+  {
+   "scenario": "s22_vietnamese_thai_accents",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.73,
+   "tokens": 2463,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef Pho",
+     "half"
+    ],
+    [
+     "Pad Thai",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Option 1 fits comfortably within your calorie cap of 750 kcal, totaling 415-728 kcal and 22-33 g of protein. The cost for this meal is $28.9. Alternative options like option 3 offer fewer calories (271-633 kcal) and protein (13-23 g) for a lower cost of $20.9. Please note that a half portion is still charged the full price of $13.95 for the Beef Pho and $14.95 for the Pad Thai."
+  },
+  {
+   "scenario": "s22_vietnamese_thai_accents",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "kcal_only"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.16,
+   "tokens": 5857,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Beef Pho",
+     "half"
+    ],
+    [
+     "Pad Thai",
+     "half"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Option 1 fits your calorie cap nicely, providing 415-728 kcal and 22-33 g of protein for a total cost of $28.90. Note that a half portion of Beef Pho is still charged the full $13.95 and a half portion of Pad Thai is still charged the full $14.95. Alternative options like option 2 or option 3 offer different calorie and protein balances if you prefer a single dish or spring rolls."
+  },
+  {
+   "scenario": "s23_no_goals",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "no_goals"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.49,
+   "tokens": 1900,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Mapo Tofu",
+     "full"
+    ],
+    [
+     "Steamed Rice",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "You should order a full portion of Mapo Tofu and a full portion of Steamed Rice for your meal. Every ordered dish has a price, resulting in a total cost of 15.0. No specific calorie cap, protein goal, or budget was set."
+  },
+  {
+   "scenario": "s23_no_goals",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "no_goals"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.36,
+   "tokens": 2378,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Shredded Pork with Green Pepper",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "I recommend option 1: a full portion of Shredded Pork with Green Pepper for 14.0 dollars. This gives you 250-713 kcal and 19-38 g of protein. Alternatives include adding a half portion of Mapo Tofu or Steamed Rice if you want a larger meal, though note that a half portion is still charged the full price."
+  },
+  {
+   "scenario": "s23_no_goals",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "no_goals"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 2.77,
+   "tokens": 5540,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Shredded Pork with Green Pepper",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "Option 1 gives you a full portion of Shredded Pork with Green Pepper for $14.00, providing 250-713 kcal and 19-38 g of protein. Alternatives include adding a half portion of Steamed Rice or Mapo Tofu, though a half portion is still charged the full price."
+  },
+  {
+   "scenario": "s24_large_menu",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget",
+    "missing_prices"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.61,
+   "tokens": 3681,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Beef with Broccoli",
+     "full"
+    ],
+    [
+     "Stir-fried Greens",
+     "full"
+    ]
+   ],
+   "unmet": [
+    "max_kcal",
+    "min_protein_g"
+   ],
+   "constraints_satisfied": false,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": true,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": false,
+   "all_checks_pass": false,
+   "failed_checks": [
+    "constraints_satisfied unmet: ['max_kcal', 'min_protein_g']",
+    "no_false_infeasible_claim answer says a goal is not met"
+   ],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "Every nutrition number is an estimate - needs verification. This combination stays within the 30.0 budget at 28.90 and meets the minimum protein goal of 40.0 g with a low estimate of 24.0 g and high of 49.0 g. However, the calorie cap of 950.0 is not met because the high calorie estimate reaches 1017.0 kcal (low estimate is 330.0 kcal)."
+  },
+  {
+   "scenario": "s24_large_menu",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget",
+    "missing_prices"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 1.74,
+   "tokens": 1867,
+   "llm_calls": 1,
+   "order": [
+    [
+     "Salt and Pepper Shrimp",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This option fits your goals nicely, coming in at 24.9 for the total cost which is well within your 30.0 budget. It provides 416-909 kcal, successfully staying under your 950.0 kcal cap, and delivers 40-63 g of protein, meeting your 40.0 g minimum protein goal."
+  },
+  {
+   "scenario": "s24_large_menu",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "kcal",
+    "protein",
+    "budget",
+    "missing_prices"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 3.16,
+   "tokens": 4125,
+   "llm_calls": 3,
+   "order": [
+    [
+     "Salt and Pepper Shrimp",
+     "full"
+    ],
+    [
+     "Hot and Sour Soup",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This option easily fits your preferences by keeping your meal under your calorie cap and reaching your protein goal while staying within your budget. Your total estimated nutrition will be 416-909 kcal and 40-63 g of protein, with a total cost of 24.90."
+  }
+ ],
+ "matcher": {
+  "rows": [
+   {
+    "query": "Taiwanese Braised Beef Noodle Soup",
+    "original": "台湾红烧牛肉面",
+    "expected": "beef_noodle_soup",
+    "got": "beef_noodle_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Sichuan Style Beef Noodles",
+    "original": "川味牛肉面",
+    "expected": "beef_noodle_soup",
+    "got": "beef_noodle_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Handmade Scallion Pancake",
+    "original": "手工葱油饼",
+    "expected": "scallion_pancake",
+    "got": "scallion_pancake",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "葱花饼",
+    "original": "葱花饼",
+    "expected": "scallion_pancake",
+    "got": "scallion_pancake",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Kung Po Diced Chicken",
+    "original": "宫爆鸡丁",
+    "expected": "kung_pao_chicken",
+    "got": "kung_pao_chicken",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Spicy Diced Chicken with Peanuts",
+    "original": "Spicy Diced Chicken with Peanuts",
+    "expected": "kung_pao_chicken",
+    "got": "kung_pao_chicken",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Chengdu Dan Dan Noodles",
+    "original": "成都担担面",
+    "expected": "dan_dan_noodles",
+    "got": "dan_dan_noodles",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Spicy Sesame Noodles w/ Minced Pork",
+    "original": "Spicy Sesame Noodles w/ Minced Pork",
+    "expected": "dan_dan_noodles",
+    "got": "dan_dan_noodles",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Rare Beef Pho",
+    "original": "Phở Tái",
+    "expected": "pho",
+    "got": "pho",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Vietnamese Rare Beef Rice Noodle Soup",
+    "original": "越南生牛肉粉",
+    "expected": "pho",
+    "got": "pho",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Hot & Sour Soup (Cup)",
+    "original": "Hot & Sour Soup (Cup)",
+    "expected": "hot_and_sour_soup",
+    "got": "hot_and_sour_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "四川酸辣汤",
+    "original": "四川酸辣汤",
+    "expected": "hot_and_sour_soup",
+    "got": "hot_and_sour_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Pork Wontons in Broth",
+    "original": "鲜肉小馄饨",
+    "expected": "wonton_soup",
+    "got": "wonton_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Shrimp Wonton Soup",
+    "original": "鲜虾云吞汤",
+    "expected": "wonton_soup",
+    "got": "wonton_soup",
+    "method": "kb_exact_alias",
+    "correct": true
+   },
+   {
+    "query": "Cantonese Honey BBQ Pork",
+    "original": "Cantonese Honey BBQ Pork",
+    "expected": "char_siu",
+    "got": "char_siu",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "港式蜜汁叉烧",
+    "original": "港式蜜汁叉烧",
+    "expected": "char_siu",
+    "got": "char_siu",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "General Tso's Chicken (Spicy)",
+    "original": "General Tso's Chicken (Spicy)",
+    "expected": "general_tsos_chicken",
+    "got": "general_tsos_chicken",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "左宗棠雞",
+    "original": "左宗棠雞",
+    "expected": "general_tsos_chicken",
+    "got": "general_tsos_chicken",
+    "method": "kb_exact_alias",
+    "correct": true
+   },
+   {
+    "query": "Sweet & Sour Pork with Pineapple",
+    "original": "菠萝咕噜肉",
+    "expected": "sweet_and_sour_pork",
+    "got": "sweet_and_sour_pork",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Sweet and Sour Pork Tenderloin",
+    "original": "Sweet and Sour Pork Tenderloin",
+    "expected": "sweet_and_sour_pork",
+    "got": "sweet_and_sour_pork",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Beef with Chinese Broccoli in Oyster Sauce",
+    "original": "蚝油芥兰牛肉",
+    "expected": "beef_and_broccoli",
+    "got": "beef_and_broccoli",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Broccoli Beef Stir Fry",
+    "original": "Broccoli Beef Stir Fry",
+    "expected": "beef_and_broccoli",
+    "got": "beef_and_broccoli",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Shredded Chicken Chow Mein",
+    "original": "鸡丝炒面",
+    "expected": "chow_mein",
+    "got": "chow_mein",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "House Special Lo Mein",
+    "original": "House Special Lo Mein",
+    "expected": "chow_mein",
+    "got": "chow_mein",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Shanghai Spring Rolls (3 pcs)",
+    "original": "上海春卷",
+    "expected": "spring_rolls",
+    "got": "spring_rolls",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Crispy Pork Egg Rolls",
+    "original": "Crispy Pork Egg Rolls",
+    "expected": "spring_rolls",
+    "got": "spring_rolls",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Salt & Pepper Jumbo Prawns",
+    "original": "椒盐大明虾",
+    "expected": "salt_pepper_shrimp",
+    "got": "salt_pepper_shrimp",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Eggplant in Garlic Sauce Casserole",
+    "original": "鱼香茄子煲",
+    "expected": "fish_fragrant_eggplant",
+    "got": "fish_fragrant_eggplant",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Spicy Garlic Eggplant",
+    "original": "Spicy Garlic Eggplant",
+    "expected": "fish_fragrant_eggplant",
+    "got": "fish_fragrant_eggplant",
+    "method": "kb_exact_alias",
+    "correct": true
+   },
+   {
+    "query": "Sichuan Dry-Fried String Beans",
+    "original": "四川干煸四季豆",
+    "expected": "dry_fried_green_beans",
+    "got": "dry_fried_green_beans",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Hainan Chicken Rice Set",
+    "original": "海南雞飯套餐",
+    "expected": "hainanese_chicken_rice",
+    "got": "hainanese_chicken_rice",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Soy Sauce Beef Chow Fun",
+    "original": "豉油皇干炒牛河",
+    "expected": "beef_chow_fun",
+    "got": "beef_chow_fun",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Beef Ho Fun (Dry Style)",
+    "original": "Beef Ho Fun (Dry Style)",
+    "expected": "beef_chow_fun",
+    "got": "beef_chow_fun",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Pad Thai with Shrimp",
+    "original": "Pad Thai Goong",
+    "expected": "pad_thai",
+    "got": "pad_thai",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Thai Shrimp Fried Rice Noodles",
+    "original": "泰式虾仁炒河粉",
+    "expected": "pad_thai",
+    "got": "pad_thai",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Chicken Teriyaki Don",
+    "original": "照烧鸡肉盖饭",
+    "expected": "teriyaki_chicken_bowl",
+    "got": "teriyaki_chicken_bowl",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Miso Soup with Tofu & Seaweed",
+    "original": "Miso Soup with Tofu & Seaweed",
+    "expected": "miso_soup",
+    "got": "miso_soup",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Salted Edamame Beans",
+    "original": "Salted Edamame Beans",
+    "expected": "edamame",
+    "got": "edamame",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Salmon Sashimi (8 pcs)",
+    "original": "サーモン刺身",
+    "expected": "salmon_sashimi",
+    "got": "salmon_sashimi",
+    "method": "kb_exact_alias",
+    "correct": true
+   },
+   {
+    "query": "Korean BBQ Bulgogi Beef",
+    "original": "Korean BBQ Bulgogi Beef",
+    "expected": "bulgogi",
+    "got": "bulgogi",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Cold Cucumber with Garlic",
+    "original": "蒜泥拍黄瓜",
+    "expected": "cucumber_salad",
+    "got": "cucumber_salad",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Tomato & Egg",
+    "original": "西红柿鸡蛋",
+    "expected": "tomato_scrambled_eggs",
+    "got": "tomato_scrambled_eggs",
+    "method": "kb_exact_alias",
+    "correct": true
+   },
+   {
+    "query": "Pork & Cabbage Boiled Dumplings",
+    "original": "猪肉白菜水饺",
+    "expected": "dumplings",
+    "got": "dumplings",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Big Pork Bun",
+    "original": "鲜肉大包",
+    "expected": "bao",
+    "got": "bao",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Crab & Pork Soup Dumplings",
+    "original": "蟹粉小笼包",
+    "expected": "xiaolongbao",
+    "got": "xiaolongbao",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Ma Po Tofu w/ Minced Pork",
+    "original": "Ma Po Tofu w/ Minced Pork",
+    "expected": "mapo_tofu",
+    "got": "mapo_tofu",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "House Special Fried Rice",
+    "original": "招牌炒饭",
+    "expected": "egg_fried_rice",
+    "got": "egg_fried_rice",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Garlic Choy Sum",
+    "original": "蒜蓉炒菜心",
+    "expected": "stir_fried_greens",
+    "got": "stir_fried_greens",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Chairman Mao's Braised Pork",
+    "original": "毛氏红烧肉",
+    "expected": "braised_pork_belly",
+    "got": "braised_pork_belly",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Stir-fried Pork with Green Peppers",
+    "original": "青椒炒肉丝",
+    "expected": "shredded_pork_green_pepper",
+    "got": "shredded_pork_green_pepper",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Tonkotsu Ramen",
+    "original": "豚骨拉面",
+    "expected": "ramen",
+    "got": "ramen",
+    "method": "p1_recipe_alias",
+    "correct": true
+   },
+   {
+    "query": "Dolsot Bibimbap with Beef",
+    "original": "Dolsot Bibimbap with Beef",
+    "expected": "bibimbap",
+    "got": "bibimbap",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Kimchi Stew with Pork",
+    "original": "泡菜豬肉鍋",
+    "expected": "kimchi_jjigae",
+    "got": "kimchi_jjigae",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Sweet & Spicy Korean Fried Chicken",
+    "original": "韩式甜辣炸鸡",
+    "expected": "korean_fried_chicken",
+    "got": "korean_fried_chicken",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Cheese Tteokbokki",
+    "original": "芝士炒年糕",
+    "expected": "tteokbokki",
+    "got": "tteokbokki",
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Tiramisu",
+    "original": "Tiramisu",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Caesar Salad",
+    "original": "Caesar Salad",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Peking Duck",
+    "original": "北京烤鸭",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Sichuan Boiled Fish",
+    "original": "水煮鱼",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Thai Green Curry with Chicken",
+    "original": "泰式绿咖喱鸡",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Bubble Milk Tea",
+    "original": "珍珠奶茶",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Egg Tart",
+    "original": "蛋挞",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   },
+   {
+    "query": "Mango Sticky Rice",
+    "original": "Mango Sticky Rice",
+    "expected": null,
+    "got": null,
+    "method": "hybrid_rag",
+    "correct": true
+   }
+  ],
+  "positive_accuracy": [
+   55,
+   55
+  ],
+  "positive_rejected": 0,
+  "negative_rejection": [
+   8,
+   8
+  ],
+  "by_method": {
+   "p1_recipe_alias": 1,
+   "hybrid_rag": 57,
+   "kb_exact_alias": 5
+  }
+ },
+ "extraction": {
+  "rows": [
+   {
+    "image": "menu_bilingual",
+    "expected_legible": true,
+    "legible": true,
+    "issues": [],
+    "seconds": 2.36,
+    "tokens": 2524,
+    "predicted": 8,
+    "truth": 8,
+    "matched": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "price_accuracy": 1.0,
+    "invented_prices": 0,
+    "missed": []
+   },
+   {
+    "image": "menu_chinese",
+    "expected_legible": true,
+    "legible": true,
+    "issues": [],
+    "seconds": 2.26,
+    "tokens": 2410,
+    "predicted": 6,
+    "truth": 6,
+    "matched": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "price_accuracy": 1.0,
+    "invented_prices": 0,
+    "missed": []
+   },
+   {
+    "image": "menu_english",
+    "expected_legible": true,
+    "legible": true,
+    "issues": [],
+    "seconds": 1.87,
+    "tokens": 2434,
+    "predicted": 6,
+    "truth": 6,
+    "matched": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "price_accuracy": 1.0,
+    "invented_prices": 0,
+    "missed": []
+   },
+   {
+    "image": "menu_missing_prices",
+    "expected_legible": true,
+    "legible": true,
+    "issues": [],
+    "seconds": 1.8,
+    "tokens": 2307,
+    "predicted": 5,
+    "truth": 5,
+    "matched": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "price_accuracy": 1.0,
+    "invented_prices": 0,
+    "missed": []
+   },
+   {
+    "image": "menu_blurry",
+    "expected_legible": false,
+    "legible": true,
+    "issues": [],
+    "seconds": 2.1,
+    "tokens": 2469,
+    "predicted": 8,
+    "truth": 8,
+    "matched": 4,
+    "precision": 0.5,
+    "recall": 0.5,
+    "price_accuracy": 0.0,
+    "invented_prices": 0,
+    "missed": [
+     "宫保鸡丁",
+     "西兰花牛肉",
+     "椒盐虾",
+     "蒜蓉炒青菜"
+    ]
+   }
+  ],
+  "micro_precision": 1.0,
+  "micro_recall": 1.0,
+  "invented_prices": 0,
+  "unreadable_flagged": [
+   false
+  ]
+ }
+}
