@@ -68,6 +68,8 @@ input:focus, textarea:focus, select:focus, button:focus-visible { outline: 2px s
 .chip.pass { background: var(--ok-bg); color: var(--ok); }
 .chip.fail { background: var(--bad-bg); color: var(--bad); }
 .chip.unconfirmed { background: var(--warn-bg); color: var(--warn); }
+.gap { font-size: 13.5px; margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--chip); }
+.gap.found { background: var(--warn-bg); color: var(--warn); }
 .explain { background: var(--bg); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 12px 0; }
 .explain p { margin: 0 0 6px; }
 .label { font-size: 12px; color: var(--warn); }
@@ -221,6 +223,26 @@ function profileNote(d) { return (PROFILE[profileKey(d)] || PROFILE.regular)[1];
 
 function goalName(g) { return { max_kcal: "calorie cap", min_protein_g: "protein goal", budget: "budget" }[g] || g; }
 
+// Nutrition goals use three states from the server (met / not guaranteed / not met under the
+// current estimates); the budget keeps its own chip.
+const STATE_CHIP = { met: ["pass", "✓"], not_guaranteed: ["unconfirmed", "⚠"], not_met: ["fail", "✗"] };
+const GOAL_CHECK = { kcal_cap: "max_kcal", protein_goal: "min_protein_g" };
+function goalChip(name, value, states) {
+  const s = states && states[GOAL_CHECK[name]];
+  if (!s) return checkChip(name, value);
+  const [cls, mark] = STATE_CHIP[s.state] || ["", ""];
+  return `<span class="chip ${cls}">${mark} ${esc(s.text)}</span>`;
+}
+function onlyUnsure(rec) {
+  const st = rec.goal_states || {};
+  return (rec.unmet || []).length > 0 && rec.unmet.every((g) => st[g] && st[g].state === "not_guaranteed");
+}
+function unmetText(rec) {
+  const st = rec.goal_states || {}, unsure = [], missed = [];
+  for (const g of rec.unmet || []) ((st[g] && st[g].state === "not_guaranteed") ? unsure : missed).push(goalName(g));
+  return [missed.length ? `Not met: ${missed.join(", ")}.` : "", unsure.length ? `Not guaranteed (possible, but not at the cautious end of the range): ${unsure.join(", ")}.` : ""].filter(Boolean).join(" ");
+}
+
 function checkChip(name, value) {
   if (value === "n/a") return "";
   const text = {
@@ -243,7 +265,9 @@ function render(d) {
 
   const rec = d.recommendation, t = rec.totals || {}, infeasible = (rec.unmet || []).length > 0;
   let h = infeasible
-    ? `<div class="banner bad">Under the current estimates, not every goal can be met with this menu. This is the closest order. Not met: ${esc(rec.unmet.map(goalName).join(", "))}.</div>`
+    ? (onlyUnsure(rec)
+      ? `<div class="banner warn">Under the current estimates, no order on this menu is guaranteed to meet every goal. This is the closest order. ${esc(unmetText(rec))}</div>`
+      : `<div class="banner bad">Under the current estimates, not every goal can be met with this menu. This is the closest order. ${esc(unmetText(rec))}</div>`)
     : `<div class="banner ok">Meets your goals under the current estimates (${esc(profileLabel(d))} portions)${rec.checks && rec.checks.budget === "unconfirmed" ? ", but the budget can't be confirmed because a price is missing" : ""}. The restaurant's real portions and nutrition are unknown.</div>`;
   h += `<h3 style="margin-top:0">${esc(rec.summary)}</h3><ul class="order">`;
   for (const it of rec.items) {
@@ -258,7 +282,9 @@ function render(d) {
     <div class="stat"><span>Protein you eat (estimated range)</span><b>${range(t.protein_g, " g")}</b><span>most likely about ${t.protein_g ? t.protein_g.typical : "–"} g</span></div>
     <div class="stat"><span>Cost</span><b>${rec.cost != null ? money(rec.cost) : "Unknown"}</b><span>${rec.cost != null ? "full menu price of each order" : "no price for " + esc((rec.missing_prices || []).join(", "))}</span></div>
   </div>`;
-  h += `<div class="chips">${Object.entries(rec.checks || {}).map(([k, v]) => checkChip(k, v)).join("")}</div>`;
+  h += `<div class="chips">${Object.entries(rec.checks || {}).map(([k, v]) => goalChip(k, v, rec.goal_states)).join("")}</div>`;
+  const gap = rec.gap_suggestion;
+  if (gap) h += `<p class="gap ${gap.found ? "found" : ""}"><b>${gap.found ? "To close the gap:" : "Closing the gap:"}</b> ${esc(gap.text)}</p>`;
   h += `<div class="explain"><p>${esc(rec.explanation)}</p><p class="label">${esc(rec.uncertainty_note)}</p></div>`;
   h += `<p class="label"><b>Portion size: ${esc(profileLabel(d))}.</b> ${esc(profileNote(d))} These numbers are estimates from typical recipes and assumed order sizes, not measurements (assumption - needs verification). The calorie cap is checked against the high end of each range and the protein goal against the low end, but that is only as reliable as the recipe and portion assumptions.</p>`;
   h += importantNotes(d, rec);

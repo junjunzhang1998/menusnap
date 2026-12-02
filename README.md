@@ -56,6 +56,16 @@ photo / text ─► 1 Parse ─► 2 Estimate ───────────�
 - **Ranking:** with a protein goal, most protein (low estimate) wins; with only a kcal cap, best
   preference fit wins. If nothing meets every goal, the closest orders come back with trade-offs and
   a reason ("No order reaches 80 g…").
+- **Three goal labels:** each nutrition goal is shown as *met* (holds at the cautious end of the
+  range, the rule above), *not guaranteed* (fails at the cautious end but holds at the other end,
+  e.g. "could be as low as 33 g (goal 35 g); most likely about 41 g") or *not met* (fails even at
+  the optimistic end). The labels only describe the estimates; they change no decision.
+- **Closing the gap:** when a goal is *not guaranteed*, Python tries one change to the shown order
+  (add one menu dish at half or full, or eat the whole order of a half) and shows the cheapest one
+  that meets every goal, or says that none does. The optimizer already searches every order of up
+  to 2–4 dishes (by meal style), so in practice a working change adds one dish beyond that limit,
+  and the line says so. A separate check (`verify_goal_extras`) recomputes the labels and the
+  suggested order from the estimates; a suggestion that fails it is not shown.
 - **The LLM cannot override Python:** an answer is shown only if verify_order passes. After 2 failed
   revisions, MenuSnap shows a plain summary built from the optimizer's top order instead.
 ## Portion size (order-weight assumption)

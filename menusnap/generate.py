@@ -21,7 +21,9 @@ RULES = """Rules:
 - All numbers assume the portion profile in goals.portion_profile (the assumed full-order weight
   is in full_order_grams). Say the goals are met "under these estimates"; the restaurant's real
   portions and nutrition are unknown.
-- If the goals cannot all be met, say plainly which goal is not met and by how much.
+- If the goals cannot all be met, say plainly which goal is not met and by how much. A goal that
+  fails only at the pessimistic end (e.g. protein low estimate below the goal, high estimate above
+  it) is "not guaranteed under these estimates", not missed for certain.
 - Use the dish ids given (d1, d2, ...) in `order`.
 - claimed_totals: kcal_low/kcal_high/protein_low_g/protein_high_g/cost of YOUR order.
 - claims: meets_kcal_cap / meets_protein_goal are true or false when that goal is set, null when

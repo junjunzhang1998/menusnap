@@ -258,3 +258,72 @@ def critic_review(llm, trace: Trace, output: GeneratorOutput, dishes, records, g
                                 revision_instructions=verdict.revision_instructions)
         tool_info["llm_approved_despite_failure"] = True
     return report, verdict, tool_info
+
+
+def verify_goal_extras(states: dict, suggestion: dict | None, items: list[dict], dishes, records: dict[str, dict],
+                       goals: Goals) -> list[dict]:
+    """Checks for the goal labels and the "close the gap" line, recomputed independently from the
+    order: every number they show must be a computed value, and a suggested change must be one
+    change to the order, on this menu, that meets every goal at the pessimistic end."""
+    checks = []
+    t = evaluate(items, goals)["totals"] if items else None
+    expected = {}
+    if t:
+        if goals.max_kcal is not None:
+            expected["max_kcal"] = ("met" if t["kcal"]["high"] <= goals.max_kcal else
+                                    "not_guaranteed" if t["kcal"]["low"] <= goals.max_kcal else "not_met")
+        if goals.min_protein_g is not None:
+            expected["min_protein_g"] = ("met" if t["protein_g"]["low"] >= goals.min_protein_g else
+                                         "not_guaranteed" if t["protein_g"]["high"] >= goals.min_protein_g else "not_met")
+    got = {k: v["state"] for k, v in states.items()}
+    allowed = (_numbers_in(t) | _numbers_in(goals.model_dump())) if t else _numbers_in(goals.model_dump())
+    bad_numbers = [raw for s in states.values() for raw in NUMBER.findall(s["text"]) if not _matches(float(raw.replace(",", "")), allowed)]
+    ok = got == expected and not bad_numbers
+    checks.append(_check("goal_labels_match", ok, "Goal labels match the recomputed ranges." if ok else
+                         f"Goal labels {got} vs recomputed {expected}; unknown numbers {bad_numbers}."))
+
+    if suggestion is None:
+        return checks
+    problems = []
+    if not suggestion["found"]:
+        bad = [raw for raw in NUMBER.findall(suggestion["text"]) if not _matches(float(raw.replace(",", "")), _numbers_in(goals.model_dump()))]
+        if bad:
+            problems.append(f"unknown numbers {bad}")
+    else:
+        menu = {d.id: d for d in dishes}
+        new = suggestion["new_order"]
+        ids = [o["dish_id"] for o in new]
+        base = {i["dish_id"]: i["portion"] for i in items}
+        if any(i not in menu or not records.get(i, {}).get("estimate") for i in ids) or len(set(ids)) != len(ids):
+            problems.append("suggested order has an off-menu, unestimated or duplicate dish")
+        else:
+            new_items = [_item(menu[o["dish_id"]], records[o["dish_id"]]["estimate"], PORTIONS[o["portion"]]) for o in new]
+            added = [o for o in new if o["dish_id"] not in base]
+            changed = [o for o in new if o["dish_id"] in base and PORTIONS[o["portion"]] != base[o["dish_id"]]]
+            one_change = set(base) <= set(ids) and (
+                (len(added) == 1 and not changed) or (not added and len(changed) == 1 and base[changed[0]["dish_id"]] == 0.5))
+            if not one_change:
+                problems.append("suggestion is not exactly one added dish or one half-to-full change")
+            prefs = parse_preferences(goals.preferences)
+            for o in added:
+                est = records[o["dish_id"]]["estimate"]
+                if set(est["contains"]) & set(prefs["avoid_flags"]) or set(est["tags"]) & set(prefs["avoid_tags"]):
+                    problems.append(f"{o['dish_id']} contains something the user avoids")
+                if (suggestion["added_cost"] or None) != (menu[o["dish_id"]].price or None):
+                    problems.append("added cost is not the dish's menu price")
+            if not added and suggestion["added_cost"] not in (0, 0.0):
+                problems.append("an upsize should cost nothing extra")
+            ev = evaluate(new_items, goals)
+            if not ev["feasible"]:
+                problems.append(f"suggested order still misses {ev['unmet']}")
+            if ev["totals"] != suggestion["new_totals"] or ev["cost"] != suggestion["new_cost"]:
+                problems.append("suggested totals do not match the recomputed ones")
+            allowed = (_numbers_in(ev["totals"]) | _numbers_in(goals.model_dump()) | {float(ev["cost"] or 0)}
+                       | {float(suggestion["added_cost"] or 0)})
+            bad = [raw for raw in NUMBER.findall(suggestion["text"]) if not _matches(float(raw.replace(",", "")), allowed)]
+            if bad:
+                problems.append(f"unknown numbers {bad}")
+    checks.append(_check("gap_suggestion_verified", not problems,
+                         "The suggested change was recomputed and meets every goal." if suggestion["found"] and not problems else
+                         "No change suggested; the text uses only the goals." if not problems else "; ".join(problems)))
+    return checks

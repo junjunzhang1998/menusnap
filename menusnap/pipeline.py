@@ -14,10 +14,10 @@ import time
 from menusnap.estimate import match_and_estimate
 from menusnap.generate import fallback_output, generate, menu_payload, options_payload
 from menusnap.llm import LLMError, Trace
-from menusnap.optimize import optimize
+from menusnap.optimize import gap_suggestion, goal_states, optimize
 from menusnap.parse import needs_clarification, parse_menu
 from menusnap.schemas import Dish, Goals
-from menusnap.verify import critic_review, verify_order
+from menusnap.verify import critic_review, verify_goal_extras, verify_order
 
 MAX_REVISIONS = 2
 
@@ -229,10 +229,23 @@ def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, i
         else:
             final = verify_order(output, dishes, records, goals, payload, options)
             critic["measured_only"] = True  # A and B: reported, never used to change the answer
-    critic["checks"] = final["checks"]
-    critic["passed"] = final["passed"]
+    # Goal labels (met / not guaranteed / not met) and one "close the gap" change, both computed in
+    # Python from the final order and checked independently before they are shown.
+    states, suggestion, extra = {}, None, []
+    if final["items"]:
+        states = goal_states(final["recomputed"]["totals"], goals)
+        suggestion = gap_suggestion(final["items"], dishes, records, goals)
+        extra = verify_goal_extras(states, suggestion, final["items"], dishes, records, goals)
+        if suggestion is not None and not all(c["passed"] for c in extra):
+            result["warnings"].append("A suggested change failed its checks and is not shown.")
+            suggestion = None
+            extra = verify_goal_extras(states, None, final["items"], dishes, records, goals)
+    critic["checks"] = final["checks"] + extra
+    critic["passed"] = final["passed"] and all(c["passed"] for c in extra)
     result["critic"] = critic
     result["recommendation"] = _recommendation(output, final, opt_result)
+    result["recommendation"]["goal_states"] = states
+    result["recommendation"]["gap_suggestion"] = suggestion
     result["status_detail"] = opt_result["status"] if opt_result else ("infeasible" if final["recomputed"] and final["recomputed"]["unmet"] else "unchecked")
     result["metrics"] = {
         "hallucinated_dish_ids": final["hallucinated_dish_ids"],

@@ -316,3 +316,110 @@ def optimize(dishes: list[Dish], records: dict[str, dict], goals: Goals, top_k: 
         diag["why_infeasible"] = reasons
     result["diagnostics"] = diag
     return result
+
+
+# --- goal states and closing the gap (added on top of the rules above, which are unchanged) ------
+
+GOAL_KEYS = {"max_kcal": "kcal", "min_protein_g": "protein_g"}
+
+
+def goal_states(totals: dict, goals: Goals) -> dict:
+    """Three states per nutrition goal, all under the current estimates:
+    met            holds at the pessimistic end (high kcal <= cap, low protein >= goal) - the same rule
+                   the optimizer and verify_order use;
+    not_guaranteed fails at the pessimistic end but holds at the optimistic end;
+    not_met        fails even at the optimistic end (low kcal > cap, high protein < goal)."""
+    out = {}
+    if goals.max_kcal is not None:
+        k, cap = totals["kcal"], round(goals.max_kcal)
+        if k["high"] <= goals.max_kcal:
+            state, text = "met", f"Within the {cap} kcal cap, even at the high estimate of {k['high']} kcal"
+        elif k["low"] <= goals.max_kcal:
+            state, text = "not_guaranteed", f"Calorie cap not guaranteed: could be as high as {k['high']} kcal (cap {cap} kcal); most likely about {k['typical']} kcal"
+        else:
+            state, text = "not_met", f"Over the {cap} kcal cap, even at the low estimate of {k['low']} kcal"
+        out["max_kcal"] = {"state": state, "text": text, "goal": goals.max_kcal}
+    if goals.min_protein_g is not None:
+        p, goal = totals["protein_g"], round(goals.min_protein_g)
+        if p["low"] >= goals.min_protein_g:
+            state, text = "met", f"Protein goal met: at least {p['low']} g, even at the low estimate (goal {goal} g)"
+        elif p["high"] >= goals.min_protein_g:
+            state, text = "not_guaranteed", f"Protein goal not guaranteed: could be as low as {p['low']} g (goal {goal} g); most likely about {p['typical']} g"
+        else:
+            state, text = "not_met", f"Protein goal not met: at most {p['high']} g, even at the high estimate (goal {goal} g)"
+        out["min_protein_g"] = {"state": state, "text": text, "goal": goals.min_protein_g}
+    return out
+
+
+def _goal_phrase(key: str, goals: Goals) -> str:
+    return {"max_kcal": f"the {round(goals.max_kcal or 0)} kcal cap",
+            "min_protein_g": f"{round(goals.min_protein_g or 0)} g protein"}[key]
+
+
+def gap_suggestion(items: list[dict], dishes: list[Dish], records: dict[str, dict], goals: Goals) -> dict | None:
+    """If a goal is only "not guaranteed", look for ONE change that makes every goal hold at the
+    pessimistic end: eat the whole order of a dish ordered as a half (no extra cost: the full price
+    is already charged), or add one more menu dish at half or full. Only dishes on this menu with an
+    estimate, and not excluded by preferences, are tried. The cheapest working change is returned,
+    then the one adding the fewest high-estimate kcal. Returns None when no goal is "not guaranteed".
+    """
+    states = goal_states(_totals(items), goals)
+    open_goals = [k for k, s in states.items() if s["state"] == "not_guaranteed"]
+    if not open_goals:
+        return None
+    phrase = " and ".join(_goal_phrase(k, goals) for k in open_goals)
+    prefs = parse_preferences(goals.preferences)
+    menu = {d.id: d for d in dishes}
+    ordered = {i["dish_id"] for i in items}
+    max_items = MAX_ITEMS.get(goals.meal_style, 3)
+    moves = []
+    for idx, it in enumerate(items):
+        if it["portion"] == 0.5 and it["dish_id"] in menu:
+            new = list(items)
+            new[idx] = _item(menu[it["dish_id"]], records[it["dish_id"]]["estimate"], 1.0)
+            moves.append(("upsize", it["dish_id"], 1.0, 0.0, new))
+    for d in dishes:
+        est = records.get(d.id, {}).get("estimate")
+        if d.id in ordered or est is None:
+            continue
+        if set(est["contains"]) & set(prefs["avoid_flags"]) or set(est["tags"]) & set(prefs["avoid_tags"]):
+            continue
+        if d.price is None and goals.budget is not None:
+            continue  # could not confirm the budget
+        for p in (0.5, 1.0):
+            moves.append(("add", d.id, p, d.price, items + [_item(d, est, p)]))
+
+    best = None
+    for action, dish_id, portion, added_cost, new_items in moves:
+        ev = evaluate(new_items, goals)
+        if not ev["feasible"]:  # same rule as the optimizer: every goal holds at the pessimistic end
+            continue
+        key = (added_cost if added_cost is not None else float("inf"), ev["totals"]["kcal"]["high"])
+        if best is None or key < best[0]:
+            best = (key, action, dish_id, portion, added_cost, new_items, ev)
+    if best is None:
+        return {"found": False, "goals": open_goals,
+                "text": f"No single change on this menu (adding one dish, or eating the whole order of a half) "
+                        f"would guarantee {phrase} while still meeting your other goals, under the current estimates."}
+
+    _, action, dish_id, portion, added_cost, new_items, ev = best
+    d, t = menu[dish_id], ev["totals"]
+    name = d.name_en or d.name_original
+    if action == "upsize":
+        lead = f"Eat the whole order of {name} instead of half (no extra cost: the full price is already charged)"
+    else:
+        cost = "price not on the menu" if added_cost is None else f"+${added_cost:,.2f}"
+        lead = f"Add {'a full order' if portion == 1.0 else 'half an order'} of {name} ({cost})"
+    text = (f"{lead} to guarantee {phrase} under the current estimates: about {t['kcal']['low']}–{t['kcal']['high']} kcal "
+            f"and {t['protein_g']['low']}–{t['protein_g']['high']} g protein in total"
+            + (f", ${ev['cost']:,.2f} altogether" if ev["cost"] is not None else "") + ".")
+    if len(new_items) > max_items:
+        text += f" That is {len(new_items)} dishes, more than the {max_items} normally combined for this meal style."
+    return {"found": True, "goals": open_goals, "action": action, "dish_id": dish_id,
+            "portion": "full" if portion == 1.0 else "half", "added_cost": added_cost,
+            "new_order": [{"dish_id": i["dish_id"], "portion": i["portion_label"]} for i in new_items],
+            "new_totals": t, "new_cost": ev["cost"], "text": text}
+
+
+def _totals(items: list[dict]) -> dict:
+    return {"kcal": _sum(items, "kcal"), "protein_g": _sum(items, "protein_g")}
