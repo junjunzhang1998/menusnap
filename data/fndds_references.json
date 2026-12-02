@@ -1,0 +1,159 @@
+{
+  "_about": "USDA FNDDS mixed-dish values per 100 g, fetched on 2026-12-02 by scripts/build_usda_extras.py. Used only by the offline eval as an independent reference.",
+  "references": {
+    "pho": {
+      "fdc_id": 2707124,
+      "description": "Soup, pho, with meat",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 77,
+        "protein_g": 5.8,
+        "carbs_g": 5.6,
+        "fat_g": 3.3
+      }
+    },
+    "kung_pao_chicken": {
+      "fdc_id": 2706796,
+      "description": "Kung pao chicken",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 129,
+        "protein_g": 9.8,
+        "carbs_g": 6.9,
+        "fat_g": 7.0
+      }
+    },
+    "general_tsos_chicken": {
+      "fdc_id": 2706794,
+      "description": "General Tso chicken",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 295,
+        "protein_g": 12.9,
+        "carbs_g": 24.0,
+        "fat_g": 16.4
+      }
+    },
+    "sweet_and_sour_pork": {
+      "fdc_id": 2706401,
+      "description": "Sweet and sour pork",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 260,
+        "protein_g": 8.9,
+        "carbs_g": 25.5,
+        "fat_g": 13.6
+      }
+    },
+    "beef_and_broccoli": {
+      "fdc_id": 2706738,
+      "description": "Beef and broccoli",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 160,
+        "protein_g": 10.4,
+        "carbs_g": 5.1,
+        "fat_g": 10.6
+      }
+    },
+    "chow_mein": {
+      "fdc_id": 2706687,
+      "description": "Chicken or turkey chow mein or chop suey with noodles",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 131,
+        "protein_g": 9.9,
+        "carbs_g": 11.2,
+        "fat_g": 5.4
+      }
+    },
+    "spring_rolls": {
+      "fdc_id": 2708702,
+      "description": "Egg roll, with beef and/or pork",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 272,
+        "protein_g": 7.6,
+        "carbs_g": 27.0,
+        "fat_g": 14.7
+      }
+    },
+    "egg_fried_rice": {
+      "fdc_id": 2708951,
+      "description": "Rice, fried, meatless",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 174,
+        "protein_g": 3.8,
+        "carbs_g": 32.5,
+        "fat_g": 3.2
+      }
+    },
+    "wonton_soup": {
+      "fdc_id": 2709160,
+      "description": "Soup, wonton",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 33,
+        "protein_g": 2.4,
+        "carbs_g": 3.0,
+        "fat_g": 1.3
+      }
+    },
+    "hot_and_sour_soup": {
+      "fdc_id": 2707136,
+      "description": "Soup, hot and sour",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 39,
+        "protein_g": 2.6,
+        "carbs_g": 4.3,
+        "fat_g": 1.2
+      }
+    },
+    "pad_thai": {
+      "fdc_id": 2708807,
+      "description": "Pad Thai with seafood",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 147,
+        "protein_g": 6.8,
+        "carbs_g": 15.0,
+        "fat_g": 6.8
+      }
+    },
+    "miso_soup": {
+      "fdc_id": 2707455,
+      "description": "Soup, miso or tofu",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 24,
+        "protein_g": 2.2,
+        "carbs_g": 2.3,
+        "fat_g": 0.8
+      }
+    },
+    "edamame": {
+      "fdc_id": 2707436,
+      "description": "Edamame, cooked",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 140,
+        "protein_g": 11.5,
+        "carbs_g": 8.6,
+        "fat_g": 7.6
+      }
+    },
+    "dumplings": {
+      "fdc_id": 2708708,
+      "description": "Wonton, dumpling or pot sticker, steamed",
+      "data_type": "Survey (FNDDS)",
+      "per_100g": {
+        "calories_kcal": 113,
+        "protein_g": 6.9,
+        "carbs_g": 11.1,
+        "fat_g": 4.6
+      }
+    }
+  }
+}

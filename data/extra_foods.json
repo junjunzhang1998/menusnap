@@ -1,0 +1,117 @@
+{
+  "_about": "Per-100g USDA values for ingredients the MenuSnap knowledge base adds to Project 1's pinned list. Fetched by FDC ID on 2026-12-02 by scripts/build_usda_extras.py.",
+  "foods": {
+    "rice noodles": {
+      "fdc_id": 168914,
+      "description": "Rice noodles, cooked",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 108,
+        "protein_g": 1.8,
+        "carbs_g": 24.0,
+        "fat_g": 0.2
+      },
+      "aliases": [
+        "cooked rice noodles",
+        "rice vermicelli",
+        "米粉",
+        "河粉",
+        "bánh phở"
+      ]
+    },
+    "beef broth": {
+      "fdc_id": 172923,
+      "description": "Soup, beef broth, cubed, prepared with water",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 3,
+        "protein_g": 0.2,
+        "carbs_g": 0.2,
+        "fat_g": 0.1
+      },
+      "aliases": [
+        "broth",
+        "beef stock",
+        "牛肉汤"
+      ]
+    },
+    "sesame paste": {
+      "fdc_id": 170191,
+      "description": "Seeds, sesame butter, paste",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 586,
+        "protein_g": 18.1,
+        "carbs_g": 24.1,
+        "fat_g": 50.9
+      },
+      "aliases": [
+        "chinese sesame paste",
+        "芝麻酱",
+        "tahini"
+      ]
+    },
+    "green beans": {
+      "fdc_id": 169141,
+      "description": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 35,
+        "protein_g": 1.9,
+        "carbs_g": 7.9,
+        "fat_g": 0.3
+      },
+      "aliases": [
+        "string beans",
+        "snap beans",
+        "四季豆",
+        "豆角"
+      ]
+    },
+    "cucumber": {
+      "fdc_id": 168409,
+      "description": "Cucumber, with peel, raw",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 15,
+        "protein_g": 0.7,
+        "carbs_g": 3.6,
+        "fat_g": 0.1
+      },
+      "aliases": [
+        "cucumbers",
+        "黄瓜"
+      ]
+    },
+    "miso": {
+      "fdc_id": 172442,
+      "description": "Miso",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 198,
+        "protein_g": 12.8,
+        "carbs_g": 25.4,
+        "fat_g": 6.0
+      },
+      "aliases": [
+        "miso paste",
+        "味噌"
+      ]
+    },
+    "edamame": {
+      "fdc_id": 168411,
+      "description": "Edamame, frozen, prepared",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 121,
+        "protein_g": 11.9,
+        "carbs_g": 8.9,
+        "fat_g": 5.2
+      },
+      "aliases": [
+        "soybeans in pods",
+        "毛豆"
+      ]
+    }
+  }
+}
