@@ -1,0 +1,10 @@
+# Project 1 original (its own git repo). A copy of the parts MenuSnap reuses is in p1/.
+project1/
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+eval/results/*.tmp
