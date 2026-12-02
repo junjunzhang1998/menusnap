@@ -24,7 +24,7 @@ dev = [
 testpaths = ["tests", "p1/tests"]
 # p1/ holds an unchanged copy of Project 1's tools.py and usda.py, which import each other as
 # top-level modules, so p1/ goes on the path too.
-pythonpath = [".", "p1"]
+pythonpath = [".", "p1", "tests"]
 markers = ["live: calls a real external service (USDA or Vertex AI)"]
 addopts = "-m 'not live' --import-mode=importlib"
 
