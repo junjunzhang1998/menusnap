@@ -12,8 +12,9 @@ nutrition number is labeled as an estimate.
 
 1. **Photo → order.** Click *use the demo menu*, set Max kcal 900, Min protein 35,
    Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect: Kung Pao Chicken listed
-   under *Good to know* as not recommended (peanuts), an order such as half Hot & Sour Soup + full
-   Salt & Pepper Shrimp with kcal/protein ranges and cost, and alternatives. Open *How this
+   under *Good to know* as not recommended (peanuts), and half Hot & Sour Soup + full Salt & Pepper
+   Shrimp: about 352–766 kcal, 36–55 g protein, $25.45. It is the only order that meets every goal,
+   so *Other good options* says none. Open *How this
    recommendation was generated* to see the extracted menu, matched recipes, per-dish estimates,
    the optimizer's ranked options, and the critic's verify_order checks.
 2. **Impossible goals and missing prices.** Switch to *Type dishes* → *Load the sample menu and

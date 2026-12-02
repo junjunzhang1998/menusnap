@@ -250,6 +250,8 @@ function render(d) {
     h += `<h3>Other good options</h3><div class="alts">` + rec.alternatives.map((o) => `<div class="alt"><b>${o.items.map((i) => `${i.portion === 0.5 ? "Half" : "Full"} ${esc(dishName(i))}`).join(" + ")}</b>
       <div class="hint">${range(o.totals.kcal, " kcal")} · ${range(o.totals.protein_g, " g protein")} · ${o.cost != null ? money(o.cost) : "cost unknown"}</div>
       ${o.trade_offs.length ? `<div class="hint">${o.trade_offs.map(esc).join(" ")}</div>` : ""}</div>`).join("") + `</div>`;
+  } else if (!infeasible) {
+    h += `<h3>Other good options</h3><p class="hint">None: this is the only order of these dishes that meets every goal.</p>`;
   }
   h += howGenerated(d);
   el.innerHTML = h;
