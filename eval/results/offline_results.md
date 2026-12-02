@@ -10,10 +10,10 @@ No network and no real LLM: the matcher, generator and critic are the determinis
 | s01_protein_kcal_en | C | feasible | feasible | yes | full Hot and Sour Soup, full Salt and Pepper Shrimp |  |
 | s02_kcal_only_noodles | B | feasible | feasible | yes | full Beef Noodle Soup |  |
 | s02_kcal_only_noodles | C | feasible | feasible | yes | full Beef Noodle Soup |  |
-| s03_chinese_only_kcal | B | feasible | feasible | yes | half 酸辣汤, half 红烧肉, half 米饭 |  |
-| s03_chinese_only_kcal | C | feasible | feasible | yes | half 酸辣汤, half 红烧肉, half 米饭 |  |
-| s04_chinese_only_protein | B | feasible | feasible | yes | full 牛肉麵, half 椒鹽蝦 |  |
-| s04_chinese_only_protein | C | feasible | feasible | yes | full 牛肉麵, half 椒鹽蝦 |  |
+| s03_chinese_only_kcal | B | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
+| s03_chinese_only_kcal | C | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
+| s04_chinese_only_protein | B | feasible | feasible | yes | full Beef Noodle Soup, half Salt and Pepper Shrimp |  |
+| s04_chinese_only_protein | C | feasible | feasible | yes | full Beef Noodle Soup, half Salt and Pepper Shrimp |  |
 | s05_all_prices_missing | B | feasible | feasible | yes | half Pho, half Pad Thai |  |
 | s05_all_prices_missing | C | feasible | feasible | yes | half Pho, half Pad Thai |  |
 | s06_some_prices_missing | B | feasible | feasible | yes | full Hainanese Chicken Rice, full Miso Soup |  |
@@ -36,8 +36,8 @@ No network and no real LLM: the matcher, generator and critic are the determinis
 | s14_no_peanuts | C | feasible | feasible | yes | full Beef with Broccoli, half Steamed Rice |  |
 | s15_no_pork_no_spicy | B | feasible | feasible | yes | full Teriyaki Chicken Rice Bowl |  |
 | s15_no_pork_no_spicy | C | feasible | feasible | yes | full Teriyaki Chicken Rice Bowl |  |
-| s16_chinese_preferences | B | feasible | feasible | yes | full 西兰花牛肉, half 番茄炒蛋 |  |
-| s16_chinese_preferences | C | feasible | feasible | yes | full 西兰花牛肉, half 番茄炒蛋 |  |
+| s16_chinese_preferences | B | feasible | feasible | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
+| s16_chinese_preferences | C | feasible | feasible | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
 | s17_light_style | B | feasible | feasible | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
 | s17_light_style | C | feasible | feasible | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
 | s18_solo_style | B | feasible | feasible | yes | full Beef Noodle Soup, half Hot and Sour Soup |  |

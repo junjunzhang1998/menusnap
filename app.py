@@ -1,4 +1,9 @@
-"""MenuSnap web app (FastAPI). Cloud Run entrypoint: uvicorn app:app --host 0.0.0.0 --port $PORT"""
+"""MenuSnap web app (FastAPI). Cloud Run entrypoint: uvicorn app:app --host 0.0.0.0 --port $PORT
+
+Users always get the production pipeline (mode C: estimate + RAG, optimizer, generator,
+tool-assisted critic, deterministic verification). Modes A and B exist only inside
+menusnap/pipeline.py for the ablation study in eval/run_live.py; the public API cannot select them.
+"""
 
 import logging
 import threading
@@ -18,6 +23,7 @@ STATIC = ROOT / "static"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"}
 MEAL_STYLES = {"any", "solo", "sharing", "light"}
+PRODUCTION_MODE = "C"  # fixed: a "mode" field sent by a client is ignored
 
 log = logging.getLogger("menusnap")
 
@@ -71,7 +77,6 @@ def _error(status: int, message: str) -> JSONResponse:
 
 @app.post("/api/recommend")
 async def recommend(
-    mode: str = Form("C"),
     menu_text: str = Form(""),
     max_kcal: str = Form(""),
     min_protein_g: str = Form(""),
@@ -91,8 +96,6 @@ async def recommend(
         )
     except ValueError as e:
         return _error(400, str(e))
-    if mode.upper() not in ("A", "B", "C"):
-        return _error(400, "mode must be A, B or C.")
 
     image_bytes, mime = None, "image/png"
     if use_demo_image:
@@ -111,7 +114,7 @@ async def recommend(
     try:
         # Plain function; FastAPI runs it in a worker thread so the event loop stays free.
         from starlette.concurrency import run_in_threadpool
-        result = await run_in_threadpool(run, llm, embedder, goals, mode, text, image_bytes, mime)
+        result = await run_in_threadpool(run, llm, embedder, goals, PRODUCTION_MODE, text, image_bytes, mime)
     except Exception:
         log.exception("pipeline failed")
         return _error(500, "Something went wrong while building your recommendation. Please try again.")

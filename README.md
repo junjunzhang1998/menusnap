@@ -10,18 +10,29 @@ nutrition number is labeled as an estimate.
 
 ## Try it: 3 tasks for graders
 
-1. **Photo → order (mode C).** Click *use the demo menu*, set Max kcal 900, Min protein 35,
-   Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect: Kung Pao Chicken excluded
-   (peanuts), an order such as half Hot & Sour Soup + full Salt & Pepper Shrimp with kcal/protein
-   ranges and cost, alternatives, and a passing *Checks* list with verify_order called by the critic.
+1. **Photo → order.** Click *use the demo menu*, set Max kcal 900, Min protein 35,
+   Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect: Kung Pao Chicken listed
+   under *Good to know* as not recommended (peanuts), an order such as half Hot & Sour Soup + full
+   Salt & Pepper Shrimp with kcal/protein ranges and cost, and alternatives. Open *How this
+   recommendation was generated* to see the extracted menu, matched recipes, per-dish estimates,
+   the optimizer's ranked options, and the critic's verify_order checks.
 2. **Impossible goals and missing prices.** Switch to *Type dishes* → *Load the sample menu and
    goals*, change Min protein to 80, keep Max kcal 900. Expect a red banner naming the unmet goal, the
    closest order with its trade-offs ("…g short of the 80 g goal"), Peking Duck shown as *no match*
    (not in the knowledge base, never ordered), and, for any order that includes the shrimp (no price
    on the menu), the budget marked "unconfirmed" rather than met.
-3. **Ablation A vs C.** Run the same input in mode **A** (generator only) and mode **C**. Mode A's
-   checks are measured but not enforced, so you may see mismatched numbers or goals missed; mode C's
-   numbers always come from Python and pass verify_order. Full results: [eval/results/live_results.md](eval/results/live_results.md).
+3. **Half portions to fit a tight calorie cap.** Switch to *Type dishes* and enter:
+   ```
+   General Tso's Chicken 15.00
+   Sweet and Sour Pork 15.00
+   Plain Congee 5.00
+   ```
+   Set Max kcal 650 and Min protein 12, leave Budget empty, then *Recommend my order*. A full
+   portion of either fried dish has a high estimate over 650 kcal, so the optimizer has to use half
+   portions. Expected (the optimizer's option 1; offline scenario `s20`): **half General Tso's
+   Chicken + half Plain Congee**, about 250–630 kcal and 13–25 g protein, cost $20.00, with the
+   note that each half portion is still charged the full price. In *How this recommendation was
+   generated*, step 4 shows the ranked options and step 5 shows verify_order recomputing the totals.
 
 ## How it works
 
@@ -41,7 +52,30 @@ photo / text ─► 1 Parse ─► 2 Estimate ───────────�
   a reason ("No order reaches 80 g…").
 - **The LLM cannot override Python:** an answer is shown only if verify_order passes. After 2 failed
   revisions, MenuSnap shows a plain summary built from the optimizer's top order instead.
-- **Modes:** A = generator only, B = optimizer + generator, C = B + critic (default).
+## One production pipeline, two experimental baselines
+
+Users always get the full pipeline above (internally called **mode C**: estimate + RAG,
+optimizer, generator, tool-assisted critic, deterministic verification). The web API has no mode
+setting, and a `mode` field sent by hand is ignored ([app.py](app.py)).
+
+Two weaker variants stay inside [menusnap/pipeline.py](menusnap/pipeline.py) only for the
+ablation study: **A** = generator only (the LLM picks dishes and adds up numbers itself) and
+**B** = optimizer + generator (no critic). Reproduce the A/B/C comparison with
+`uv run python -m eval.run_live` (real Gemini, costs tokens). Results from the last run are in
+[eval/results/live_results.md](eval/results/live_results.md). In short:
+
+| 24 scenarios | A | B | C |
+|---|---|---|---|
+| All scenario checks pass | 10/24 | 24/24 | 24/24 |
+| Goals met (20 feasible scenarios) | 40% | 100% | 100% |
+| Tokens per run (mean) | 2,245 | 2,358 | 5,692 |
+| Median latency | 1.6 s | 1.7 s | 3.2 s |
+
+The optimizer is what made the difference. B and C both passed every scenario; the critic revised
+only 1 of 24 answers and roughly doubled the tokens and latency. MenuSnap keeps it in production
+as a safety net: in tests with deliberately wrong answers it catches and fixes them, and its numeric veto
+means the LLM's text can never contradict the computed totals. But this eval did not show a
+measurable benefit over B.
 
 ## Where each concept lives
 
@@ -54,7 +88,7 @@ photo / text ─► 1 Parse ─► 2 Estimate ───────────�
 | **Generator / critic** | [menusnap/generate.py](menusnap/generate.py), [menusnap/verify.py](menusnap/verify.py) (`verify_order` tool + LLM critic, harness enforces the tool and the numeric veto), [menusnap/pipeline.py](menusnap/pipeline.py) (modes A/B/C, revision loop, fallback) |
 | **Offline eval** | [eval/scenarios.json](eval/scenarios.json) (24 scenarios), [eval/checks.py](eval/checks.py), [eval/run_offline.py](eval/run_offline.py), [eval/fakes.py](eval/fakes.py), results in [eval/results/offline_results.md](eval/results/offline_results.md): scenarios, retrieval hit@k/MRR per channel, USDA FNDDS reference check |
 | **Live eval / ablation** | [eval/run_live.py](eval/run_live.py) → [eval/results/live_results.md](eval/results/live_results.md): A/B/C metrics, LLM matcher accuracy, photo extraction precision/recall ([eval/images/](eval/images/), drawn by [scripts/make_menu_images.py](scripts/make_menu_images.py)) |
-| **Web UI** | [static/index.html](static/index.html), [app.py](app.py) |
+| **Web UI** | [static/index.html](static/index.html) (plain-language result + *How this recommendation was generated*), [app.py](app.py) (production API, always mode C) |
 
 ## Run locally
 
