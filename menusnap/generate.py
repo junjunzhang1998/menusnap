@@ -18,6 +18,9 @@ RULES = """Rules:
 - Every nutrition number is an estimate ("assumption - needs verification"); say so briefly.
 - If a price is missing, the budget cannot be confirmed: say which dish has no price.
 - A half portion is still charged the full price.
+- All numbers assume the portion profile in goals.portion_profile (the assumed full-order weight
+  is in full_order_grams). Say the goals are met "under these estimates"; the restaurant's real
+  portions and nutrition are unknown.
 - If the goals cannot all be met, say plainly which goal is not met and by how much.
 - Use the dish ids given (d1, d2, ...) in `order`.
 - claimed_totals: kcal_low/kcal_high/protein_low_g/protein_high_g/cost of YOUR order.
@@ -50,7 +53,8 @@ def _compact_option(opt: dict) -> dict:
     return {
         "rank": opt["rank"],
         "items": [{"dish_id": i["dish_id"], "name": i["name_en"] or i["name_original"], "portion": i["portion_label"],
-                   "kcal": i["kcal"], "protein_g": i["protein_g"], "price": i["price"]} for i in opt["items"]],
+                   "kcal": i["kcal"], "protein_g": i["protein_g"], "price": i["price"],
+                   "full_order_grams": i["order_grams"], "eaten_grams": i["eaten_grams"]} for i in opt["items"]],
         "totals": opt["totals"],
         "cost": opt["cost"],
         "checks": opt["checks"],
@@ -83,6 +87,7 @@ def menu_payload(goals: Goals, dishes, records: dict[str, dict]) -> dict:
             row["estimate"] = {
                 "full_serving_kcal": {k: round(v) for k, v in full["kcal"].items()},
                 "full_serving_protein_g": {k: round(v) for k, v in full["protein_g"].items()},
+                "full_order_grams": {"low": full["grams"]["low"], "high": full["grams"]["high"]},
                 "contains": est["contains"],
                 "tags": est["tags"],
             }

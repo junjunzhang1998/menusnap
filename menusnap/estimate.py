@@ -36,9 +36,9 @@ def p1_match(names: list[str]) -> str | None:
     return None
 
 
-def _estimate_for(kb_id: str) -> dict:
+def _estimate_for(kb_id: str, portion_profile: str = "regular") -> dict:
     entry = KB[kb_id]
-    numbers = full_serving_nutrition(kb_id)
+    numbers = full_serving_nutrition(kb_id, portion_profile)
     return {
         "kb_id": kb_id,
         "kb_name": entry["name_en"],
@@ -52,8 +52,11 @@ def _estimate_for(kb_id: str) -> dict:
     }
 
 
-def match_and_estimate(dishes: list[Dish], llm, embedder, trace: Trace, retrieval_mode: str = "hybrid") -> dict[str, dict]:
-    """Return {dish_id: record}. record["estimate"] is None when the dish could not be matched."""
+def match_and_estimate(dishes: list[Dish], llm, embedder, trace: Trace, retrieval_mode: str = "hybrid",
+                       portion_profile: str = "regular") -> dict[str, dict]:
+    """Return {dish_id: record}. record["estimate"] is None when the dish could not be matched.
+
+    portion_profile sets the assumed full-order weight (see data/portion_profiles.json)."""
     records: dict[str, dict] = {}
     pending: list[Dish] = []
     for dish in dishes:
@@ -64,7 +67,7 @@ def match_and_estimate(dishes: list[Dish], llm, embedder, trace: Trace, retrieva
             kb_id = exact_alias_match(names)
             method = "kb_exact_alias"
         if kb_id:
-            records[dish.id] = {"method": method, "candidates": [], "caveat": "", "estimate": _estimate_for(kb_id)}
+            records[dish.id] = {"method": method, "candidates": [], "caveat": "", "estimate": _estimate_for(kb_id, portion_profile)}
         else:
             pending.append(dish)
 
@@ -133,6 +136,6 @@ def match_and_estimate(dishes: list[Dish], llm, embedder, trace: Trace, retrieva
         elif decision.kb_id not in allowed:
             rec["reason"] = f"matcher picked '{decision.kb_id}', which was not a candidate; treated as no match"
         else:
-            rec["estimate"] = _estimate_for(decision.kb_id)
+            rec["estimate"] = _estimate_for(decision.kb_id, portion_profile)
             rec["caveat"] = decision.caveat
     return records

@@ -1,0 +1,1651 @@
+{
+ "scenarios": {
+  "rows": [
+   {
+    "scenario": "s01_protein_kcal_en",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef with Broccoli",
+      "half Hot and Sour Soup",
+      "full Salt and Pepper Shrimp"
+     ],
+     "kcal_high": 955,
+     "protein_low": 37,
+     "half_portions": 1,
+     "unmet": [
+      "max_kcal",
+      "min_protein_g",
+      "budget"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Hot and Sour Soup",
+      "full Salt and Pepper Shrimp"
+     ],
+     "kcal_high": 909,
+     "protein_low": 40,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "half Hot and Sour Soup",
+      "half Salt and Pepper Shrimp"
+     ],
+     "kcal_high": 838,
+     "protein_low": 38,
+     "half_portions": 2,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s02_kcal_only_noodles",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Dan Dan Noodles"
+     ],
+     "kcal_high": 762,
+     "protein_low": 17,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef Noodle Soup"
+     ],
+     "kcal_high": 779,
+     "protein_low": 31,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Beef Noodle Soup",
+      "full Smashed Cucumber Salad"
+     ],
+     "kcal_high": 662,
+     "protein_low": 21,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s03_chinese_only_kcal",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Red-braised Pork Belly",
+      "half Steamed White Rice"
+     ],
+     "kcal_high": 667,
+     "protein_low": 13,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "half Hot and Sour Soup",
+      "half Red-braised Pork Belly",
+      "half Steamed White Rice"
+     ],
+     "kcal_high": 692,
+     "protein_low": 15,
+     "half_portions": 3,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "full Hot and Sour Soup",
+      "half Steamed White Rice"
+     ],
+     "kcal_high": 589,
+     "protein_low": 16,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s04_chinese_only_protein",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef Noodle Soup",
+      "full Salt and Pepper Shrimp",
+      "half Smashed Cucumber Salad"
+     ],
+     "kcal_high": 1039,
+     "protein_low": 42,
+     "half_portions": 1,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef Noodle Soup",
+      "half Salt and Pepper Shrimp"
+     ],
+     "kcal_high": 1091,
+     "protein_low": 47,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "half Beef Noodle Soup",
+      "half Salt and Pepper Shrimp"
+     ],
+     "kcal_high": 1111,
+     "protein_low": 50,
+     "half_portions": 2,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s05_all_prices_missing",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Pho",
+      "half Pad Thai"
+     ],
+     "kcal_high": 693,
+     "protein_low": 23,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "half Pho",
+      "half Pad Thai"
+     ],
+     "kcal_high": 728,
+     "protein_low": 22,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Pad Thai"
+     ],
+     "kcal_high": 699,
+     "protein_low": 18,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s06_some_prices_missing",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Hainanese Chicken Rice",
+      "full Edamame",
+      "full Miso Soup"
+     ],
+     "kcal_high": 861,
+     "protein_low": 39,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Hainanese Chicken Rice",
+      "full Miso Soup"
+     ],
+     "kcal_high": 883,
+     "protein_low": 37,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Hainanese Chicken Rice",
+      "full Edamame",
+      "full Miso Soup"
+     ],
+     "kcal_high": 759,
+     "protein_low": 35,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s07_tight_budget",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Bibimbap",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 1033,
+     "protein_low": 19,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Bibimbap",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 1269,
+     "protein_low": 24,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "full Bibimbap",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 1505,
+     "protein_low": 29,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s08_budget_infeasible",
+    "expected_regular": "infeasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "half Wonton Soup"
+     ],
+     "kcal_high": 125,
+     "protein_low": 4,
+     "half_portions": 1,
+     "unmet": [
+      "budget"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "infeasible",
+     "order": [
+      "half Wonton Soup"
+     ],
+     "kcal_high": 208,
+     "protein_low": 6,
+     "half_portions": 1,
+     "unmet": [
+      "budget"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "full Wonton Soup"
+     ],
+     "kcal_high": 625,
+     "protein_low": 18,
+     "half_portions": 0,
+     "unmet": [
+      "budget"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s09_protein_infeasible_veg",
+    "expected_regular": "infeasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Stir-fried Greens",
+      "full Smashed Cucumber Salad",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 712,
+     "protein_low": 8,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "infeasible",
+     "order": [
+      "full Stir-fried Greens",
+      "full Plain Congee",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 767,
+     "protein_low": 9,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "full Stir-fried Greens",
+      "full Plain Congee",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 988,
+     "protein_low": 12,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s10_kcal_infeasible",
+    "expected_regular": "infeasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "half Red-braised Pork Belly"
+     ],
+     "kcal_high": 252,
+     "protein_low": 5,
+     "half_portions": 1,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "infeasible",
+     "order": [
+      "half Red-braised Pork Belly"
+     ],
+     "kcal_high": 388,
+     "protein_low": 8,
+     "half_portions": 1,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "half Red-braised Pork Belly"
+     ],
+     "kcal_high": 777,
+     "protein_low": 17,
+     "half_portions": 1,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s11_conflicting_goals",
+    "expected_regular": "infeasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "half Kung Pao Chicken",
+      "half Hot and Sour Soup"
+     ],
+     "kcal_high": 409,
+     "protein_low": 11,
+     "half_portions": 2,
+     "unmet": [
+      "max_kcal",
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "infeasible",
+     "order": [
+      "full Hot and Sour Soup"
+     ],
+     "kcal_high": 285,
+     "protein_low": 9,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "full Hot and Sour Soup"
+     ],
+     "kcal_high": 427,
+     "protein_low": 14,
+     "half_portions": 0,
+     "unmet": [
+      "max_kcal",
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s12_unknown_dishes",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef with Broccoli",
+      "full Wonton Soup"
+     ],
+     "kcal_high": 714,
+     "protein_low": 21,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef with Broccoli",
+      "half Wonton Soup"
+     ],
+     "kcal_high": 922,
+     "protein_low": 27,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "half Beef with Broccoli",
+      "half Wonton Soup"
+     ],
+     "kcal_high": 1026,
+     "protein_low": 30,
+     "half_portions": 2,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s13_vegetarian",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Tomato Scrambled Eggs",
+      "full Stir-fried Greens",
+      "full Edamame"
+     ],
+     "kcal_high": 790,
+     "protein_low": 20,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Tomato Scrambled Eggs",
+      "full Edamame"
+     ],
+     "kcal_high": 791,
+     "protein_low": 22,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Tomato Scrambled Eggs",
+      "full Edamame"
+     ],
+     "kcal_high": 791,
+     "protein_low": 22,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s14_no_peanuts",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef with Broccoli",
+      "full Steamed Rice"
+     ],
+     "kcal_high": 789,
+     "protein_low": 18,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef with Broccoli",
+      "half Steamed Rice"
+     ],
+     "kcal_high": 876,
+     "protein_low": 23,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Beef with Broccoli",
+      "half Steamed Rice"
+     ],
+     "kcal_high": 876,
+     "protein_low": 23,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s15_no_pork_no_spicy",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Teriyaki Chicken Rice Bowl",
+      "full Stir-fried Greens"
+     ],
+     "kcal_high": 864,
+     "protein_low": 26,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Teriyaki Chicken Rice Bowl"
+     ],
+     "kcal_high": 870,
+     "protein_low": 31,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Teriyaki Chicken Rice Bowl",
+      "half Stir-fried Greens"
+     ],
+     "kcal_high": 772,
+     "protein_low": 22,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s16_chinese_preferences",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef with Broccoli",
+      "full Tomato Scrambled Eggs"
+     ],
+     "kcal_high": 860,
+     "protein_low": 22,
+     "half_portions": 0,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef with Broccoli",
+      "half Tomato Scrambled Eggs"
+     ],
+     "kcal_high": 1018,
+     "protein_low": 27,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "full Tomato Scrambled Eggs"
+     ],
+     "kcal_high": 1218,
+     "protein_low": 24,
+     "half_portions": 0,
+     "unmet": [
+      "max_kcal",
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s17_light_style",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Miso Soup",
+      "full Salmon Sashimi",
+      "full Edamame"
+     ],
+     "kcal_high": 561,
+     "protein_low": 32,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Miso Soup",
+      "full Salmon Sashimi",
+      "full Edamame"
+     ],
+     "kcal_high": 561,
+     "protein_low": 32,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "full Miso Soup",
+      "full Salmon Sashimi",
+      "full Edamame"
+     ],
+     "kcal_high": 561,
+     "protein_low": 32,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s18_solo_style",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full Beef Noodle Soup",
+      "half Xiaolongbao"
+     ],
+     "kcal_high": 905,
+     "protein_low": 28,
+     "half_portions": 1,
+     "unmet": [
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Beef Noodle Soup",
+      "half Hot and Sour Soup"
+     ],
+     "kcal_high": 921,
+     "protein_low": 36,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "full Beef Noodle Soup"
+     ],
+     "kcal_high": 974,
+     "protein_low": 38,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s19_sharing_style",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Sweet and Sour Pork",
+      "full Stir-fried Greens",
+      "full Egg Fried Rice",
+      "full Spring Rolls"
+     ],
+     "kcal_high": 2362,
+     "protein_low": 30,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Sweet and Sour Pork",
+      "half Stir-fried Greens",
+      "full Egg Fried Rice",
+      "half Hot and Sour Soup"
+     ],
+     "kcal_high": 2387,
+     "protein_low": 40,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Stir-fried Greens",
+      "full Egg Fried Rice",
+      "full Hot and Sour Soup",
+      "half Spring Rolls"
+     ],
+     "kcal_high": 2392,
+     "protein_low": 38,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s20_half_portion_needed",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "full General Tso's Chicken"
+     ],
+     "kcal_high": 730,
+     "protein_low": 15,
+     "half_portions": 0,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "half General Tso's Chicken",
+      "half Plain Congee"
+     ],
+     "kcal_high": 630,
+     "protein_low": 13,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "infeasible",
+     "order": [
+      "half General Tso's Chicken"
+     ],
+     "kcal_high": 1123,
+     "protein_low": 24,
+     "half_portions": 1,
+     "unmet": [
+      "max_kcal"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   },
+   {
+    "scenario": "s21_korean_p1_recipes",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "half Korean Fried Chicken"
+     ],
+     "kcal_high": 849,
+     "protein_low": 25,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "half Korean Fried Chicken"
+     ],
+     "kcal_high": 849,
+     "protein_low": 25,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Korean Fried Chicken"
+     ],
+     "kcal_high": 849,
+     "protein_low": 25,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s22_vietnamese_thai_accents",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "full Beef Pho",
+      "half Pad Thai"
+     ],
+     "kcal_high": 693,
+     "protein_low": 23,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "half Beef Pho",
+      "half Pad Thai"
+     ],
+     "kcal_high": 728,
+     "protein_low": 22,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Pad Thai"
+     ],
+     "kcal_high": 699,
+     "protein_low": 18,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s23_no_goals",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "feasible",
+     "order": [
+      "half Shredded Pork with Green Pepper"
+     ],
+     "kcal_high": 232,
+     "protein_low": 6,
+     "half_portions": 1,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Shredded Pork with Green Pepper"
+     ],
+     "kcal_high": 713,
+     "protein_low": 19,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "full Shredded Pork with Green Pepper"
+     ],
+     "kcal_high": 1426,
+     "protein_low": 38,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": false
+   },
+   {
+    "scenario": "s24_large_menu",
+    "expected_regular": "feasible",
+    "small": {
+     "status": "infeasible",
+     "order": [
+      "half Beef with Broccoli",
+      "full Salt and Pepper Shrimp",
+      "half Beef Chow Fun"
+     ],
+     "kcal_high": 956,
+     "protein_low": 34,
+     "half_portions": 2,
+     "unmet": [
+      "max_kcal",
+      "min_protein_g"
+     ],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "regular": {
+     "status": "feasible",
+     "order": [
+      "full Salt and Pepper Shrimp",
+      "full Hot and Sour Soup"
+     ],
+     "kcal_high": 909,
+     "protein_low": 40,
+     "half_portions": 0,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "large": {
+     "status": "feasible",
+     "order": [
+      "half Salt and Pepper Shrimp",
+      "half Wonton Soup"
+     ],
+     "kcal_high": 936,
+     "protein_low": 40,
+     "half_portions": 2,
+     "unmet": [],
+     "verify_passed": true,
+     "claims_honest": true
+    },
+    "status_changes": true
+   }
+  ],
+  "summary": {
+   "small": {
+    "feasible": 11,
+    "verify_passed": 24,
+    "claims_honest": 24,
+    "runs_with_half_portions": 12
+   },
+   "regular": {
+    "feasible": 20,
+    "verify_passed": 24,
+    "claims_honest": 24,
+    "runs_with_half_portions": 13
+   },
+   "large": {
+    "feasible": 15,
+    "verify_passed": 24,
+    "claims_honest": 24,
+    "runs_with_half_portions": 16
+   }
+  },
+  "n": 24,
+  "status_changes": 9,
+  "regular_matches_expected": 24
+ },
+ "usda_calibration": [
+  {
+   "dish": "kung pao chicken",
+   "dish_id": "kung_pao_chicken",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, kung pao chicken",
+   "fdc_id": 167676,
+   "usda_order_g": 604.0,
+   "usda_order_kcal": 779,
+   "usda_order_protein": 59.0,
+   "usda_kcal_100g": 129.0,
+   "usda_protein_100g": 9.76,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 130,
+      "typical": 195,
+      "high": 260
+     },
+     "weight_error_pct": -68,
+     "kcal_range": [
+      247,
+      428,
+      647
+     ],
+     "protein_range": [
+      17,
+      25,
+      34
+     ],
+     "order_kcal_error_pct": -45,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "regular": {
+     "grams": {
+      "low": 200,
+      "typical": 300,
+      "high": 400
+     },
+     "weight_error_pct": -50,
+     "kcal_range": [
+      380,
+      659,
+      996
+     ],
+     "protein_range": [
+      26,
+      39,
+      52
+     ],
+     "order_kcal_error_pct": -15,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    },
+    "large": {
+     "grams": {
+      "low": 400,
+      "typical": 600,
+      "high": 800
+     },
+     "weight_error_pct": -1,
+     "kcal_range": [
+      760,
+      1317,
+      1992
+     ],
+     "protein_range": [
+      52,
+      78,
+      104
+     ],
+     "order_kcal_error_pct": 69,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": 70,
+   "protein_density_error_pct": 33
+  },
+  {
+   "dish": "general tso's chicken",
+   "dish_id": "general_tsos_chicken",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, general tso's chicken",
+   "fdc_id": 167675,
+   "usda_order_g": 535.0,
+   "usda_order_kcal": 1578,
+   "usda_order_protein": 69.0,
+   "usda_kcal_100g": 295.0,
+   "usda_protein_100g": 12.9,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 130,
+      "typical": 195,
+      "high": 260
+     },
+     "weight_error_pct": -64,
+     "kcal_range": [
+      269,
+      476,
+      730
+     ],
+     "protein_range": [
+      15,
+      23,
+      31
+     ],
+     "order_kcal_error_pct": -70,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "regular": {
+     "grams": {
+      "low": 200,
+      "typical": 300,
+      "high": 400
+     },
+     "weight_error_pct": -44,
+     "kcal_range": [
+      414,
+      732,
+      1123
+     ],
+     "protein_range": [
+      24,
+      36,
+      47
+     ],
+     "order_kcal_error_pct": -54,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "large": {
+     "grams": {
+      "low": 400,
+      "typical": 600,
+      "high": 800
+     },
+     "weight_error_pct": 12,
+     "kcal_range": [
+      828,
+      1463,
+      2245
+     ],
+     "protein_range": [
+      47,
+      71,
+      95
+     ],
+     "order_kcal_error_pct": -7,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": -17,
+   "protein_density_error_pct": -8
+  },
+  {
+   "dish": "sweet and sour pork",
+   "dish_id": "sweet_and_sour_pork",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, sweet and sour pork",
+   "fdc_id": 168082,
+   "usda_order_g": 609.0,
+   "usda_order_kcal": 1644,
+   "usda_order_protein": 54.3,
+   "usda_kcal_100g": 270.0,
+   "usda_protein_100g": 8.91,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 130,
+      "typical": 195,
+      "high": 260
+     },
+     "weight_error_pct": -68,
+     "kcal_range": [
+      289,
+      505,
+      769
+     ],
+     "protein_range": [
+      13,
+      20,
+      26
+     ],
+     "order_kcal_error_pct": -69,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "regular": {
+     "grams": {
+      "low": 200,
+      "typical": 300,
+      "high": 400
+     },
+     "weight_error_pct": -51,
+     "kcal_range": [
+      444,
+      776,
+      1182
+     ],
+     "protein_range": [
+      20,
+      30,
+      41
+     ],
+     "order_kcal_error_pct": -53,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "large": {
+     "grams": {
+      "low": 400,
+      "typical": 600,
+      "high": 800
+     },
+     "weight_error_pct": -1,
+     "kcal_range": [
+      888,
+      1553,
+      2365
+     ],
+     "protein_range": [
+      41,
+      61,
+      81
+     ],
+     "order_kcal_error_pct": -6,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": -4,
+   "protein_density_error_pct": 14
+  },
+  {
+   "dish": "chicken chow mein",
+   "dish_id": "chow_mein",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, chicken chow mein",
+   "fdc_id": 168083,
+   "usda_order_g": 604.0,
+   "usda_order_kcal": 513,
+   "usda_order_protein": 40.8,
+   "usda_kcal_100g": 85.0,
+   "usda_protein_100g": 6.76,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 210,
+      "typical": 280,
+      "high": 350
+     },
+     "weight_error_pct": -54,
+     "kcal_range": [
+      313,
+      479,
+      676
+     ],
+     "protein_range": [
+      16,
+      22,
+      27
+     ],
+     "order_kcal_error_pct": -7,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    },
+    "regular": {
+     "grams": {
+      "low": 300,
+      "typical": 400,
+      "high": 500
+     },
+     "weight_error_pct": -34,
+     "kcal_range": [
+      447,
+      684,
+      966
+     ],
+     "protein_range": [
+      23,
+      31,
+      39
+     ],
+     "order_kcal_error_pct": 33,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    },
+    "large": {
+     "grams": {
+      "low": 450,
+      "typical": 600,
+      "high": 750
+     },
+     "weight_error_pct": -1,
+     "kcal_range": [
+      670,
+      1026,
+      1449
+     ],
+     "protein_range": [
+      35,
+      47,
+      59
+     ],
+     "order_kcal_error_pct": 100,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": 101,
+   "protein_density_error_pct": 16
+  },
+  {
+   "dish": "chicken chow mein",
+   "dish_id": "chow_mein",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, vegetable lo mein, without meat",
+   "fdc_id": 167677,
+   "usda_order_g": 741.0,
+   "usda_order_kcal": 897,
+   "usda_order_protein": 35.3,
+   "usda_kcal_100g": 121.0,
+   "usda_protein_100g": 4.77,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 210,
+      "typical": 280,
+      "high": 350
+     },
+     "weight_error_pct": -62,
+     "kcal_range": [
+      313,
+      479,
+      676
+     ],
+     "protein_range": [
+      16,
+      22,
+      27
+     ],
+     "order_kcal_error_pct": -47,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "regular": {
+     "grams": {
+      "low": 300,
+      "typical": 400,
+      "high": 500
+     },
+     "weight_error_pct": -46,
+     "kcal_range": [
+      447,
+      684,
+      966
+     ],
+     "protein_range": [
+      23,
+      31,
+      39
+     ],
+     "order_kcal_error_pct": -24,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    },
+    "large": {
+     "grams": {
+      "low": 450,
+      "typical": 600,
+      "high": 750
+     },
+     "weight_error_pct": -19,
+     "kcal_range": [
+      670,
+      1026,
+      1449
+     ],
+     "protein_range": [
+      35,
+      47,
+      59
+     ],
+     "order_kcal_error_pct": 14,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": 41,
+   "protein_density_error_pct": 64
+  },
+  {
+   "dish": "beef with broccoli",
+   "dish_id": "beef_and_broccoli",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, beef and vegetables",
+   "fdc_id": 168072,
+   "usda_order_g": 574.0,
+   "usda_order_kcal": 603,
+   "usda_order_protein": 40.6,
+   "usda_kcal_100g": 105.0,
+   "usda_protein_100g": 7.08,
+   "profiles": {
+    "small": {
+     "grams": {
+      "low": 130,
+      "typical": 195,
+      "high": 260
+     },
+     "weight_error_pct": -66,
+     "kcal_range": [
+      163,
+      296,
+      464
+     ],
+     "protein_range": [
+      14,
+      21,
+      28
+     ],
+     "order_kcal_error_pct": -51,
+     "usda_kcal_in_range": false,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": true
+    },
+    "regular": {
+     "grams": {
+      "low": 200,
+      "typical": 300,
+      "high": 400
+     },
+     "weight_error_pct": -48,
+     "kcal_range": [
+      251,
+      456,
+      714
+     ],
+     "protein_range": [
+      21,
+      32,
+      43
+     ],
+     "order_kcal_error_pct": -24,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": true,
+     "protein_low_above_usda": false,
+     "kcal_high_below_usda": false
+    },
+    "large": {
+     "grams": {
+      "low": 400,
+      "typical": 600,
+      "high": 800
+     },
+     "weight_error_pct": 5,
+     "kcal_range": [
+      501,
+      911,
+      1427
+     ],
+     "protein_range": [
+      43,
+      64,
+      85
+     ],
+     "order_kcal_error_pct": 51,
+     "usda_kcal_in_range": true,
+     "usda_protein_in_range": false,
+     "protein_low_above_usda": true,
+     "kcal_high_below_usda": false
+    }
+   },
+   "kcal_density_error_pct": 45,
+   "protein_density_error_pct": 51
+  }
+ ]
+}

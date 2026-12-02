@@ -45,14 +45,19 @@ class Dish(BaseModel):
 
 
 MealStyle = Literal["any", "solo", "sharing", "light"]
+PortionProfile = Literal["small", "regular", "large"]
 
 
 class Goals(BaseModel):
+    """What the user asked for. portion_profile is not a goal but travels with the goals so every
+    stage (estimate, optimize, generate, verify) uses the same order-size assumption."""
+
     max_kcal: float | None = None
     min_protein_g: float | None = None
     budget: float | None = None
     preferences: list[str] = Field(default_factory=list)
     meal_style: MealStyle = "any"
+    portion_profile: PortionProfile = "regular"
 
 
 # --- estimate (LLM matcher) -------------------------------------------------------------------

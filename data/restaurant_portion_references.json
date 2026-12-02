@@ -1,0 +1,726 @@
+{
+ "_about": "USDA FoodData Central SR Legacy 'Restaurant, Chinese' records, fetched by FDC ID on 2026-12-02 by scripts/build_restaurant_references.py. Values are as returned by the USDA API. Order weights are calibration references for restaurant order size, not independent validation of MenuSnap. Several kcal/100 g values equal the FNDDS references already used in the offline eval (see fndds_overlap).",
+ "search_queries": [
+  "Restaurant, Chinese",
+  "Restaurant Chinese chicken",
+  "Restaurant Chinese beef",
+  "Restaurant Chinese pork",
+  "Restaurant Chinese rice",
+  "Restaurant Chinese soup",
+  "Restaurant Chinese noodles",
+  "Restaurant Chinese shrimp",
+  "Restaurant Chinese egg roll",
+  "Restaurant Chinese dumpling"
+ ],
+ "records_found": 15,
+ "references": [
+  {
+   "menusnap_dish_id": "kung_pao_chicken",
+   "match_quality": "direct",
+   "limitations": "US restaurant version; sauce, oil and peanut amounts not given.",
+   "usda_description": "Restaurant, Chinese, kung pao chicken",
+   "fdc_id": 167676,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36619,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167676/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 129.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 9.76,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 604.0,
+     "data_points": 37
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 604.0,
+    "data_points": 37
+   },
+   "per_order": {
+    "grams": 604.0,
+    "kcal": 779,
+    "protein_g": 59.0
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706796,
+    "fndds_description": "Kung pao chicken",
+    "fndds_kcal_per_100g": 129,
+    "same_kcal_density": true
+   }
+  },
+  {
+   "menusnap_dish_id": "general_tsos_chicken",
+   "match_quality": "direct",
+   "limitations": "US restaurant version.",
+   "usda_description": "Restaurant, Chinese, general tso's chicken",
+   "fdc_id": 167675,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36618,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167675/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 295.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 12.9,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 535.0,
+     "data_points": 38
+    },
+    {
+     "description": "pieces",
+     "amount": 3.0,
+     "gram_weight": 53.0,
+     "data_points": 12
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 535.0,
+    "data_points": 38
+   },
+   "per_order": {
+    "grams": 535.0,
+    "kcal": 1578,
+    "protein_g": 69.0
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706794,
+    "fndds_description": "General Tso chicken",
+    "fndds_kcal_per_100g": 295,
+    "same_kcal_density": true
+   }
+  },
+  {
+   "menusnap_dish_id": "sweet_and_sour_pork",
+   "match_quality": "direct",
+   "limitations": "US restaurant version; batter and sauce amounts not given.",
+   "usda_description": "Restaurant, Chinese, sweet and sour pork",
+   "fdc_id": 168082,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36622,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168082/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 270.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 8.91,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 609.0,
+     "data_points": 36
+    },
+    {
+     "description": "pieces",
+     "amount": 3.0,
+     "gram_weight": 42.0,
+     "data_points": 13
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 609.0,
+    "data_points": 36
+   },
+   "per_order": {
+    "grams": 609.0,
+    "kcal": 1644,
+    "protein_g": 54.3
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706401,
+    "fndds_description": "Sweet and sour pork",
+    "fndds_kcal_per_100g": 260,
+    "same_kcal_density": false
+   }
+  },
+  {
+   "menusnap_dish_id": "chow_mein",
+   "match_quality": "direct",
+   "limitations": "Same name, but USDA's low energy density (85 kcal/100 g) suggests the saucy, vegetable-heavy American style; MenuSnap's recipe is noodle-heavy. Composition likely differs.",
+   "usda_description": "Restaurant, Chinese, chicken chow mein",
+   "fdc_id": 168083,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36623,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168083/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 85.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 6.76,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 604.0,
+     "data_points": 37
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 604.0,
+    "data_points": 37
+   },
+   "per_order": {
+    "grams": 604.0,
+    "kcal": 513,
+    "protein_g": 40.8
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706687,
+    "fndds_description": "Chicken or turkey chow mein or chop suey with noodles",
+    "fndds_kcal_per_100g": 131,
+    "same_kcal_density": false
+   }
+  },
+  {
+   "menusnap_dish_id": "beef_and_broccoli",
+   "match_quality": "partial",
+   "limitations": "'Beef and vegetables' (mixed vegetables), not specifically broccoli.",
+   "usda_description": "Restaurant, Chinese, beef and vegetables",
+   "fdc_id": 168072,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36603,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168072/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 105.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 7.08,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 574.0,
+     "data_points": 36
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 574.0,
+    "data_points": 36
+   },
+   "per_order": {
+    "grams": 574.0,
+    "kcal": 603,
+    "protein_g": 40.6
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706738,
+    "fndds_description": "Beef and broccoli",
+    "fndds_kcal_per_100g": 160,
+    "same_kcal_density": false
+   }
+  },
+  {
+   "menusnap_dish_id": "spring_rolls",
+   "match_quality": "partial",
+   "limitations": "'Egg rolls, assorted': US egg rolls (thicker wrapper, mixed fillings). Piece weight only, no order weight.",
+   "usda_description": "Restaurant, Chinese, egg rolls, assorted",
+   "fdc_id": 167667,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36601,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167667/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 250.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 8.28,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 4
+   },
+   "portions": [
+    {
+     "description": "piece",
+     "amount": 1.0,
+     "gram_weight": 89.0,
+     "data_points": 12
+    }
+   ],
+   "order_portion": null,
+   "per_order": null,
+   "fndds_overlap": {
+    "fndds_fdc_id": 2708702,
+    "fndds_description": "Egg roll, with beef and/or pork",
+    "fndds_kcal_per_100g": 272,
+    "same_kcal_density": false
+   }
+  },
+  {
+   "menusnap_dish_id": "egg_fried_rice",
+   "match_quality": "partial",
+   "limitations": "'Fried rice, without meat'. Only a cup weight, no order weight, so no evidence about order size.",
+   "usda_description": "Restaurant, Chinese, fried rice, without meat",
+   "fdc_id": 167668,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36602,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167668/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 174.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 4.05,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 16
+   },
+   "portions": [
+    {
+     "description": "cup",
+     "amount": 1.0,
+     "gram_weight": 137.0,
+     "data_points": 23
+    }
+   ],
+   "order_portion": null,
+   "per_order": null,
+   "fndds_overlap": {
+    "fndds_fdc_id": 2708951,
+    "fndds_description": "Rice, fried, meatless",
+    "fndds_kcal_per_100g": 174,
+    "same_kcal_density": true
+   }
+  },
+  {
+   "menusnap_dish_id": "chow_mein",
+   "match_quality": "partial",
+   "limitations": "'Vegetable lo mein, without meat': same noodle-plate category, but no meat. Order weight only; nutrition not comparable to chicken chow mein.",
+   "usda_description": "Restaurant, Chinese, vegetable lo mein, without meat",
+   "fdc_id": 167677,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36625,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167677/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 121.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 4.77,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 12
+   },
+   "portions": [
+    {
+     "description": "cup",
+     "amount": 1.0,
+     "gram_weight": 136.0,
+     "data_points": 12
+    },
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 741.0,
+     "data_points": 12
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 741.0,
+    "data_points": 12
+   },
+   "per_order": {
+    "grams": 741.0,
+    "kcal": 897,
+    "protein_g": 35.3
+   },
+   "fndds_overlap": {
+    "fndds_fdc_id": 2706687,
+    "fndds_description": "Chicken or turkey chow mein or chop suey with noodles",
+    "fndds_kcal_per_100g": 131,
+    "same_kcal_density": false
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Chicken and vegetables: no MenuSnap dish; entree order weight only.",
+   "usda_description": "Restaurant, Chinese, chicken and vegetables",
+   "fdc_id": 167678,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36626,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167678/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 95.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 8.18,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 11
+   },
+   "portions": [
+    {
+     "description": "cup",
+     "amount": 1.0,
+     "gram_weight": 153.0,
+     "data_points": 11
+    },
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 693.0,
+     "data_points": 11
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 693.0,
+    "data_points": 11
+   },
+   "per_order": {
+    "grams": 693.0,
+    "kcal": 658,
+    "protein_g": 56.7
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Shrimp and vegetables: no MenuSnap dish (salt and pepper shrimp is a different, fried dish).",
+   "usda_description": "Restaurant, Chinese, shrimp and vegetables",
+   "fdc_id": 168080,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36620,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168080/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 78.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 5.9,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 6
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 601.0,
+     "data_points": 36
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 601.0,
+    "data_points": 36
+   },
+   "per_order": {
+    "grams": 601.0,
+    "kcal": 469,
+    "protein_g": 35.5
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Orange chicken: no MenuSnap dish; entree order weight only.",
+   "usda_description": "Restaurant, Chinese, orange chicken",
+   "fdc_id": 167679,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36629,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167679/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 262.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 14.46,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 9
+   },
+   "portions": [
+    {
+     "description": "pieces",
+     "amount": 3.0,
+     "gram_weight": 63.0,
+     "data_points": 9
+    },
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 648.0,
+     "data_points": 9
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 648.0,
+    "data_points": 9
+   },
+   "per_order": {
+    "grams": 648.0,
+    "kcal": 1698,
+    "protein_g": 93.7
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Sesame chicken: no MenuSnap dish; entree order weight only.",
+   "usda_description": "Restaurant, Chinese, sesame chicken",
+   "fdc_id": 168087,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36633,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168087/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 293.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 14.33,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 12
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 547.0,
+     "data_points": 12
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 547.0,
+    "data_points": 12
+   },
+   "per_order": {
+    "grams": 547.0,
+    "kcal": 1603,
+    "protein_g": 78.4
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Lemon chicken: no MenuSnap dish; entree order weight only.",
+   "usda_description": "Restaurant, Chinese, lemon chicken",
+   "fdc_id": 167674,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36617,
+   "source_url": "https://fdc.nal.usda.gov/food-details/167674/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 252.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 11.87,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 8
+   },
+   "portions": [
+    {
+     "description": "pieces",
+     "amount": 3.0,
+     "gram_weight": 73.0,
+     "data_points": 15
+    },
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 623.0,
+     "data_points": 37
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 623.0,
+    "data_points": 37
+   },
+   "per_order": {
+    "grams": 623.0,
+    "kcal": 1570,
+    "protein_g": 74.0
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "category_only",
+   "limitations": "Sweet and sour chicken: no MenuSnap dish (MenuSnap has sweet and sour pork).",
+   "usda_description": "Restaurant, Chinese, sweet and sour chicken",
+   "fdc_id": 168081,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36621,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168081/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 250.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 10.1,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 3
+   },
+   "portions": [
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 706.0,
+     "data_points": 20
+    },
+    {
+     "description": "pieces",
+     "amount": 3.0,
+     "gram_weight": 55.0,
+     "data_points": 7
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 706.0,
+    "data_points": 20
+   },
+   "per_order": {
+    "grams": 706.0,
+    "kcal": 1765,
+    "protein_g": 71.3
+   }
+  },
+  {
+   "menusnap_dish_id": null,
+   "match_quality": "unmatched",
+   "limitations": "Vegetable chow mein without meat or noodles: a different dish from noodle chow mein.",
+   "usda_description": "Restaurant, Chinese, vegetable chow mein, without meat or noodles",
+   "fdc_id": 168084,
+   "data_type": "SR Legacy",
+   "publication_date": "4/1/2019",
+   "ndb_number": 36624,
+   "source_url": "https://fdc.nal.usda.gov/food-details/168084/nutrients",
+   "kcal_per_100g": {
+    "per_100g": 43.0,
+    "unit": "kcal",
+    "derivation": "Calculated",
+    "data_points": 0
+   },
+   "protein_per_100g": {
+    "per_100g": 1.34,
+    "unit": "g",
+    "derivation": "Analytical",
+    "data_points": 10
+   },
+   "portions": [
+    {
+     "description": "cup",
+     "amount": 1.0,
+     "gram_weight": 195.0,
+     "data_points": 10
+    },
+    {
+     "description": "order",
+     "amount": 1.0,
+     "gram_weight": 777.0,
+     "data_points": 10
+    }
+   ],
+   "order_portion": {
+    "description": "order",
+    "amount": 1.0,
+    "gram_weight": 777.0,
+    "data_points": 10
+   },
+   "per_order": {
+    "grams": 777.0,
+    "kcal": 334,
+    "protein_g": 10.4
+   }
+  }
+ ]
+}

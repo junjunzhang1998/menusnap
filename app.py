@@ -23,6 +23,7 @@ STATIC = ROOT / "static"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"}
 MEAL_STYLES = {"any", "solo", "sharing", "light"}
+PORTION_PROFILES = {"small", "regular", "large"}
 PRODUCTION_MODE = "C"  # fixed: a "mode" field sent by a client is ignored
 
 log = logging.getLogger("menusnap")
@@ -56,7 +57,8 @@ def health() -> dict:
 @app.get("/api/sample")
 def sample() -> dict:
     return {"menu_text": (STATIC / "sample_menu.txt").read_text(encoding="utf-8"),
-            "goals": {"max_kcal": 900, "min_protein_g": 35, "budget": 30, "preferences": "no peanuts", "meal_style": "any"}}
+            "goals": {"max_kcal": 900, "min_protein_g": 35, "budget": 30, "preferences": "no peanuts", "meal_style": "any",
+                      "portion_profile": "regular"}}
 
 
 def _number(value: str | None, name: str, low: float, high: float) -> float | None:
@@ -83,9 +85,12 @@ async def recommend(
     budget: str = Form(""),
     preferences: str = Form(""),
     meal_style: str = Form("any"),
+    portion_profile: str = Form("regular"),
     use_demo_image: str = Form(""),
     image: UploadFile | None = File(None),
 ):
+    if portion_profile not in PORTION_PROFILES:
+        return _error(400, "portion_profile must be small, regular or large.")
     try:
         goals = Goals(
             max_kcal=_number(max_kcal, "Max kcal", 50, 10000),
@@ -93,6 +98,7 @@ async def recommend(
             budget=_number(budget, "Budget", 0.5, 100000),
             preferences=[p.strip() for p in preferences.replace("，", ",").split(",") if p.strip()][:10],
             meal_style=meal_style if meal_style in MEAL_STYLES else "any",
+            portion_profile=portion_profile,
         )
     except ValueError as e:
         return _error(400, str(e))

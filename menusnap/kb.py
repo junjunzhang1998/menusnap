@@ -123,16 +123,55 @@ def all_names(entry: dict) -> list[str]:
     return list(dict.fromkeys([entry["name_en"], entry["name_zh"]] + entry["aliases"]))
 
 
-def serving_grams(entry: dict) -> tuple[float, float, str]:
-    """(grams_low, grams_high, assumption) for one full restaurant serving."""
+# --- portion profiles -----------------------------------------------------------------------------
+# A profile scales a dish's Regular serving by one factor for the dish's category
+# (data/portion_profiles.json). Regular = factor 1, so it reproduces the original estimates.
+
+_profiles_raw = json.loads((DATA_DIR / "portion_profiles.json").read_text(encoding="utf-8"))
+PORTION_PROFILES = _profiles_raw["profiles"]
+DEFAULT_PROFILE = _profiles_raw["default_profile"]
+PORTION_CATEGORIES = _profiles_raw["categories"]
+DISH_PORTION_CATEGORY = _profiles_raw["dish_category"]
+
+_refs_raw = json.loads((DATA_DIR / "restaurant_portion_references.json").read_text(encoding="utf-8"))["references"]
+USDA_RESTAURANT_REFS: dict[str, list[dict]] = {}
+for _r in _refs_raw:
+    if _r["menusnap_dish_id"] and _r["match_quality"] in ("direct", "partial"):
+        USDA_RESTAURANT_REFS.setdefault(_r["menusnap_dish_id"], []).append({
+            "fdc_id": _r["fdc_id"], "description": _r["usda_description"], "match_quality": _r["match_quality"],
+            "order_grams": _r["order_portion"]["gram_weight"] if _r["order_portion"] else None,
+            "order_samples": _r["order_portion"]["data_points"] if _r["order_portion"] else None,
+            "per_order": _r["per_order"], "kcal_per_100g": _r["kcal_per_100g"]["per_100g"],
+            "protein_per_100g": _r["protein_per_100g"]["per_100g"], "source_url": _r["source_url"],
+            "limitations": _r["limitations"],
+        })
+
+
+def portion_factor(dish_id: str, profile: str = DEFAULT_PROFILE) -> float:
+    """How much a profile scales this dish's Regular serving (1.0 for Regular and fixed-size dishes)."""
+    if profile not in PORTION_PROFILES:
+        raise ValueError(f"unknown portion profile '{profile}'")
+    if profile == "regular":
+        return 1.0
+    return PORTION_CATEGORIES[DISH_PORTION_CATEGORY[dish_id]][profile]
+
+
+def serving_grams(entry: dict, profile: str = DEFAULT_PROFILE) -> tuple[float, float, str]:
+    """(grams_low, grams_high, assumption) for one full restaurant order under a portion profile."""
     serving = entry["serving"]
     if "grams_low" in serving:
-        return serving["grams_low"], serving["grams_high"], f"Serving: {serving['note']}"
-    food = serving.get("portion_as") or entry.get("p1_recipe") or entry["name_en"]
-    result = json.loads(p1.estimate_portion_size(food, serving["quantity"], serving["unit"]))
-    if "error" in result:
-        raise ValueError(f"{entry['id']}: {result['error']}")
-    return result["grams_low"], result["grams_high"], f"Serving: {result['assumption']}"
+        low, high, note = serving["grams_low"], serving["grams_high"], f"Serving: {serving['note']}"
+    else:
+        food = serving.get("portion_as") or entry.get("p1_recipe") or entry["name_en"]
+        result = json.loads(p1.estimate_portion_size(food, serving["quantity"], serving["unit"]))
+        if "error" in result:
+            raise ValueError(f"{entry['id']}: {result['error']}")
+        low, high, note = result["grams_low"], result["grams_high"], f"Serving: {result['assumption']}"
+    factor = portion_factor(entry["id"], profile)
+    if factor != 1.0:
+        note += (f" Scaled x{factor:g} for the {PORTION_PROFILES[profile]['label']} portion profile "
+                 f"({DISH_PORTION_CATEGORY[entry['id']].replace('_', ' ')}): {low * factor:g}-{high * factor:g} g.")
+    return low * factor, high * factor, note
 
 
 def _range(low: float, typical: float, high: float) -> dict:
@@ -140,13 +179,14 @@ def _range(low: float, typical: float, high: float) -> dict:
 
 
 @lru_cache(maxsize=None)
-def full_serving_nutrition(dish_id: str) -> dict:
-    """kcal and protein (low/typical/high) for one full serving, with the assumptions behind them.
+def full_serving_nutrition(dish_id: str, profile: str = DEFAULT_PROFILE) -> dict:
+    """kcal and protein (low/typical/high) for one full order, with the assumptions behind them.
 
     low = small portion with little oil, high = large portion with a lot of oil, as in Project 1.
+    The order weight comes from the portion profile; the recipe's composition never changes.
     """
     entry = KB[dish_id]
-    grams_low, grams_high, serving_note = serving_grams(entry)
+    grams_low, grams_high, serving_note = serving_grams(entry, profile)
     lines, assumptions = p1.template_lines(entry["recipe"], grams_low, grams_high, "unknown")
     kcal = [0.0, 0.0, 0.0]
     protein = [0.0, 0.0, 0.0]
@@ -157,11 +197,19 @@ def full_serving_nutrition(dish_id: str) -> dict:
         for i, key in enumerate(("low", "typical", "high")):
             kcal[i] += line[key] * per_100g["calories_kcal"] / 100
             protein[i] += line[key] * per_100g["protein_g"] / 100
+    category = DISH_PORTION_CATEGORY[dish_id]
     return {
-        "grams": {"low": round(grams_low), "high": round(grams_high)},
+        "grams": {"low": round(grams_low), "typical": round((grams_low + grams_high) / 2), "high": round(grams_high)},
         "kcal": _range(*kcal),
         "protein_g": _range(*protein),
         "assumptions": [serving_note] + assumptions,
         "basis": entry["basis"],
         "label": ASSUMPTION_LABEL,
+        "portion": {
+            "profile": profile,
+            "category": category,
+            "factor": portion_factor(dish_id, profile),
+            "basis": PORTION_CATEGORIES[category]["basis"],
+            "usda_restaurant_references": USDA_RESTAURANT_REFS.get(dish_id, []),
+        },
     }

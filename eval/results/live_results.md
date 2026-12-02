@@ -1,5 +1,7 @@
 # MenuSnap live eval
 
+> **Historical result.** This run (2026-12-02) predates portion profiles. Every scenario used MenuSnap's original serving assumptions, which are now the **Regular** profile (a smaller-plate assumption). It has not been rerun with the Small or Large profiles; see `portion_sensitivity.md` for the deterministic portion analysis.
+
 Run 2026-12-02 19:20 UTC with `vertex_ai/gemini-3.5-flash-lite` and `vertex_ai/text-multilingual-embedding-002`. 24 scenarios x modes A, B, C. All metrics are computed by Python from each answer. Numbers vary run to run because the model is not deterministic.
 
 ## Ablation: A = generator only, B = optimizer + generator, C = B + critic

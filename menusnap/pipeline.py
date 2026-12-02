@@ -84,6 +84,7 @@ def _estimates_view(dishes: list[Dish], records: dict) -> list[dict]:
                 "full_serving": {"kcal": {k: round(v) for k, v in full["kcal"].items()},
                                  "protein_g": {k: round(v) for k, v in full["protein_g"].items()},
                                  "grams": full["grams"]},
+                "portion": full["portion"],
                 "assumptions": full["assumptions"], "basis": full["basis"], "label": full["label"],
             })
         rows.append(row)
@@ -156,7 +157,8 @@ def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, i
 
     # 2. Estimate
     with Timer(trace, "estimate"):
-        records = match_and_estimate(dishes, llm, embedder, trace, retrieval_mode=retrieval_mode)
+        records = match_and_estimate(dishes, llm, embedder, trace, retrieval_mode=retrieval_mode,
+                                     portion_profile=goals.portion_profile)
     dishes = english_names(dishes, records)
     result["menu"]["dishes"] = [d.model_dump() for d in dishes]
     result["estimates"] = _estimates_view(dishes, records)

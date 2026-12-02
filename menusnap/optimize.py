@@ -111,7 +111,12 @@ def _fmt_money(x: float) -> str:
 def _item(dish: Dish, est: dict, portion: float) -> dict:
     full = est["full_serving"]
     r = lambda d: {k: round(d[k] * portion) for k in ("low", "typical", "high")}  # noqa: E731
+    order_g = full["grams"]
     return {
+        # The restaurant serves the full order; the user eats `portion` of it.
+        "order_grams": {"low": order_g["low"], "high": order_g["high"]},
+        "eaten_grams": {"low": round(order_g["low"] * portion), "high": round(order_g["high"] * portion)},
+        "portion_profile": full.get("portion", {}).get("profile", "regular"),
         "dish_id": dish.id,
         "name_original": dish.name_original,
         "name_en": dish.name_en,

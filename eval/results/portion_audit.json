@@ -1,0 +1,1169 @@
+{
+ "audit": [
+  {
+   "dish": "tomato scrambled eggs",
+   "id": "tomato_scrambled_eggs",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 216,
+    "typical": 390,
+    "high": 609
+   },
+   "protein_g": {
+    "low": 12,
+    "typical": 18,
+    "high": 24
+   }
+  },
+  {
+   "dish": "dumplings",
+   "id": "dumplings",
+   "course": "dim sum",
+   "low_g": 200,
+   "modeled_typical_g": 280.0,
+   "p1_typical_g": 270,
+   "high_g": 360,
+   "source": "Project 1 portion rule 'dumpling' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 425,
+    "typical": 657,
+    "high": 925
+   },
+   "protein_g": {
+    "low": 19,
+    "typical": 27,
+    "high": 34
+   }
+  },
+  {
+   "dish": "steamed pork buns",
+   "id": "bao",
+   "course": "dim sum",
+   "low_g": 240,
+   "modeled_typical_g": 315.0,
+   "p1_typical_g": 300,
+   "high_g": 390,
+   "source": "Project 1 portion rule 'bao' x 3 piece (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 593,
+    "typical": 820,
+    "high": 1068
+   },
+   "protein_g": {
+    "low": 22,
+    "typical": 29,
+    "high": 36
+   }
+  },
+  {
+   "dish": "xiaolongbao",
+   "id": "xiaolongbao",
+   "course": "dim sum",
+   "low_g": 130,
+   "modeled_typical_g": 215.0,
+   "p1_typical_g": 200,
+   "high_g": 300,
+   "source": "Project 1 portion rule 'xiaolongbao' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 289,
+    "typical": 498,
+    "high": 721
+   },
+   "protein_g": {
+    "low": 13,
+    "typical": 22,
+    "high": 31
+   }
+  },
+  {
+   "dish": "mapo tofu",
+   "id": "mapo_tofu",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 313,
+    "typical": 557,
+    "high": 861
+   },
+   "protein_g": {
+    "low": 19,
+    "typical": 28,
+    "high": 38
+   }
+  },
+  {
+   "dish": "egg fried rice",
+   "id": "egg_fried_rice",
+   "course": "rice",
+   "low_g": 300,
+   "modeled_typical_g": 400.0,
+   "p1_typical_g": 400,
+   "high_g": 500,
+   "source": "Project 1 portion rule 'fried rice' x 1 plate (assumption - needs verification)",
+   "evidence": "partial: USDA 167668 no order weight",
+   "kcal": {
+    "low": 447,
+    "typical": 662,
+    "high": 911
+   },
+   "protein_g": {
+    "low": 13,
+    "typical": 17,
+    "high": 21
+   }
+  },
+  {
+   "dish": "stir-fried greens",
+   "id": "stir_fried_greens",
+   "course": "vegetable",
+   "low_g": 150,
+   "modeled_typical_g": 225.0,
+   "p1_typical_g": 220,
+   "high_g": 300,
+   "source": "Project 1 portion rule 'vegetable dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 79,
+    "typical": 173,
+    "high": 303
+   },
+   "protein_g": {
+    "low": 3,
+    "typical": 5,
+    "high": 6
+   }
+  },
+  {
+   "dish": "red-braised pork belly",
+   "id": "braised_pork_belly",
+   "course": "main",
+   "low_g": 100,
+   "modeled_typical_g": 130.0,
+   "p1_typical_g": 130,
+   "high_g": 160,
+   "source": "Project 1 portion rule 'braised meat' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 453,
+    "typical": 610,
+    "high": 777
+   },
+   "protein_g": {
+    "low": 17,
+    "typical": 22,
+    "high": 27
+   }
+  },
+  {
+   "dish": "plain congee",
+   "id": "congee",
+   "course": "rice",
+   "low_g": 250,
+   "modeled_typical_g": 325.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'congee' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 87,
+    "typical": 113,
+    "high": 139
+   },
+   "protein_g": {
+    "low": 2,
+    "typical": 2,
+    "high": 3
+   }
+  },
+  {
+   "dish": "shredded pork with green pepper",
+   "id": "shredded_pork_green_pepper",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 250,
+    "typical": 455,
+    "high": 713
+   },
+   "protein_g": {
+    "low": 19,
+    "typical": 28,
+    "high": 38
+   }
+  },
+  {
+   "dish": "ramen",
+   "id": "ramen",
+   "course": "noodles",
+   "low_g": 600,
+   "modeled_typical_g": 750.0,
+   "p1_typical_g": 750,
+   "high_g": 900,
+   "source": "Project 1 portion rule 'noodle soup' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 583,
+    "typical": 773,
+    "high": 982
+   },
+   "protein_g": {
+    "low": 25,
+    "typical": 31,
+    "high": 37
+   }
+  },
+  {
+   "dish": "bibimbap",
+   "id": "bibimbap",
+   "course": "rice",
+   "low_g": 400,
+   "modeled_typical_g": 500.0,
+   "p1_typical_g": 500,
+   "high_g": 600,
+   "source": "Project 1 portion rule 'rice bowl' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 545,
+    "typical": 734,
+    "high": 944
+   },
+   "protein_g": {
+    "low": 20,
+    "typical": 25,
+    "high": 30
+   }
+  },
+  {
+   "dish": "kimchi jjigae",
+   "id": "kimchi_jjigae",
+   "course": "soup",
+   "low_g": 300,
+   "modeled_typical_g": 400.0,
+   "p1_typical_g": 400,
+   "high_g": 500,
+   "source": "Project 1 portion rule 'stew' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 274,
+    "typical": 397,
+    "high": 534
+   },
+   "protein_g": {
+    "low": 14,
+    "typical": 19,
+    "high": 23
+   }
+  },
+  {
+   "dish": "korean fried chicken",
+   "id": "korean_fried_chicken",
+   "course": "main",
+   "low_g": 250,
+   "modeled_typical_g": 350.0,
+   "p1_typical_g": 350,
+   "high_g": 450,
+   "source": "Project 1 portion rule 'fried chicken piece' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 785,
+    "typical": 1210,
+    "high": 1698
+   },
+   "protein_g": {
+    "low": 50,
+    "typical": 70,
+    "high": 90
+   }
+  },
+  {
+   "dish": "tteokbokki",
+   "id": "tteokbokki",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 324,
+    "typical": 513,
+    "high": 719
+   },
+   "protein_g": {
+    "low": 10,
+    "typical": 15,
+    "high": 20
+   }
+  },
+  {
+   "dish": "beef noodle soup",
+   "id": "beef_noodle_soup",
+   "course": "noodles",
+   "low_g": 600,
+   "modeled_typical_g": 750.0,
+   "p1_typical_g": 750,
+   "high_g": 900,
+   "source": "Project 1 portion rule 'noodle soup' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 456,
+    "typical": 610,
+    "high": 779
+   },
+   "protein_g": {
+    "low": 31,
+    "typical": 38,
+    "high": 46
+   }
+  },
+  {
+   "dish": "scallion pancake",
+   "id": "scallion_pancake",
+   "course": "appetizer",
+   "low_g": 120,
+   "modeled_typical_g": 160.0,
+   "p1_typical_g": null,
+   "high_g": 200,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 293,
+    "typical": 451,
+    "high": 641
+   },
+   "protein_g": {
+    "low": 6,
+    "typical": 8,
+    "high": 10
+   }
+  },
+  {
+   "dish": "kung pao chicken",
+   "id": "kung_pao_chicken",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "direct: USDA 167676 order 604 g",
+   "kcal": {
+    "low": 380,
+    "typical": 659,
+    "high": 996
+   },
+   "protein_g": {
+    "low": 26,
+    "typical": 39,
+    "high": 52
+   }
+  },
+  {
+   "dish": "dan dan noodles",
+   "id": "dan_dan_noodles",
+   "course": "noodles",
+   "low_g": 300,
+   "modeled_typical_g": 375.0,
+   "p1_typical_g": null,
+   "high_g": 450,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 621,
+    "typical": 842,
+    "high": 1088
+   },
+   "protein_g": {
+    "low": 24,
+    "typical": 29,
+    "high": 35
+   }
+  },
+  {
+   "dish": "pho",
+   "id": "pho",
+   "course": "noodles",
+   "low_g": 600,
+   "modeled_typical_g": 750.0,
+   "p1_typical_g": 750,
+   "high_g": 900,
+   "source": "Project 1 portion rule 'noodle soup' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 310,
+    "typical": 413,
+    "high": 525
+   },
+   "protein_g": {
+    "low": 21,
+    "typical": 26,
+    "high": 31
+   }
+  },
+  {
+   "dish": "hot and sour soup",
+   "id": "hot_and_sour_soup",
+   "course": "soup",
+   "low_g": 250,
+   "modeled_typical_g": 350.0,
+   "p1_typical_g": 350,
+   "high_g": 450,
+   "source": "Project 1 portion rule 'soup' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 127,
+    "typical": 199,
+    "high": 285
+   },
+   "protein_g": {
+    "low": 9,
+    "typical": 13,
+    "high": 16
+   }
+  },
+  {
+   "dish": "wonton soup",
+   "id": "wonton_soup",
+   "course": "soup",
+   "low_g": 250,
+   "modeled_typical_g": 350.0,
+   "p1_typical_g": 350,
+   "high_g": 450,
+   "source": "Project 1 portion rule 'soup' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 209,
+    "typical": 308,
+    "high": 416
+   },
+   "protein_g": {
+    "low": 12,
+    "typical": 16,
+    "high": 21
+   }
+  },
+  {
+   "dish": "char siu bbq pork",
+   "id": "char_siu",
+   "course": "main",
+   "low_g": 150,
+   "modeled_typical_g": 200.0,
+   "p1_typical_g": null,
+   "high_g": 250,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 344,
+    "typical": 494,
+    "high": 662
+   },
+   "protein_g": {
+    "low": 24,
+    "typical": 32,
+    "high": 40
+   }
+  },
+  {
+   "dish": "general tso's chicken",
+   "id": "general_tsos_chicken",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "direct: USDA 167675 order 535 g",
+   "kcal": {
+    "low": 414,
+    "typical": 732,
+    "high": 1123
+   },
+   "protein_g": {
+    "low": 24,
+    "typical": 36,
+    "high": 47
+   }
+  },
+  {
+   "dish": "sweet and sour pork",
+   "id": "sweet_and_sour_pork",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "direct: USDA 168082 order 609 g",
+   "kcal": {
+    "low": 444,
+    "typical": 776,
+    "high": 1182
+   },
+   "protein_g": {
+    "low": 20,
+    "typical": 30,
+    "high": 41
+   }
+  },
+  {
+   "dish": "beef with broccoli",
+   "id": "beef_and_broccoli",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "partial: USDA 168072 order 574 g",
+   "kcal": {
+    "low": 251,
+    "typical": 456,
+    "high": 714
+   },
+   "protein_g": {
+    "low": 21,
+    "typical": 32,
+    "high": 43
+   }
+  },
+  {
+   "dish": "chicken chow mein",
+   "id": "chow_mein",
+   "course": "noodles",
+   "low_g": 300,
+   "modeled_typical_g": 400.0,
+   "p1_typical_g": null,
+   "high_g": 500,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "direct: USDA 168083 order 604 g; partial: USDA 167677 order 741 g",
+   "kcal": {
+    "low": 447,
+    "typical": 684,
+    "high": 966
+   },
+   "protein_g": {
+    "low": 23,
+    "typical": 31,
+    "high": 39
+   }
+  },
+  {
+   "dish": "spring rolls",
+   "id": "spring_rolls",
+   "course": "appetizer",
+   "low_g": 120,
+   "modeled_typical_g": 195.0,
+   "p1_typical_g": 195,
+   "high_g": 270,
+   "source": "Project 1 portion rule 'fried roll' x 3 piece (assumption - needs verification)",
+   "evidence": "partial: USDA 167667 no order weight",
+   "kcal": {
+    "low": 232,
+    "typical": 457,
+    "high": 743
+   },
+   "protein_g": {
+    "low": 6,
+    "typical": 10,
+    "high": 14
+   }
+  },
+  {
+   "dish": "salt and pepper shrimp",
+   "id": "salt_pepper_shrimp",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 250.0,
+   "p1_typical_g": null,
+   "high_g": 300,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 289,
+    "typical": 440,
+    "high": 624
+   },
+   "protein_g": {
+    "low": 31,
+    "typical": 39,
+    "high": 47
+   }
+  },
+  {
+   "dish": "fish-fragrant eggplant",
+   "id": "fish_fragrant_eggplant",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 300.0,
+   "p1_typical_g": 300,
+   "high_g": 400,
+   "source": "Project 1 portion rule 'stir-fry dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 261,
+    "typical": 502,
+    "high": 817
+   },
+   "protein_g": {
+    "low": 6,
+    "typical": 9,
+    "high": 12
+   }
+  },
+  {
+   "dish": "dry-fried green beans",
+   "id": "dry_fried_green_beans",
+   "course": "vegetable",
+   "low_g": 150,
+   "modeled_typical_g": 225.0,
+   "p1_typical_g": 220,
+   "high_g": 300,
+   "source": "Project 1 portion rule 'vegetable dish' x 1 plate (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 148,
+    "typical": 313,
+    "high": 537
+   },
+   "protein_g": {
+    "low": 5,
+    "typical": 8,
+    "high": 11
+   }
+  },
+  {
+   "dish": "hainanese chicken rice",
+   "id": "hainanese_chicken_rice",
+   "course": "rice",
+   "low_g": 400,
+   "modeled_typical_g": 475.0,
+   "p1_typical_g": null,
+   "high_g": 550,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 505,
+    "typical": 652,
+    "high": 816
+   },
+   "protein_g": {
+    "low": 33,
+    "typical": 39,
+    "high": 45
+   }
+  },
+  {
+   "dish": "beef chow fun",
+   "id": "beef_chow_fun",
+   "course": "noodles",
+   "low_g": 350,
+   "modeled_typical_g": 425.0,
+   "p1_typical_g": null,
+   "high_g": 500,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 488,
+    "typical": 682,
+    "high": 908
+   },
+   "protein_g": {
+    "low": 21,
+    "typical": 25,
+    "high": 30
+   }
+  },
+  {
+   "dish": "pad thai",
+   "id": "pad_thai",
+   "course": "noodles",
+   "low_g": 350,
+   "modeled_typical_g": 425.0,
+   "p1_typical_g": null,
+   "high_g": 500,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 520,
+    "typical": 712,
+    "high": 932
+   },
+   "protein_g": {
+    "low": 24,
+    "typical": 29,
+    "high": 35
+   }
+  },
+  {
+   "dish": "teriyaki chicken rice bowl",
+   "id": "teriyaki_chicken_bowl",
+   "course": "rice",
+   "low_g": 400,
+   "modeled_typical_g": 500.0,
+   "p1_typical_g": 500,
+   "high_g": 600,
+   "source": "Project 1 portion rule 'rice bowl' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 509,
+    "typical": 681,
+    "high": 870
+   },
+   "protein_g": {
+    "low": 31,
+    "typical": 39,
+    "high": 47
+   }
+  },
+  {
+   "dish": "miso soup",
+   "id": "miso_soup",
+   "course": "soup",
+   "low_g": 200,
+   "modeled_typical_g": 250.0,
+   "p1_typical_g": null,
+   "high_g": 300,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 45,
+    "typical": 56,
+    "high": 67
+   },
+   "protein_g": {
+    "low": 4,
+    "typical": 5,
+    "high": 6
+   }
+  },
+  {
+   "dish": "edamame",
+   "id": "edamame",
+   "course": "appetizer",
+   "low_g": 80,
+   "modeled_typical_g": 115.0,
+   "p1_typical_g": null,
+   "high_g": 150,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 97,
+    "typical": 139,
+    "high": 182
+   },
+   "protein_g": {
+    "low": 10,
+    "typical": 14,
+    "high": 18
+   }
+  },
+  {
+   "dish": "salmon sashimi",
+   "id": "salmon_sashimi",
+   "course": "appetizer",
+   "low_g": 90,
+   "modeled_typical_g": 120.0,
+   "p1_typical_g": null,
+   "high_g": 150,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 187,
+    "typical": 250,
+    "high": 312
+   },
+   "protein_g": {
+    "low": 18,
+    "typical": 24,
+    "high": 31
+   }
+  },
+  {
+   "dish": "beef bulgogi",
+   "id": "bulgogi",
+   "course": "main",
+   "low_g": 200,
+   "modeled_typical_g": 260.0,
+   "p1_typical_g": null,
+   "high_g": 320,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 256,
+    "typical": 377,
+    "high": 519
+   },
+   "protein_g": {
+    "low": 29,
+    "typical": 38,
+    "high": 46
+   }
+  },
+  {
+   "dish": "steamed white rice",
+   "id": "steamed_rice",
+   "course": "rice",
+   "low_g": 150,
+   "modeled_typical_g": 200.0,
+   "p1_typical_g": 200,
+   "high_g": 250,
+   "source": "Project 1 portion rule 'plain rice' x 1 bowl (assumption - needs verification)",
+   "evidence": "none",
+   "kcal": {
+    "low": 195,
+    "typical": 260,
+    "high": 325
+   },
+   "protein_g": {
+    "low": 4,
+    "typical": 5,
+    "high": 7
+   }
+  },
+  {
+   "dish": "smashed cucumber salad",
+   "id": "cucumber_salad",
+   "course": "vegetable",
+   "low_g": 150,
+   "modeled_typical_g": 200.0,
+   "p1_typical_g": null,
+   "high_g": 250,
+   "source": "MenuSnap explicit range (my assumption)",
+   "evidence": "none",
+   "kcal": {
+    "low": 59,
+    "typical": 109,
+    "high": 175
+   },
+   "protein_g": {
+    "low": 2,
+    "typical": 2,
+    "high": 3
+   }
+  }
+ ],
+ "reference_comparison": [
+  {
+   "dish_id": "kung_pao_chicken",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, kung pao chicken",
+   "fdc_id": 167676,
+   "current_low_g": 200,
+   "current_high_g": 400,
+   "current_mid_g": 300.0,
+   "ref_order_g": 604.0,
+   "ref_order_samples": 37,
+   "ours_kcal_100g": {
+    "low": 190,
+    "typical": 220,
+    "high": 249
+   },
+   "ref_kcal_100g": 129.0,
+   "kcal_density_diff_pct": 70,
+   "ours_protein_100g": {
+    "low": 12.9,
+    "typical": 12.9,
+    "high": 12.9
+   },
+   "ref_protein_100g": 9.76,
+   "protein_density_diff_pct": 33,
+   "same_density_as_fndds": true,
+   "current_kcal": {
+    "low": 380,
+    "typical": 659,
+    "high": 996
+   },
+   "ref_order_kcal": 779,
+   "ref_order_protein_g": 59.0,
+   "ours_kcal_at_ref_weight": {
+    "low": 1148,
+    "typical": 1326,
+    "high": 1504
+   },
+   "ref_order_kcal_in_current_range": true,
+   "serving_weight_ratio_ref_over_mid": 2.01
+  },
+  {
+   "dish_id": "general_tsos_chicken",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, general tso's chicken",
+   "fdc_id": 167675,
+   "current_low_g": 200,
+   "current_high_g": 400,
+   "current_mid_g": 300.0,
+   "ref_order_g": 535.0,
+   "ref_order_samples": 38,
+   "ours_kcal_100g": {
+    "low": 207,
+    "typical": 244,
+    "high": 281
+   },
+   "ref_kcal_100g": 295.0,
+   "kcal_density_diff_pct": -17,
+   "ours_protein_100g": {
+    "low": 11.9,
+    "typical": 11.9,
+    "high": 11.9
+   },
+   "ref_protein_100g": 12.9,
+   "protein_density_diff_pct": -8,
+   "same_density_as_fndds": true,
+   "current_kcal": {
+    "low": 414,
+    "typical": 732,
+    "high": 1123
+   },
+   "ref_order_kcal": 1578,
+   "ref_order_protein_g": 69.0,
+   "ours_kcal_at_ref_weight": {
+    "low": 1108,
+    "typical": 1305,
+    "high": 1502
+   },
+   "ref_order_kcal_in_current_range": false,
+   "serving_weight_ratio_ref_over_mid": 1.78
+  },
+  {
+   "dish_id": "sweet_and_sour_pork",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, sweet and sour pork",
+   "fdc_id": 168082,
+   "current_low_g": 200,
+   "current_high_g": 400,
+   "current_mid_g": 300.0,
+   "ref_order_g": 609.0,
+   "ref_order_samples": 36,
+   "ours_kcal_100g": {
+    "low": 222,
+    "typical": 259,
+    "high": 296
+   },
+   "ref_kcal_100g": 270.0,
+   "kcal_density_diff_pct": -4,
+   "ours_protein_100g": {
+    "low": 10.2,
+    "typical": 10.2,
+    "high": 10.2
+   },
+   "ref_protein_100g": 8.91,
+   "protein_density_diff_pct": 14,
+   "same_density_as_fndds": false,
+   "current_kcal": {
+    "low": 444,
+    "typical": 776,
+    "high": 1182
+   },
+   "ref_order_kcal": 1644,
+   "ref_order_protein_g": 54.3,
+   "ours_kcal_at_ref_weight": {
+    "low": 1352,
+    "typical": 1576,
+    "high": 1800
+   },
+   "ref_order_kcal_in_current_range": false,
+   "serving_weight_ratio_ref_over_mid": 2.03
+  },
+  {
+   "dish_id": "chow_mein",
+   "match": "direct",
+   "usda": "Restaurant, Chinese, chicken chow mein",
+   "fdc_id": 168083,
+   "current_low_g": 300,
+   "current_high_g": 500,
+   "current_mid_g": 400.0,
+   "ref_order_g": 604.0,
+   "ref_order_samples": 37,
+   "ours_kcal_100g": {
+    "low": 149,
+    "typical": 171,
+    "high": 193
+   },
+   "ref_kcal_100g": 85.0,
+   "kcal_density_diff_pct": 101,
+   "ours_protein_100g": {
+    "low": 7.8,
+    "typical": 7.8,
+    "high": 7.8
+   },
+   "ref_protein_100g": 6.76,
+   "protein_density_diff_pct": 16,
+   "same_density_as_fndds": false,
+   "current_kcal": {
+    "low": 447,
+    "typical": 684,
+    "high": 966
+   },
+   "ref_order_kcal": 513,
+   "ref_order_protein_g": 40.8,
+   "ours_kcal_at_ref_weight": {
+    "low": 900,
+    "typical": 1033,
+    "high": 1167
+   },
+   "ref_order_kcal_in_current_range": true,
+   "serving_weight_ratio_ref_over_mid": 1.51
+  },
+  {
+   "dish_id": "beef_and_broccoli",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, beef and vegetables",
+   "fdc_id": 168072,
+   "current_low_g": 200,
+   "current_high_g": 400,
+   "current_mid_g": 300.0,
+   "ref_order_g": 574.0,
+   "ref_order_samples": 36,
+   "ours_kcal_100g": {
+    "low": 125,
+    "typical": 152,
+    "high": 178
+   },
+   "ref_kcal_100g": 105.0,
+   "kcal_density_diff_pct": 45,
+   "ours_protein_100g": {
+    "low": 10.7,
+    "typical": 10.7,
+    "high": 10.7
+   },
+   "ref_protein_100g": 7.08,
+   "protein_density_diff_pct": 51,
+   "same_density_as_fndds": false,
+   "current_kcal": {
+    "low": 251,
+    "typical": 456,
+    "high": 714
+   },
+   "ref_order_kcal": 603,
+   "ref_order_protein_g": 40.6,
+   "ours_kcal_at_ref_weight": {
+    "low": 720,
+    "typical": 872,
+    "high": 1024
+   },
+   "ref_order_kcal_in_current_range": true,
+   "serving_weight_ratio_ref_over_mid": 1.91
+  },
+  {
+   "dish_id": "spring_rolls",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, egg rolls, assorted",
+   "fdc_id": 167667,
+   "current_low_g": 120,
+   "current_high_g": 270,
+   "current_mid_g": 195.0,
+   "ref_order_g": null,
+   "ref_order_samples": null,
+   "ours_kcal_100g": {
+    "low": 193,
+    "typical": 234,
+    "high": 275
+   },
+   "ref_kcal_100g": 250.0,
+   "kcal_density_diff_pct": -6,
+   "ours_protein_100g": {
+    "low": 5.4,
+    "typical": 5.4,
+    "high": 5.4
+   },
+   "ref_protein_100g": 8.28,
+   "protein_density_diff_pct": -35,
+   "same_density_as_fndds": false,
+   "current_kcal": {
+    "low": 232,
+    "typical": 457,
+    "high": 743
+   }
+  },
+  {
+   "dish_id": "egg_fried_rice",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, fried rice, without meat",
+   "fdc_id": 167668,
+   "current_low_g": 300,
+   "current_high_g": 500,
+   "current_mid_g": 400.0,
+   "ref_order_g": null,
+   "ref_order_samples": null,
+   "ours_kcal_100g": {
+    "low": 149,
+    "typical": 166,
+    "high": 182
+   },
+   "ref_kcal_100g": 174.0,
+   "kcal_density_diff_pct": -5,
+   "ours_protein_100g": {
+    "low": 4.2,
+    "typical": 4.2,
+    "high": 4.2
+   },
+   "ref_protein_100g": 4.05,
+   "protein_density_diff_pct": 4,
+   "same_density_as_fndds": true,
+   "current_kcal": {
+    "low": 447,
+    "typical": 662,
+    "high": 911
+   }
+  },
+  {
+   "dish_id": "chow_mein",
+   "match": "partial",
+   "usda": "Restaurant, Chinese, vegetable lo mein, without meat",
+   "fdc_id": 167677,
+   "current_low_g": 300,
+   "current_high_g": 500,
+   "current_mid_g": 400.0,
+   "ref_order_g": 741.0,
+   "ref_order_samples": 12,
+   "ours_kcal_100g": {
+    "low": 149,
+    "typical": 171,
+    "high": 193
+   },
+   "ref_kcal_100g": 121.0,
+   "kcal_density_diff_pct": 41,
+   "ours_protein_100g": {
+    "low": 7.8,
+    "typical": 7.8,
+    "high": 7.8
+   },
+   "ref_protein_100g": 4.77,
+   "protein_density_diff_pct": 64,
+   "same_density_as_fndds": false,
+   "current_kcal": {
+    "low": 447,
+    "typical": 684,
+    "high": 966
+   },
+   "ref_order_kcal": 897,
+   "ref_order_protein_g": 35.3,
+   "ours_kcal_at_ref_weight": {
+    "low": 1104,
+    "typical": 1267,
+    "high": 1431
+   },
+   "ref_order_kcal_in_current_range": true,
+   "serving_weight_ratio_ref_over_mid": 1.85
+  }
+ ]
+}

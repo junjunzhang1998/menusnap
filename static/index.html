@@ -136,6 +136,13 @@ tr.chosen td { background: var(--ok-bg); }
       <option value="sharing">Sharing (up to 4)</option>
       <option value="light">Light</option>
     </select>
+    <label for="portion_profile">Portion size at this restaurant</label>
+    <select id="portion_profile" name="portion_profile">
+      <option value="small">Small (130–260 g)</option>
+      <option value="regular" selected>Regular (200–400 g)</option>
+      <option value="large">Large (400–800 g)</option>
+    </select>
+    <div class="hint">Grams shown are for a standard stir-fry entrée; each dish has its own size, and side dishes or piece-based orders don't change. Regular is a smaller-plate assumption, not a verified US restaurant serving. <b>For full US sit-down or takeout entrées, choose Large</b> (USDA restaurant orders weigh about 535–700 g). This choice changes the recommendation a lot.</div>
 
     <button class="btn primary" id="go" type="submit">Recommend my order</button>
     <div class="hint" id="status" role="status" aria-live="polite"></div>
@@ -176,14 +183,14 @@ $("#demo").addEventListener("click", () => {
 $("#sample").addEventListener("click", async () => {
   const r = await fetch("/api/sample"); const s = await r.json();
   $("#menu_text").value = s.menu_text;
-  for (const k of ["max_kcal", "min_protein_g", "budget", "preferences", "meal_style"]) $("#" + k).value = s.goals[k] ?? "";
+  for (const k of ["max_kcal", "min_protein_g", "budget", "preferences", "meal_style", "portion_profile"]) $("#" + k).value = s.goals[k] ?? "";
 });
 
 const STAGES = ["Reading the menu…", "Matching dishes to recipes…", "Estimating calories and protein…", "Finding the best portions…", "Writing and checking the answer…"];
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const fd = new FormData();
-  for (const k of ["max_kcal", "min_protein_g", "budget", "preferences", "meal_style"]) fd.append(k, $("#" + k).value);
+  for (const k of ["max_kcal", "min_protein_g", "budget", "preferences", "meal_style", "portion_profile"]) fd.append(k, $("#" + k).value);
   if (tab === "text") fd.append("menu_text", $("#menu_text").value);
   else if (useDemo) fd.append("use_demo_image", "1");
   else if ($("#image").files[0]) fd.append("image", $("#image").files[0]);
@@ -203,13 +210,22 @@ $("#form").addEventListener("submit", async (e) => {
   } finally { clearInterval(timer); go.disabled = false; }
 });
 
+const PROFILE = {
+  small: ["Small", "Small individual portions (about 130–260 g for a stir-fry entrée)."],
+  regular: ["Regular", "Regular is a smaller-plate assumption (about 200–400 g for a stir-fry entrée), not a verified US restaurant serving. For full US sit-down or takeout entrées, try Large."],
+  large: ["Large", "Large restaurant orders (about 400–800 g for a stir-fry entrée)."],
+};
+function profileKey(d) { return (d.goals && d.goals.portion_profile) || "regular"; }
+function profileLabel(d) { return (PROFILE[profileKey(d)] || PROFILE.regular)[0]; }
+function profileNote(d) { return (PROFILE[profileKey(d)] || PROFILE.regular)[1]; }
+
 function goalName(g) { return { max_kcal: "calorie cap", min_protein_g: "protein goal", budget: "budget" }[g] || g; }
 
 function checkChip(name, value) {
   if (value === "n/a") return "";
   const text = {
-    kcal_cap: { pass: "✓ Within calorie cap", fail: "✗ Over calorie cap" },
-    protein_goal: { pass: "✓ Protein goal met", fail: "✗ Protein goal not met" },
+    kcal_cap: { pass: "✓ Within calorie cap (estimated)", fail: "✗ Over calorie cap (estimated)" },
+    protein_goal: { pass: "✓ Protein goal met (estimated)", fail: "✗ Protein goal not met (estimated)" },
     budget: { pass: "✓ Within budget", fail: "✗ Over budget", unconfirmed: "? Budget not confirmed" },
   }[name] || {};
   return `<span class="chip ${esc(value)}">${esc(text[value] || name + ": " + value)}</span>`;
@@ -227,24 +243,24 @@ function render(d) {
 
   const rec = d.recommendation, t = rec.totals || {}, infeasible = (rec.unmet || []).length > 0;
   let h = infeasible
-    ? `<div class="banner bad">Not every goal can be met with this menu. This is the closest order. Not met: ${esc(rec.unmet.map(goalName).join(", "))}.</div>`
-    : `<div class="banner ok">This order meets your goals${rec.checks && rec.checks.budget === "unconfirmed" ? ", but the budget can't be confirmed because a price is missing" : ""}.</div>`;
+    ? `<div class="banner bad">Under the current estimates, not every goal can be met with this menu. This is the closest order. Not met: ${esc(rec.unmet.map(goalName).join(", "))}.</div>`
+    : `<div class="banner ok">Meets your goals under the current estimates (${esc(profileLabel(d))} portions)${rec.checks && rec.checks.budget === "unconfirmed" ? ", but the budget can't be confirmed because a price is missing" : ""}. The restaurant's real portions and nutrition are unknown.</div>`;
   h += `<h3 style="margin-top:0">${esc(rec.summary)}</h3><ul class="order">`;
   for (const it of rec.items) {
     const sub = it.name_en && it.name_en !== it.name_original ? `<small>${esc(it.name_original)}</small>` : "";
     const price = it.price == null ? `<small>price not listed</small>` : `${money(it.price)}${it.portion === 0.5 ? "<small>full price</small>" : ""}`;
     h += `<li><span class="portion ${it.portion === 0.5 ? "half" : ""}">${it.portion === 0.5 ? "Half" : "Full"}</span>
-      <span class="dish">${esc(dishName(it))}${sub}<small>about ${range(it.kcal, " kcal")} · ${range(it.protein_g, " g protein")}</small></span>
+      <span class="dish">${esc(dishName(it))}${sub}<small>Estimated full restaurant order ${it.order_grams ? `${it.order_grams.low}–${it.order_grams.high} g` : "–"} · ${it.portion === 0.5 ? "eat about half" : "eat the whole order"}${it.eaten_grams ? ` (≈ ${it.eaten_grams.low}–${it.eaten_grams.high} g)` : ""}</small><small>about ${range(it.kcal, " kcal")} · ${range(it.protein_g, " g protein")} for what you eat</small></span>
       <span class="num">${price}</span></li>`;
   }
   h += `</ul><div class="totals">
-    <div class="stat"><span>Calories (estimated range)</span><b>${range(t.kcal, "")}</b><span>most likely about ${t.kcal ? t.kcal.typical : "–"} kcal</span></div>
-    <div class="stat"><span>Protein (estimated range)</span><b>${range(t.protein_g, " g")}</b><span>most likely about ${t.protein_g ? t.protein_g.typical : "–"} g</span></div>
-    <div class="stat"><span>Cost</span><b>${rec.cost != null ? money(rec.cost) : "Unknown"}</b><span>${rec.cost != null ? "from the menu prices" : "no price for " + esc((rec.missing_prices || []).join(", "))}</span></div>
+    <div class="stat"><span>Calories you eat (estimated range)</span><b>${range(t.kcal, "")}</b><span>most likely about ${t.kcal ? t.kcal.typical : "–"} kcal</span></div>
+    <div class="stat"><span>Protein you eat (estimated range)</span><b>${range(t.protein_g, " g")}</b><span>most likely about ${t.protein_g ? t.protein_g.typical : "–"} g</span></div>
+    <div class="stat"><span>Cost</span><b>${rec.cost != null ? money(rec.cost) : "Unknown"}</b><span>${rec.cost != null ? "full menu price of each order" : "no price for " + esc((rec.missing_prices || []).join(", "))}</span></div>
   </div>`;
   h += `<div class="chips">${Object.entries(rec.checks || {}).map(([k, v]) => checkChip(k, v)).join("")}</div>`;
   h += `<div class="explain"><p>${esc(rec.explanation)}</p><p class="label">${esc(rec.uncertainty_note)}</p></div>`;
-  h += `<p class="label">These numbers are estimates from typical recipes, not lab measurements (assumption - needs verification). To be safe, the calorie cap is checked against the high end of the range and the protein goal against the low end.</p>`;
+  h += `<p class="label"><b>Portion size: ${esc(profileLabel(d))}.</b> ${esc(profileNote(d))} These numbers are estimates from typical recipes and assumed order sizes, not measurements (assumption - needs verification). The calorie cap is checked against the high end of each range and the protein goal against the low end, but that is only as reliable as the recipe and portion assumptions.</p>`;
   h += importantNotes(d, rec);
   if ((rec.alternatives || []).length) {
     h += `<h3>Other good options</h3><div class="alts">` + rec.alternatives.map((o) => `<div class="alt"><b>${o.items.map((i) => `${i.portion === 0.5 ? "Half" : "Full"} ${esc(dishName(i))}`).join(" + ")}</b>
@@ -307,13 +323,17 @@ function stepRecipes(d) {
 }
 
 function stepNutrition(d) {
-  let h = `<div class="step"><h4>3 · Nutrition estimates (one full serving)</h4>
-    <p class="muted">Recipe grams are scaled to a typical restaurant serving and multiplied by USDA values per 100 g. Low = small portion with little oil, high = large portion with a lot of oil. A half portion is half of these numbers.</p>
-    <div class="scroll"><table><thead><tr><th>Dish</th><th>Serving</th><th>kcal low / typical / high</th><th>Protein g low / typical / high</th></tr></thead><tbody>`;
+  let h = `<div class="step"><h4>3 · Nutrition estimates (one full restaurant order, ${esc(profileLabel(d))} portion profile)</h4>
+    <p class="muted">Each dish's order weight comes from its Regular serving assumption, scaled by one factor for its category under the selected profile (fixed-size and piece-based orders don't change). Recipe grams are scaled to that weight and multiplied by USDA values per 100 g; the recipe itself never changes. Low = small order with little oil, high = large order with a lot of oil, typical = the midpoint. Eating half an order halves these numbers.</p>
+    <div class="scroll"><table><thead><tr><th>Dish</th><th>Assumed full order</th><th>kcal low / typical / high</th><th>Protein g low / typical / high</th></tr></thead><tbody>`;
   for (const e of (d.estimates || []).filter((x) => x.full_serving)) {
-    const f = e.full_serving;
-    h += `<tr><td>${esc(dishName(e))}<details class="sub"><summary>assumptions</summary><ul class="plain">${(e.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul><small>${esc(e.label)}</small></details></td>
-      <td>${f.grams.low}–${f.grams.high} g</td><td>${range3(f.kcal, "")}</td><td>${range3(f.protein_g, "")}</td></tr>`;
+    const f = e.full_serving, p = e.portion || {};
+    const refs = (p.usda_restaurant_references || []).map((r) =>
+      `<li>USDA ${esc(r.match_quality)} reference: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.description)} (FDC ${r.fdc_id})</a>${r.order_grams ? ` — one order ${r.order_grams} g (${r.order_samples} samples), about ${r.per_order.kcal} kcal and ${r.per_order.protein_g} g protein` : " — no order weight"}. ${esc(r.limitations)} Calibration reference only, not a check of this restaurant.</li>`).join("");
+    const portionNote = p.category
+      ? `<li>Portion category: ${esc(p.category.replaceAll("_", " "))}, ×${p.factor} for ${esc(profileLabel(d))}. ${esc(p.basis)}</li>` : "";
+    h += `<tr><td>${esc(dishName(e))}<details class="sub"><summary>assumptions and sources</summary><ul class="plain">${portionNote}${refs}${(e.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul><small>${esc(e.label)}</small></details></td>
+      <td>${f.grams.low}–${f.grams.high} g<br><small>${refs ? "USDA reference available" : "assumption"}</small></td><td>${range3(f.kcal, "")}</td><td>${range3(f.protein_g, "")}</td></tr>`;
   }
   return h + `</tbody></table></div></div>`;
 }

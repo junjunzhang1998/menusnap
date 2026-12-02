@@ -173,7 +173,8 @@ def to_markdown(meta, summary, rows, matcher, extraction) -> str:
     L = ["# MenuSnap live eval", "",
          f"Run {meta['when']} with `{meta['model']}` and `{meta['embedding_model']}`. "
          f"{meta['scenarios']} scenarios x modes {', '.join(meta['modes'])}. All metrics are computed by Python from "
-         "each answer. Numbers vary run to run because the model is not deterministic.", ""]
+         "each answer. Numbers vary run to run because the model is not deterministic. Portion profile: as set "
+         "in eval/scenarios.json (Regular for every scenario).", ""]
     if summary:
         modes = sorted(summary)
         L += ["## Ablation: A = generator only, B = optimizer + generator, C = B + critic", "",
