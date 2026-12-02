@@ -1,0 +1,118 @@
+"""MenuSnap web app (FastAPI). Cloud Run entrypoint: uvicorn app:app --host 0.0.0.0 --port $PORT"""
+
+import logging
+import threading
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from menusnap.llm import LLM, MODEL, VertexEmbedder
+from menusnap.pipeline import run
+from menusnap.schemas import Goals
+
+ROOT = Path(__file__).resolve().parent
+STATIC = ROOT / "static"
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"}
+MEAL_STYLES = {"any", "solo", "sharing", "light"}
+
+log = logging.getLogger("menusnap")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # litellm takes a few seconds to import; do it before the first request needs it.
+    threading.Thread(target=lambda: __import__("litellm"), daemon=True).start()
+    yield
+
+
+app = FastAPI(title="MenuSnap", lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+# Swapped for fakes in tests.
+llm = LLM()
+embedder = VertexEmbedder()
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(STATIC / "index.html")
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"ok": True, "model": MODEL}
+
+
+@app.get("/api/sample")
+def sample() -> dict:
+    return {"menu_text": (STATIC / "sample_menu.txt").read_text(encoding="utf-8"),
+            "goals": {"max_kcal": 900, "min_protein_g": 35, "budget": 30, "preferences": "no peanuts", "meal_style": "any"}}
+
+
+def _number(value: str | None, name: str, low: float, high: float) -> float | None:
+    if value is None or str(value).strip() == "":
+        return None
+    try:
+        x = float(value)
+    except ValueError:
+        raise ValueError(f"{name} must be a number.")
+    if not low <= x <= high:
+        raise ValueError(f"{name} must be between {low:g} and {high:g}.")
+    return x
+
+
+def _error(status: int, message: str) -> JSONResponse:
+    return JSONResponse({"status": "error", "message": message}, status_code=status)
+
+
+@app.post("/api/recommend")
+async def recommend(
+    mode: str = Form("C"),
+    menu_text: str = Form(""),
+    max_kcal: str = Form(""),
+    min_protein_g: str = Form(""),
+    budget: str = Form(""),
+    preferences: str = Form(""),
+    meal_style: str = Form("any"),
+    use_demo_image: str = Form(""),
+    image: UploadFile | None = File(None),
+):
+    try:
+        goals = Goals(
+            max_kcal=_number(max_kcal, "Max kcal", 50, 10000),
+            min_protein_g=_number(min_protein_g, "Min protein", 1, 500),
+            budget=_number(budget, "Budget", 0.5, 100000),
+            preferences=[p.strip() for p in preferences.replace("，", ",").split(",") if p.strip()][:10],
+            meal_style=meal_style if meal_style in MEAL_STYLES else "any",
+        )
+    except ValueError as e:
+        return _error(400, str(e))
+    if mode.upper() not in ("A", "B", "C"):
+        return _error(400, "mode must be A, B or C.")
+
+    image_bytes, mime = None, "image/png"
+    if use_demo_image:
+        image_bytes = (STATIC / "demo_menu.png").read_bytes()
+    elif image is not None and image.filename:
+        mime = (image.content_type or "").lower()
+        if mime not in IMAGE_TYPES:
+            return _error(400, "Upload a PNG, JPEG, WEBP or HEIC photo.")
+        image_bytes = await image.read(MAX_IMAGE_BYTES + 1)
+        if len(image_bytes) > MAX_IMAGE_BYTES:
+            return _error(413, "The photo is larger than 8 MB.")
+    text = menu_text.strip()[:6000] or None
+    if not image_bytes and not text:
+        return _error(400, "Upload a menu photo or type a few dishes.")
+
+    try:
+        # Plain function; FastAPI runs it in a worker thread so the event loop stays free.
+        from starlette.concurrency import run_in_threadpool
+        result = await run_in_threadpool(run, llm, embedder, goals, mode, text, image_bytes, mime)
+    except Exception:
+        log.exception("pipeline failed")
+        return _error(500, "Something went wrong while building your recommendation. Please try again.")
+    return JSONResponse(result)

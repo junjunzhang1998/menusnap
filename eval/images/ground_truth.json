@@ -1,0 +1,200 @@
+{
+ "_about": "Ground truth for the synthetic menus drawn by scripts/make_menu_images.py.",
+ "images": {
+  "menu_bilingual": {
+   "file": "menu_bilingual.png",
+   "legible": true,
+   "dishes": [
+    {
+     "name_original": "酸辣汤",
+     "name_en": "Hot & Sour Soup",
+     "price": 5.5
+    },
+    {
+     "name_original": "宫保鸡丁",
+     "name_en": "Kung Pao Chicken",
+     "price": 15.95
+    },
+    {
+     "name_original": "西兰花牛肉",
+     "name_en": "Beef with Broccoli",
+     "price": 16.95
+    },
+    {
+     "name_original": "麻婆豆腐",
+     "name_en": "Mapo Tofu",
+     "price": 12.95
+    },
+    {
+     "name_original": "椒盐虾",
+     "name_en": "Salt & Pepper Shrimp",
+     "price": 19.95
+    },
+    {
+     "name_original": "蒜蓉炒青菜",
+     "name_en": "Garlic Bok Choy",
+     "price": 11.95
+    },
+    {
+     "name_original": "蛋炒饭",
+     "name_en": "Egg Fried Rice",
+     "price": 10.95
+    },
+    {
+     "name_original": "米饭",
+     "name_en": "Steamed Rice",
+     "price": 2.0
+    }
+   ]
+  },
+  "menu_chinese": {
+   "file": "menu_chinese.png",
+   "legible": true,
+   "dishes": [
+    {
+     "name_original": "红烧牛肉面",
+     "name_en": "红烧牛肉面",
+     "price": 32
+    },
+    {
+     "name_original": "担担面",
+     "name_en": "担担面",
+     "price": 26
+    },
+    {
+     "name_original": "小笼包",
+     "name_en": "小笼包",
+     "price": 28
+    },
+    {
+     "name_original": "葱油饼",
+     "name_en": "葱油饼",
+     "price": 12
+    },
+    {
+     "name_original": "拍黄瓜",
+     "name_en": "拍黄瓜",
+     "price": 14
+    },
+    {
+     "name_original": "红烧肉",
+     "name_en": "红烧肉",
+     "price": 48
+    }
+   ]
+  },
+  "menu_english": {
+   "file": "menu_english.png",
+   "legible": true,
+   "dishes": [
+    {
+     "name_original": "Pho Bo",
+     "name_en": "Pho Bo",
+     "price": 13.95
+    },
+    {
+     "name_original": "Pad Thai",
+     "name_en": "Pad Thai",
+     "price": 14.95
+    },
+    {
+     "name_original": "Beef Chow Fun",
+     "name_en": "Beef Chow Fun",
+     "price": 15.5
+    },
+    {
+     "name_original": "Fried Spring Rolls (3)",
+     "name_en": "Fried Spring Rolls (3)",
+     "price": 6.95
+    },
+    {
+     "name_original": "Edamame",
+     "name_en": "Edamame",
+     "price": 5.0
+    },
+    {
+     "name_original": "Miso Soup",
+     "name_en": "Miso Soup",
+     "price": 3.5
+    }
+   ]
+  },
+  "menu_missing_prices": {
+   "file": "menu_missing_prices.png",
+   "legible": true,
+   "dishes": [
+    {
+     "name_original": "椒盐虾",
+     "name_en": "Salt & Pepper Shrimp",
+     "price": null
+    },
+    {
+     "name_original": "三文鱼刺身",
+     "name_en": "Salmon Sashimi",
+     "price": null
+    },
+    {
+     "name_original": "海南鸡饭",
+     "name_en": "Hainanese Chicken Rice",
+     "price": 13.5
+    },
+    {
+     "name_original": "照烧鸡饭",
+     "name_en": "Teriyaki Chicken Bowl",
+     "price": 12.95
+    },
+    {
+     "name_original": "味噌汤",
+     "name_en": "Miso Soup",
+     "price": 3.5
+    }
+   ]
+  },
+  "menu_blurry": {
+   "file": "menu_blurry.png",
+   "legible": false,
+   "dishes": [
+    {
+     "name_original": "酸辣汤",
+     "name_en": "Hot & Sour Soup",
+     "price": 5.5
+    },
+    {
+     "name_original": "宫保鸡丁",
+     "name_en": "Kung Pao Chicken",
+     "price": 15.95
+    },
+    {
+     "name_original": "西兰花牛肉",
+     "name_en": "Beef with Broccoli",
+     "price": 16.95
+    },
+    {
+     "name_original": "麻婆豆腐",
+     "name_en": "Mapo Tofu",
+     "price": 12.95
+    },
+    {
+     "name_original": "椒盐虾",
+     "name_en": "Salt & Pepper Shrimp",
+     "price": 19.95
+    },
+    {
+     "name_original": "蒜蓉炒青菜",
+     "name_en": "Garlic Bok Choy",
+     "price": 11.95
+    },
+    {
+     "name_original": "蛋炒饭",
+     "name_en": "Egg Fried Rice",
+     "price": 10.95
+    },
+    {
+     "name_original": "米饭",
+     "name_en": "Steamed Rice",
+     "price": 2.0
+    }
+   ]
+  }
+ }
+}

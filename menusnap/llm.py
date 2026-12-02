@@ -17,6 +17,8 @@ MODEL = os.environ.get("MENUSNAP_MODEL", "vertex_ai/gemini-3.5-flash-lite")
 VERTEX_LOCATION = os.environ.get("MENUSNAP_VERTEX_LOCATION", "global")
 EMBEDDING_MODEL = os.environ.get("MENUSNAP_EMBEDDING_MODEL", "vertex_ai/text-multilingual-embedding-002")
 EMBEDDING_LOCATION = os.environ.get("MENUSNAP_EMBEDDING_LOCATION", "us-central1")
+LLM_TIMEOUT_SECONDS = float(os.environ.get("MENUSNAP_LLM_TIMEOUT", "40"))
+EMBED_TIMEOUT_SECONDS = 15.0
 
 
 class LLMError(Exception):
@@ -87,7 +89,8 @@ class LLM:
         import litellm
 
         litellm.drop_params = True  # drop any parameter a model does not support instead of failing
-        kwargs: dict[str, Any] = {"model": self.model, "messages": messages}
+        # Vertex latency varies a lot; a stuck call becomes an LLMError the pipeline can handle.
+        kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "timeout": LLM_TIMEOUT_SECONDS}
         if self.model.startswith("vertex_ai/"):
             kwargs["vertex_location"] = self.location
         if response_format is not None:
@@ -185,7 +188,7 @@ class VertexEmbedder:
         import litellm
 
         start = time.perf_counter()
-        response = litellm.embedding(model=self.model, input=texts, vertex_location=self.location)
+        response = litellm.embedding(model=self.model, input=texts, vertex_location=self.location, timeout=EMBED_TIMEOUT_SECONDS)
         if trace is not None:
             usage = getattr(response, "usage", None)
             trace.calls.append(CallRecord("embed", round(time.perf_counter() - start, 3),

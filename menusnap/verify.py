@@ -6,8 +6,10 @@ menu membership, estimates present, portions, no duplicates, avoided ingredients
 answer's claims and totals match the recomputed ones, that every number in the text is one the
 system computed or was given, and that no off-menu dish is named.
 
-The critic LLM must call verify_order (tool_choice="required"; if it does not, the harness runs it
-anyway), then reviews fit and how uncertainty is explained. The LLM can never override a failed
+The critic LLM is told to call verify_order first, and the tool is mandatory: if the model does not
+call it, the harness runs it anyway and hands the result to the critic. (tool_choice="auto", not
+"required": on gemini-3.5-flash-lite "required" was often 10+ s slower or hung, while "auto" still
+called the tool every time in testing.) Then the critic reviews fit and how uncertainty is explained. The LLM can never override a failed
 verify_order check: an answer is accepted only if verify_order passes.
 """
 
@@ -230,7 +232,7 @@ def critic_review(llm, trace: Trace, output: GeneratorOutput, dishes, records, g
     tool_info = {"called_by_model": False, "forced_by_harness": False, "args_match_answer": None}
     report = verify_order(output, dishes, records, goals, payload, options)
     try:
-        reply = llm.chat(trace, "critic_tool", messages, tools=[VERIFY_ORDER_TOOL], tool_choice="required")
+        reply = llm.chat(trace, "critic_tool", messages, tools=[VERIFY_ORDER_TOOL], tool_choice="auto")
         call = next((c for c in reply.tool_calls if c.name == "verify_order"), None)
     except LLMError:
         reply, call = None, None
