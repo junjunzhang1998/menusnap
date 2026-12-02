@@ -8,6 +8,7 @@ verify_order also runs in modes A and B, but only to measure them: its result ne
 their answer. The numbers shown to the user are always recomputed by Python from the order.
 """
 
+import re
 import time
 
 from menusnap.estimate import match_and_estimate
@@ -47,6 +48,24 @@ def merge_goals(form: Goals, from_text) -> tuple[Goals, list[str]]:
             data["preferences"] = data["preferences"] + extra
             notes.append(f"Added preferences from your text: {', '.join(extra)}.")
     return Goals(**data), notes
+
+
+SMALL_WORDS = {"and", "with", "of", "in"}
+_CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
+
+
+def english_names(dishes: list[Dish], records: dict) -> list[Dish]:
+    """Keep the UI and the answer in English: a dish whose English name is still in Chinese (or
+    Japanese/Korean) gets the matched knowledge-base dish's English name. The original name is kept."""
+    out = []
+    for d in dishes:
+        est = records.get(d.id, {}).get("estimate")
+        if est and (not d.name_en or _CJK.search(d.name_en)):
+            words = est["kb_name"].split()
+            title = " ".join(w if (i and w in SMALL_WORDS) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+            d = d.model_copy(update={"name_en": title})
+        out.append(d)
+    return out
 
 
 def _estimates_view(dishes: list[Dish], records: dict) -> list[dict]:
@@ -138,6 +157,8 @@ def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, i
     # 2. Estimate
     with Timer(trace, "estimate"):
         records = match_and_estimate(dishes, llm, embedder, trace, retrieval_mode=retrieval_mode)
+    dishes = english_names(dishes, records)
+    result["menu"]["dishes"] = [d.model_dump() for d in dishes]
     result["estimates"] = _estimates_view(dishes, records)
 
     # 3. Optimize (B, C)

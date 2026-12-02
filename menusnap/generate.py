@@ -11,6 +11,7 @@ from menusnap.llm import Trace, structured
 from menusnap.schemas import ClaimedTotals, Claims, GeneratorOutput, Goals, OrderLine
 
 RULES = """Rules:
+- Write in English, even if the menu is in Chinese. Refer to dishes by their English name only.
 - Use only numbers that appear in the data you are given (totals, per-dish values, prices, goals,
   differences in trade_offs). Write kcal and protein as ranges, e.g. "520-780 kcal".
 - Never mention a dish that is not on this menu, and never invent a price or ingredient.

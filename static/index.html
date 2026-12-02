@@ -232,10 +232,10 @@ function render(d) {
     : `<div class="banner ok">This order meets your goals${rec.checks && rec.checks.budget === "unconfirmed" ? " (budget not confirmed: a price is missing)" : ""}.</div>`;
   h += `<h3 style="margin-top:0">${esc(rec.summary)}</h3><ul class="order">`;
   for (const it of rec.items) {
-    const sub = it.name_en && it.name_en !== it.name_original ? `<small>${esc(it.name_en)}</small>` : "";
+    const sub = it.name_en && it.name_en !== it.name_original ? `<small>${esc(it.name_original)}</small>` : "";
     const price = it.price == null ? `<small>price not listed</small>` : `${money(it.price)}${it.portion === 0.5 ? "<small>full price</small>" : ""}`;
     h += `<li><span class="portion ${it.portion === 0.5 ? "half" : ""}">${it.portion === 0.5 ? "Half" : "Full"}</span>
-      <span class="dish">${esc(it.name_original)}${sub}<small>${range(it.kcal, " kcal")} · ${range(it.protein_g, " g protein")}</small></span>
+      <span class="dish">${esc(it.name_en || it.name_original)}${sub}<small>${range(it.kcal, " kcal")} · ${range(it.protein_g, " g protein")}</small></span>
       <span class="num">${price}</span></li>`;
   }
   h += `</ul><div class="totals">
@@ -278,8 +278,8 @@ function details(d) {
   let h = `<details><summary>Dish matches and estimates</summary><div class="scroll"><table><thead><tr><th>Menu dish</th><th>Matched to</th><th>How</th><th>Full serving</th></tr></thead><tbody>`;
   for (const e of d.estimates || []) {
     const how = { p1_recipe_alias: "Project 1 recipe", kb_exact_alias: "exact name", hybrid_rag: "hybrid RAG + LLM" }[e.method] || e.method;
-    h += `<tr><td>${esc(e.name_original)}${e.name_en !== e.name_original ? "<br><small>" + esc(e.name_en) + "</small>" : ""}</td>
-      <td>${e.kb_id ? esc(e.kb_name) + " " + esc(e.kb_name_zh) + (e.caveat ? "<br><small>" + esc(e.caveat) + "</small>" : "") : "<i>no match</i><br><small>" + esc(e.reason) + "</small>"}</td>
+    h += `<tr><td>${esc(e.name_en || e.name_original)}${e.name_en !== e.name_original ? "<br><small>" + esc(e.name_original) + "</small>" : ""}</td>
+      <td>${e.kb_id ? esc(e.kb_name) + (e.caveat ? "<br><small>" + esc(e.caveat) + "</small>" : "") : "<i>no match</i><br><small>" + esc(e.reason) + "</small>"}</td>
       <td>${esc(how)}</td>
       <td>${e.full_serving ? `${range(e.full_serving.kcal, " kcal")}<br>${range(e.full_serving.protein_g, " g protein")}<br><small>${e.full_serving.grams.low}–${e.full_serving.grams.high} g</small>` : "–"}</td></tr>`;
   }
