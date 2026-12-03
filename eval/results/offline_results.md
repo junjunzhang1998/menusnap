@@ -12,8 +12,8 @@ No network and no real LLM: the matcher, generator and critic are the determinis
 | s02_kcal_only_noodles | C | feasible | feasible | yes | full Beef Noodle Soup |  |
 | s03_chinese_only_kcal | B | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
 | s03_chinese_only_kcal | C | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
-| s04_chinese_only_protein | B | feasible | feasible | yes | full Beef Noodle Soup, half Salt and Pepper Shrimp |  |
-| s04_chinese_only_protein | C | feasible | feasible | yes | full Beef Noodle Soup, half Salt and Pepper Shrimp |  |
+| s04_chinese_only_protein | B | feasible | feasible | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
+| s04_chinese_only_protein | C | feasible | feasible | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
 | s05_all_prices_missing | B | feasible | feasible | yes | half Pho, half Pad Thai |  |
 | s05_all_prices_missing | C | feasible | feasible | yes | half Pho, half Pad Thai |  |
 | s06_some_prices_missing | B | feasible | feasible | yes | full Hainanese Chicken Rice, full Miso Soup |  |

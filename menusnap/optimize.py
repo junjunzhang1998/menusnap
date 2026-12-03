@@ -10,6 +10,7 @@ portion. Not ordering a dish is portion 0. Rules:
 If no order meets every goal, the closest orders are returned with their trade-offs.
 """
 
+import math
 import re
 from itertools import combinations, product
 
@@ -111,6 +112,7 @@ def _fmt_money(x: float) -> str:
 def _item(dish: Dish, est: dict, portion: float) -> dict:
     full = est["full_serving"]
     r = lambda d: {k: round(d[k] * portion) for k in ("low", "typical", "high")}  # noqa: E731
+    raw = lambda d: {k: d[k] * portion for k in ("low", "typical", "high")}  # noqa: E731
     order_g = full["grams"]
     return {
         # The restaurant serves the full order; the user eats `portion` of it.
@@ -126,13 +128,23 @@ def _item(dish: Dish, est: dict, portion: float) -> dict:
         "portion_label": "half" if portion == 0.5 else "full",
         "kcal": r(full["kcal"]),
         "protein_g": r(full["protein_g"]),
+        # Unrounded values: totals are summed from these (see _sum), never from the rounded ones.
+        "raw": {"kcal": raw(full["kcal"]), "protein_g": raw(full["protein_g"])},
         "price": dish.price,
         "price_charged": dish.price,  # full price even for a half portion
     }
 
 
 def _sum(items: list[dict], key: str) -> dict:
-    return {k: sum(i[key][k] for i in items) for k in ("low", "typical", "high")}
+    """Totals from the unrounded per-item values, rounded once and outward: low down, high up.
+
+    Summing per-item values rounded to the nearest whole number could push a total over a goal line
+    (shrimp 31.2 + edamame 9.5 + rice 4.0 = 44.7 g protein would sum to 31 + 10 + 4 = 45 and pass a
+    45 g goal). Rounding the total outward keeps the kcal-high and protein-low checks conservative."""
+    vals = [i.get("raw", {}).get(key) or i[key] for i in items]
+    return {"low": math.floor(sum(v["low"] for v in vals) + 1e-9),
+            "typical": round(sum(v["typical"] for v in vals)),
+            "high": math.ceil(sum(v["high"] for v in vals) - 1e-9)}
 
 
 def evaluate(items: list[dict], goals: Goals) -> dict:
@@ -360,8 +372,8 @@ def gap_suggestion(items: list[dict], dishes: list[Dish], records: dict[str, dic
     """If a goal is only "not guaranteed", look for ONE change that makes every goal hold at the
     pessimistic end: eat the whole order of a dish ordered as a half (no extra cost: the full price
     is already charged), or add one more menu dish at half or full. Only dishes on this menu with an
-    estimate, and not excluded by preferences, are tried. The cheapest working change is returned,
-    then the one adding the fewest high-estimate kcal. Returns None when no goal is "not guaranteed".
+    estimate, and not excluded by preferences, are tried. The working change that adds the fewest
+    high-estimate kcal is returned (then the cheapest). Returns None when no goal is "not guaranteed".
     """
     states = goal_states(_totals(items), goals)
     open_goals = [k for k, s in states.items() if s["state"] == "not_guaranteed"]
@@ -394,7 +406,9 @@ def gap_suggestion(items: list[dict], dishes: list[Dish], records: dict[str, dic
         ev = evaluate(new_items, goals)
         if not ev["feasible"]:  # same rule as the optimizer: every goal holds at the pessimistic end
             continue
-        key = (added_cost if added_cost is not None else float("inf"), ev["totals"]["kcal"]["high"])
+        # Fewest extra calories first (high estimate), then cheapest: a protein-dense side beats a
+        # cheap filler that only just tips the low estimate over the line.
+        key = (ev["totals"]["kcal"]["high"], added_cost if added_cost is not None else float("inf"))
         if best is None or key < best[0]:
             best = (key, action, dish_id, portion, added_cost, new_items, ev)
     if best is None:

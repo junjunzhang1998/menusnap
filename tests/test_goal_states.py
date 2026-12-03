@@ -1,6 +1,7 @@
 """Three-state goal labels (met / not guaranteed / not met) and the one-change "close the gap" line."""
 
 import json
+import math
 
 import pytest
 
@@ -9,7 +10,7 @@ from eval.checks import scenario_dishes, scenario_goals
 from eval.fakes import make_fake_llm
 from menusnap.estimate import match_and_estimate
 from menusnap.llm import Trace
-from menusnap.optimize import _item, gap_suggestion, goal_states
+from menusnap.optimize import _item, evaluate, gap_suggestion, goal_states, optimize
 from menusnap.pipeline import run
 from menusnap.schemas import Goals
 from menusnap.verify import verify_goal_extras
@@ -77,25 +78,70 @@ def test_states_agree_with_the_conservative_checks(embedder):
 
 # --- closing the gap -------------------------------------------------------------------------------
 
-# Solo meals combine at most 2 dishes. Full shrimp + full edamame is the closest order for 45 g:
-# protein 41-65 g, so the goal is "not guaranteed". Adding steamed rice (a 3rd dish) guarantees it.
-GAP_MENU = [("Salt and Pepper Shrimp", 19.95), ("Edamame", 5.0), ("Steamed Rice", 2.0), ("Garlic Bok Choy", 11.95)]
-GAP_GOALS = dict(max_kcal=1200, min_protein_g=45, meal_style="solo")
+# The English menu photo (eval/images/menu_english.png). Solo meals combine at most 2 dishes; the
+# closest order for 50 g is full Pho Bo + full Pad Thai: protein 20.94 + 24.28 = 45.22 -> 45-67 g,
+# "not guaranteed". A full edamame (low 9.5 g) makes the low end 54.72 -> 54 g. Miso soup adds fewer
+# kcal but only reaches 49.2 g, so it does not qualify.
+GAP_MENU = [("Pho Bo", 13.95), ("Pad Thai", 14.95), ("Beef Chow Fun", 15.5), ("Fried Spring Rolls (3)", 6.95),
+            ("Edamame", 5.0), ("Miso Soup", 3.5)]
+GAP_GOALS = dict(max_kcal=1800, min_protein_g=50, meal_style="solo")
 
 
 def test_gap_suggestion_found(embedder):
     r = run(make_fake_llm(embedder), embedder, Goals(**GAP_GOALS), mode="C", dishes=dishes_from(GAP_MENU))
     rec = r["recommendation"]
-    assert rec["goal_states"]["min_protein_g"]["state"] == "not_guaranteed"
+    assert [(i["portion_label"], i["name_en"]) for i in rec["items"]] == [("full", "Pho Bo"), ("full", "Pad Thai")]
+    assert rec["totals"]["protein_g"] == {"low": 45, "typical": 56, "high": 67}
+    assert rec["goal_states"]["min_protein_g"]["text"] == \
+        "Protein goal not guaranteed: could be as low as 45 g (goal 50 g); most likely about 56 g"
     gap = rec["gap_suggestion"]
-    assert gap["found"] and gap["action"] == "add" and gap["added_cost"] == 2.0
+    assert gap["found"] and gap["action"] == "add" and gap["portion"] == "full" and gap["added_cost"] == 5.0
     menu = {d["id"]: d for d in r["menu"]["dishes"]}
-    assert menu[gap["dish_id"]]["name_en"] == "Steamed Rice"
-    assert gap["new_totals"]["protein_g"]["low"] >= 45 and gap["new_totals"]["kcal"]["high"] <= 1200
-    assert gap["text"].startswith("Add a full order of Steamed Rice (+$2.00) to guarantee 45 g protein under the current estimates")
-    assert "3 dishes, more than the 2 normally combined" in gap["text"]
+    assert menu[gap["dish_id"]]["name_en"] == "Edamame"
+    assert gap["new_totals"]["protein_g"]["low"] == 54 and gap["new_totals"]["kcal"]["high"] <= 1800
+    assert gap["text"] == ("Add a full order of Edamame (+$5.00) to guarantee 50 g protein under the current estimates: "
+                           "about 927–1639 kcal and 54–84 g protein in total, $33.90 altogether. "
+                           "That is 3 dishes, more than the 2 normally combined for this meal style.")
     check = next(c for c in r["critic"]["checks"] if c["name"] == "gap_suggestion_verified")
     assert check["passed"] and r["critic"]["passed"]
+
+
+# --- rounding never makes a goal pass -------------------------------------------------------------
+
+
+def test_totals_round_outward_from_unrounded_values(fake_llm, embedder):
+    """Shrimp 31.2 + edamame 9.5 + rice 4.0 = 44.7 g protein. Summing per-item values rounded to the
+    nearest gram (31 + 10 + 4) gave 45 and passed a 45 g goal; the total must be 44."""
+    rows = [("Salt and Pepper Shrimp", 19.95), ("Edamame", 5.0), ("Steamed Rice", 2.0)]
+    dishes = dishes_from(rows)
+    recs = match_and_estimate(dishes, fake_llm, embedder, Trace())
+    items = [_item(d, recs[d.id]["estimate"], 1.0) for d in dishes]
+    raw_low = sum(i["raw"]["protein_g"]["low"] for i in items)
+    assert 44 < raw_low < 45
+    assert sum(i["protein_g"]["low"] for i in items) == 45  # the old, wrong way
+    ev = evaluate(items, Goals(min_protein_g=45))
+    assert ev["totals"]["protein_g"]["low"] == 44 and ev["checks"]["protein_goal"] == "fail"
+    raw_high = sum(i["raw"]["kcal"]["high"] for i in items)
+    assert ev["totals"]["kcal"]["high"] == math.ceil(raw_high) >= raw_high
+
+
+def test_rice_is_not_suggested_to_close_a_45_g_gap(embedder):
+    menu = [("Salt and Pepper Shrimp", 19.95), ("Edamame", 5.0), ("Steamed Rice", 2.0), ("Garlic Bok Choy", 11.95)]
+    r = run(make_fake_llm(embedder), embedder, Goals(max_kcal=1200, min_protein_g=45, meal_style="solo"), mode="C",
+            dishes=dishes_from(menu))
+    gap = r["recommendation"]["gap_suggestion"]
+    assert gap["found"] is False  # 44.7 g is short of 45 g
+    assert r["critic"]["passed"]
+
+
+def test_unrounded_sum_still_passes_when_it_really_meets_the_goal(fake_llm, embedder):
+    """Grader task 3: half General Tso's (11.85 g) + half congee (0.90 g) = 12.75 g >= 12 g. Rounding
+    each item down would have wrongly failed it (11 + 0)."""
+    dishes = dishes_from([("General Tso's Chicken", 15.0), ("Sweet and Sour Pork", 15.0), ("Plain Congee", 5.0)])
+    recs = match_and_estimate(dishes, fake_llm, embedder, Trace())
+    res = optimize(dishes, recs, Goals(max_kcal=650, min_protein_g=12))
+    assert res["status"] == "feasible"
+    assert res["options"][0]["totals"]["protein_g"]["low"] == 12
 
 
 def test_no_gap_suggestion_when_nothing_works(embedder):
@@ -126,14 +172,16 @@ def test_no_gap_line_when_goal_is_clearly_not_met(embedder):
 
 
 def test_gap_suggestion_respects_avoid_preferences(embedder):
-    goals = Goals(**GAP_GOALS, preferences=["no shrimp"])
+    # Same case as test_gap_suggestion_found, but the user avoids soy: edamame must not be suggested.
+    goals = Goals(**{**GAP_GOALS, "preferences": ["no soy"]})
     dishes = dishes_from(GAP_MENU)
     recs = match_and_estimate(dishes, make_fake_llm(embedder), embedder, Trace())
     by_name = {d.name_en: d for d in dishes}
-    items = [_item(by_name["Edamame"], recs[by_name["Edamame"].id]["estimate"], 1.0)]
+    assert "soy" in recs[by_name["Edamame"].id]["estimate"]["contains"]
+    items = [_item(by_name[n], recs[by_name[n].id]["estimate"], 1.0) for n in ("Pho Bo", "Pad Thai")]
     gap = gap_suggestion(items, dishes, recs, goals)
-    if gap and gap["found"]:
-        assert gap["dish_id"] != by_name["Salt and Pepper Shrimp"].id
+    assert gap is not None
+    assert not gap["found"] or gap["dish_id"] != by_name["Edamame"].id
 
 
 # --- the checks cover the line ---------------------------------------------------------------------
@@ -144,15 +192,11 @@ def gap_case(embedder):
     dishes = dishes_from(GAP_MENU)
     recs = match_and_estimate(dishes, make_fake_llm(embedder), embedder, Trace())
     by_name = {d.name_en: d for d in dishes}
-    items = [_item(by_name[n], recs[by_name[n].id]["estimate"], 1.0) for n in ("Salt and Pepper Shrimp", "Edamame")]
+    items = [_item(by_name[n], recs[by_name[n].id]["estimate"], 1.0) for n in ("Pho Bo", "Pad Thai")]
     goals = Goals(**GAP_GOALS)
     gap = gap_suggestion(items, dishes, recs, goals)
-    states = goal_states({"kcal": _sum(items, "kcal"), "protein_g": _sum(items, "protein_g")}, goals)
+    states = goal_states(evaluate(items, goals)["totals"], goals)
     return dishes, recs, items, goals, gap, states
-
-
-def _sum(items, key):
-    return {k: sum(i[key][k] for i in items) for k in ("low", "typical", "high")}
 
 
 def _gap_check(checks):
@@ -166,7 +210,7 @@ def test_verify_accepts_the_computed_suggestion(gap_case):
 
 
 @pytest.mark.parametrize("tamper", [
-    lambda g: g.update(text=g["text"].replace("45-", "47-").replace("45–", "47–")),           # a number not computed
+    lambda g: g.update(text=g["text"].replace("54–84", "58–84")),                              # a number not computed
     lambda g: g["new_totals"]["protein_g"].update(low=g["new_totals"]["protein_g"]["low"] + 5),  # wrong totals
     lambda g: g.update(added_cost=1.0),                                                         # wrong price
     lambda g: g["new_order"].append({"dish_id": "d99", "portion": "full"}),                    # off-menu dish
@@ -181,12 +225,12 @@ def test_verify_rejects_a_tampered_suggestion(gap_case, tamper):
 
 def test_verify_rejects_a_suggestion_that_still_misses(gap_case):
     dishes, recs, items, goals, gap, states = gap_case
-    bok = next(d for d in dishes if d.name_en == "Garlic Bok Choy")
-    new_items = items + [_item(bok, recs[bok.id]["estimate"], 1.0)]
-    bad = dict(gap, dish_id=bok.id, added_cost=11.95,
+    miso = next(d for d in dishes if d.name_en == "Miso Soup")  # reaches only 49.2 g
+    new_items = items + [_item(miso, recs[miso.id]["estimate"], 1.0)]
+    bad = dict(gap, dish_id=miso.id, added_cost=3.5,
                new_order=[{"dish_id": i["dish_id"], "portion": i["portion_label"]} for i in new_items],
-               new_totals={"kcal": _sum(new_items, "kcal"), "protein_g": _sum(new_items, "protein_g")},
-               new_cost=round(sum(i["price"] for i in new_items), 2), text="Add a full order of Garlic Bok Choy.")
+               new_totals=evaluate(new_items, goals)["totals"],
+               new_cost=round(sum(i["price"] for i in new_items), 2), text="Add a full order of Miso Soup.")
     assert not _gap_check(verify_goal_extras(states, bad, items, dishes, recs, goals))["passed"]
 
 
@@ -196,15 +240,15 @@ def test_verify_rejects_a_wrong_label(gap_case):
     wrong["min_protein_g"]["state"] = "met"
     assert not verify_goal_extras(wrong, None, items, dishes, recs, goals)[0]["passed"]
     wrong = json.loads(json.dumps(states))
-    wrong["min_protein_g"]["text"] = "Protein goal not guaranteed: could be as low as 38 g (goal 45 g)"
+    wrong["min_protein_g"]["text"] = "Protein goal not guaranteed: could be as low as 38 g (goal 50 g)"
     assert not verify_goal_extras(wrong, None, items, dishes, recs, goals)[0]["passed"]
 
 
 def test_no_suggestion_text_uses_only_goal_numbers(gap_case):
     dishes, recs, items, goals, gap, states = gap_case
-    nothing = {"found": False, "goals": ["min_protein_g"], "text": "No single change on this menu would guarantee 45 g protein."}
+    nothing = {"found": False, "goals": ["min_protein_g"], "text": "No single change on this menu would guarantee 50 g protein."}
     assert all(c["passed"] for c in verify_goal_extras(states, nothing, items, dishes, recs, goals))
-    nothing["text"] = "No single change would guarantee 45 g protein; you would need 52 g more."
+    nothing["text"] = "No single change would guarantee 50 g protein; you would need 37 g more."
     assert not _gap_check(verify_goal_extras(states, nothing, items, dishes, recs, goals))["passed"]
 
 

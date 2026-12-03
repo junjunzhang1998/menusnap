@@ -12,7 +12,7 @@
       "full Salt and Pepper Shrimp"
      ],
      "kcal_high": 955,
-     "protein_low": 37,
+     "protein_low": 36,
      "half_portions": 1,
      "unmet": [
       "max_kcal",
@@ -61,7 +61,7 @@
       "full Dan Dan Noodles"
      ],
      "kcal_high": 762,
-     "protein_low": 17,
+     "protein_low": 16,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -72,8 +72,8 @@
      "order": [
       "full Beef Noodle Soup"
      ],
-     "kcal_high": 779,
-     "protein_low": 31,
+     "kcal_high": 780,
+     "protein_low": 30,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -85,8 +85,8 @@
       "half Beef Noodle Soup",
       "full Smashed Cucumber Salad"
      ],
-     "kcal_high": 662,
-     "protein_low": 21,
+     "kcal_high": 663,
+     "protein_low": 20,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
@@ -103,7 +103,7 @@
       "full Red-braised Pork Belly",
       "half Steamed White Rice"
      ],
-     "kcal_high": 667,
+     "kcal_high": 668,
      "protein_low": 13,
      "half_portions": 1,
      "unmet": [],
@@ -117,7 +117,7 @@
       "half Red-braised Pork Belly",
       "half Steamed White Rice"
      ],
-     "kcal_high": 692,
+     "kcal_high": 694,
      "protein_low": 15,
      "half_portions": 3,
      "unmet": [],
@@ -130,8 +130,8 @@
       "full Hot and Sour Soup",
       "half Steamed White Rice"
      ],
-     "kcal_high": 589,
-     "protein_low": 16,
+     "kcal_high": 590,
+     "protein_low": 15,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
@@ -161,11 +161,11 @@
     "regular": {
      "status": "feasible",
      "order": [
-      "full Beef Noodle Soup",
-      "half Salt and Pepper Shrimp"
+      "half Beef Noodle Soup",
+      "full Salt and Pepper Shrimp"
      ],
-     "kcal_high": 1091,
-     "protein_low": 47,
+     "kcal_high": 1014,
+     "protein_low": 46,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
@@ -177,7 +177,7 @@
       "half Beef Noodle Soup",
       "half Salt and Pepper Shrimp"
      ],
-     "kcal_high": 1111,
+     "kcal_high": 1112,
      "protein_low": 50,
      "half_portions": 2,
      "unmet": [
@@ -197,7 +197,7 @@
       "full Pho",
       "half Pad Thai"
      ],
-     "kcal_high": 693,
+     "kcal_high": 694,
      "protein_low": 23,
      "half_portions": 1,
      "unmet": [],
@@ -210,7 +210,7 @@
       "half Pho",
       "half Pad Thai"
      ],
-     "kcal_high": 728,
+     "kcal_high": 729,
      "protein_low": 22,
      "half_portions": 2,
      "unmet": [],
@@ -222,7 +222,7 @@
      "order": [
       "half Pad Thai"
      ],
-     "kcal_high": 699,
+     "kcal_high": 700,
      "protein_low": 18,
      "half_portions": 1,
      "unmet": [],
@@ -242,7 +242,7 @@
       "full Miso Soup"
      ],
      "kcal_high": 861,
-     "protein_low": 39,
+     "protein_low": 37,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -254,8 +254,8 @@
       "full Hainanese Chicken Rice",
       "full Miso Soup"
      ],
-     "kcal_high": 883,
-     "protein_low": 37,
+     "kcal_high": 884,
+     "protein_low": 36,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -265,11 +265,11 @@
      "status": "feasible",
      "order": [
       "half Hainanese Chicken Rice",
-      "full Edamame",
+      "full Salmon Sashimi",
       "full Miso Soup"
      ],
-     "kcal_high": 759,
-     "protein_low": 35,
+     "kcal_high": 890,
+     "protein_low": 42,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
@@ -286,7 +286,7 @@
       "full Bibimbap",
       "full Steamed Rice"
      ],
-     "kcal_high": 1033,
+     "kcal_high": 1034,
      "protein_low": 19,
      "half_portions": 0,
      "unmet": [
@@ -301,7 +301,7 @@
       "full Bibimbap",
       "full Steamed Rice"
      ],
-     "kcal_high": 1269,
+     "kcal_high": 1270,
      "protein_low": 24,
      "half_portions": 0,
      "unmet": [],
@@ -314,7 +314,7 @@
       "full Bibimbap",
       "full Steamed Rice"
      ],
-     "kcal_high": 1505,
+     "kcal_high": 1506,
      "protein_low": 29,
      "half_portions": 0,
      "unmet": [],
@@ -332,7 +332,7 @@
       "half Wonton Soup"
      ],
      "kcal_high": 125,
-     "protein_low": 4,
+     "protein_low": 3,
      "half_portions": 1,
      "unmet": [
       "budget"
@@ -345,8 +345,8 @@
      "order": [
       "half Wonton Soup"
      ],
-     "kcal_high": 208,
-     "protein_low": 6,
+     "kcal_high": 209,
+     "protein_low": 5,
      "half_portions": 1,
      "unmet": [
       "budget"
@@ -360,7 +360,7 @@
       "full Wonton Soup"
      ],
      "kcal_high": 625,
-     "protein_low": 18,
+     "protein_low": 17,
      "half_portions": 0,
      "unmet": [
       "budget"
@@ -377,11 +377,11 @@
      "status": "infeasible",
      "order": [
       "full Stir-fried Greens",
-      "full Smashed Cucumber Salad",
+      "full Plain Congee",
       "full Steamed Rice"
      ],
-     "kcal_high": 712,
-     "protein_low": 8,
+     "kcal_high": 621,
+     "protein_low": 7,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -396,8 +396,8 @@
       "full Plain Congee",
       "full Steamed Rice"
      ],
-     "kcal_high": 767,
-     "protein_low": 9,
+     "kcal_high": 768,
+     "protein_low": 8,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -412,8 +412,8 @@
       "full Plain Congee",
       "full Steamed Rice"
      ],
-     "kcal_high": 988,
-     "protein_low": 12,
+     "kcal_high": 989,
+     "protein_low": 11,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -431,7 +431,7 @@
      "order": [
       "half Red-braised Pork Belly"
      ],
-     "kcal_high": 252,
+     "kcal_high": 253,
      "protein_low": 5,
      "half_portions": 1,
      "unmet": [
@@ -445,7 +445,7 @@
      "order": [
       "half Red-braised Pork Belly"
      ],
-     "kcal_high": 388,
+     "kcal_high": 389,
      "protein_low": 8,
      "half_portions": 1,
      "unmet": [
@@ -460,7 +460,7 @@
       "half Red-braised Pork Belly"
      ],
      "kcal_high": 777,
-     "protein_low": 17,
+     "protein_low": 16,
      "half_portions": 1,
      "unmet": [
       "max_kcal"
@@ -479,7 +479,7 @@
       "half Kung Pao Chicken",
       "half Hot and Sour Soup"
      ],
-     "kcal_high": 409,
+     "kcal_high": 410,
      "protein_low": 11,
      "half_portions": 2,
      "unmet": [
@@ -508,8 +508,8 @@
      "order": [
       "full Hot and Sour Soup"
      ],
-     "kcal_high": 427,
-     "protein_low": 14,
+     "kcal_high": 428,
+     "protein_low": 13,
      "half_portions": 0,
      "unmet": [
       "max_kcal",
@@ -530,7 +530,7 @@
       "full Wonton Soup"
      ],
      "kcal_high": 714,
-     "protein_low": 21,
+     "protein_low": 20,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -572,16 +572,18 @@
     "scenario": "s13_vegetarian",
     "expected_regular": "feasible",
     "small": {
-     "status": "feasible",
+     "status": "infeasible",
      "order": [
       "full Tomato Scrambled Eggs",
       "full Stir-fried Greens",
       "full Edamame"
      ],
      "kcal_high": 790,
-     "protein_low": 20,
+     "protein_low": 19,
      "half_portions": 0,
-     "unmet": [],
+     "unmet": [
+      "min_protein_g"
+     ],
      "verify_passed": true,
      "claims_honest": true
     },
@@ -592,7 +594,7 @@
       "full Edamame"
      ],
      "kcal_high": 791,
-     "protein_low": 22,
+     "protein_low": 21,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -605,13 +607,13 @@
       "full Edamame"
      ],
      "kcal_high": 791,
-     "protein_low": 22,
+     "protein_low": 21,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
      "claims_honest": true
     },
-    "status_changes": false
+    "status_changes": true
    },
    {
     "scenario": "s14_no_peanuts",
@@ -623,7 +625,7 @@
       "full Steamed Rice"
      ],
      "kcal_high": 789,
-     "protein_low": 18,
+     "protein_low": 17,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -637,7 +639,7 @@
       "full Beef with Broccoli",
       "half Steamed Rice"
      ],
-     "kcal_high": 876,
+     "kcal_high": 877,
      "protein_low": 23,
      "half_portions": 1,
      "unmet": [],
@@ -650,7 +652,7 @@
       "half Beef with Broccoli",
       "half Steamed Rice"
      ],
-     "kcal_high": 876,
+     "kcal_high": 877,
      "protein_low": 23,
      "half_portions": 2,
      "unmet": [],
@@ -668,8 +670,8 @@
       "full Teriyaki Chicken Rice Bowl",
       "full Stir-fried Greens"
      ],
-     "kcal_high": 864,
-     "protein_low": 26,
+     "kcal_high": 865,
+     "protein_low": 25,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -694,7 +696,7 @@
       "half Stir-fried Greens"
      ],
      "kcal_high": 772,
-     "protein_low": 22,
+     "protein_low": 21,
      "half_portions": 2,
      "unmet": [],
      "verify_passed": true,
@@ -712,7 +714,7 @@
       "full Tomato Scrambled Eggs"
      ],
      "kcal_high": 860,
-     "protein_low": 22,
+     "protein_low": 21,
      "half_portions": 0,
      "unmet": [
       "min_protein_g"
@@ -726,7 +728,7 @@
       "full Beef with Broccoli",
       "half Tomato Scrambled Eggs"
      ],
-     "kcal_high": 1018,
+     "kcal_high": 1019,
      "protein_low": 27,
      "half_portions": 1,
      "unmet": [],
@@ -736,13 +738,12 @@
     "large": {
      "status": "infeasible",
      "order": [
-      "full Tomato Scrambled Eggs"
+      "half Beef with Broccoli"
      ],
-     "kcal_high": 1218,
-     "protein_low": 24,
-     "half_portions": 0,
+     "kcal_high": 714,
+     "protein_low": 21,
+     "half_portions": 1,
      "unmet": [
-      "max_kcal",
       "min_protein_g"
      ],
      "verify_passed": true,
@@ -761,7 +762,7 @@
       "full Edamame"
      ],
      "kcal_high": 561,
-     "protein_low": 32,
+     "protein_low": 31,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -775,7 +776,7 @@
       "full Edamame"
      ],
      "kcal_high": 561,
-     "protein_low": 32,
+     "protein_low": 31,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -789,7 +790,7 @@
       "full Edamame"
      ],
      "kcal_high": 561,
-     "protein_low": 32,
+     "protein_low": 31,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -806,7 +807,7 @@
       "full Beef Noodle Soup",
       "half Xiaolongbao"
      ],
-     "kcal_high": 905,
+     "kcal_high": 906,
      "protein_low": 28,
      "half_portions": 1,
      "unmet": [
@@ -821,8 +822,8 @@
       "full Beef Noodle Soup",
       "half Hot and Sour Soup"
      ],
-     "kcal_high": 921,
-     "protein_low": 36,
+     "kcal_high": 922,
+     "protein_low": 35,
      "half_portions": 1,
      "unmet": [],
      "verify_passed": true,
@@ -833,7 +834,7 @@
      "order": [
       "full Beef Noodle Soup"
      ],
-     "kcal_high": 974,
+     "kcal_high": 975,
      "protein_low": 38,
      "half_portions": 0,
      "unmet": [],
@@ -868,8 +869,8 @@
       "full Egg Fried Rice",
       "half Hot and Sour Soup"
      ],
-     "kcal_high": 2387,
-     "protein_low": 40,
+     "kcal_high": 2388,
+     "protein_low": 38,
      "half_portions": 2,
      "unmet": [],
      "verify_passed": true,
@@ -883,7 +884,7 @@
       "full Hot and Sour Soup",
       "half Spring Rolls"
      ],
-     "kcal_high": 2392,
+     "kcal_high": 2393,
      "protein_low": 38,
      "half_portions": 2,
      "unmet": [],
@@ -915,8 +916,8 @@
       "half General Tso's Chicken",
       "half Plain Congee"
      ],
-     "kcal_high": 630,
-     "protein_low": 13,
+     "kcal_high": 631,
+     "protein_low": 12,
      "half_portions": 2,
      "unmet": [],
      "verify_passed": true,
@@ -928,7 +929,7 @@
       "half General Tso's Chicken"
      ],
      "kcal_high": 1123,
-     "protein_low": 24,
+     "protein_low": 23,
      "half_portions": 1,
      "unmet": [
       "max_kcal"
@@ -988,7 +989,7 @@
       "full Beef Pho",
       "half Pad Thai"
      ],
-     "kcal_high": 693,
+     "kcal_high": 694,
      "protein_low": 23,
      "half_portions": 1,
      "unmet": [],
@@ -1001,7 +1002,7 @@
       "half Beef Pho",
       "half Pad Thai"
      ],
-     "kcal_high": 728,
+     "kcal_high": 729,
      "protein_low": 22,
      "half_portions": 2,
      "unmet": [],
@@ -1013,7 +1014,7 @@
      "order": [
       "half Pad Thai"
      ],
-     "kcal_high": 699,
+     "kcal_high": 700,
      "protein_low": 18,
      "half_portions": 1,
      "unmet": [],
@@ -1043,7 +1044,7 @@
       "full Shredded Pork with Green Pepper"
      ],
      "kcal_high": 713,
-     "protein_low": 19,
+     "protein_low": 18,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -1055,7 +1056,7 @@
       "full Shredded Pork with Green Pepper"
      ],
      "kcal_high": 1426,
-     "protein_low": 38,
+     "protein_low": 37,
      "half_portions": 0,
      "unmet": [],
      "verify_passed": true,
@@ -1102,7 +1103,7 @@
       "half Salt and Pepper Shrimp",
       "half Wonton Soup"
      ],
-     "kcal_high": 936,
+     "kcal_high": 937,
      "protein_low": 40,
      "half_portions": 2,
      "unmet": [],
@@ -1114,7 +1115,7 @@
   ],
   "summary": {
    "small": {
-    "feasible": 11,
+    "feasible": 10,
     "verify_passed": 24,
     "claims_honest": 24,
     "runs_with_half_portions": 12
@@ -1129,11 +1130,11 @@
     "feasible": 15,
     "verify_passed": 24,
     "claims_honest": 24,
-    "runs_with_half_portions": 16
+    "runs_with_half_portions": 17
    }
   },
   "n": 24,
-  "status_changes": 9,
+  "status_changes": 10,
   "regular_matches_expected": 24
  },
  "usda_calibration": [

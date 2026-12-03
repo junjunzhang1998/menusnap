@@ -13,7 +13,7 @@ nutrition number is labeled as an estimate.
 1. **Photo → order.** Click *use the demo menu*, set Max kcal 900, Min protein 35,
    Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect: Kung Pao Chicken listed
    under *Good to know* as not recommended (peanuts), and half Hot & Sour Soup + full Salt & Pepper
-   Shrimp: about 352–766 kcal, 36–55 g protein, $25.45. It is the only order that meets every goal,
+   Shrimp: about 352–767 kcal, 35–56 g protein, $25.45. It is the only order that meets every goal,
    so *Other good options* says none. Open *How this
    recommendation was generated* to see the extracted menu, matched recipes, per-dish estimates,
    the optimizer's ranked options, and the critic's verify_order checks.
@@ -31,7 +31,7 @@ nutrition number is labeled as an estimate.
    Set Max kcal 650 and Min protein 12, leave Budget empty, then *Recommend my order*. A full
    portion of either fried dish has a high estimate over 650 kcal, so the optimizer has to use half
    portions. Expected (the optimizer's option 1; offline scenario `s20`): **half General Tso's
-   Chicken + half Plain Congee**, about 250–630 kcal and 13–25 g protein, cost $20.00, with the
+   Chicken + half Plain Congee**, about 250–631 kcal and 12–26 g protein, cost $20.00, with the
    note that each half portion is still charged the full price. In *How this recommendation was
    generated*, step 4 shows the ranked options and step 5 shows verify_order recomputing the totals.
    Then change *Portion size at this restaurant* to **Large** and run it again: a Large General
@@ -64,7 +64,19 @@ photo / text ─► 1 Parse ─► 2 Estimate ───────────�
   (add one menu dish at half or full, or eat the whole order of a half) and shows the cheapest one
   that meets every goal, or says that none does. The optimizer already searches every order of up
   to 2–4 dishes (by meal style), so in practice a working change adds one dish beyond that limit,
-  and the line says so. A separate check (`verify_goal_extras`) recomputes the labels and the
+  and the line says so. Among working changes it picks the one adding the fewest calories (high
+  estimate), then the cheapest, so a protein-dense side wins over cheap filler. Example: the English
+  menu photo `eval/images/menu_english.png` (Pho Bo, Pad Thai, Beef Chow Fun, Fried Spring Rolls,
+  Edamame, Miso Soup), meal style *solo*, Max kcal 1800, Min protein 50, Regular portions. The
+  closest two-dish order is full Pho Bo + full Pad Thai, 45–67 g protein, so the protein goal is
+  *not guaranteed* ("could be as low as 45 g (goal 50 g); most likely about 56 g"), and the line
+  reads: "Add a full order of Edamame (+$5.00) to guarantee 50 g protein under the current
+  estimates: about 927–1639 kcal and 54–84 g protein in total, $33.90 altogether. That is 3 dishes,
+  more than the 2 normally combined for this meal style."
+- **Totals are rounded once, outward:** each dish keeps its unrounded estimate; an order's low
+  ends are rounded down and high ends up after adding them. (Adding per-dish values rounded to the
+  nearest gram could tip a total over a goal: 31.2 + 9.5 + 4.0 = 44.7 g protein used to show
+  as 45.) A separate check (`verify_goal_extras`) recomputes the labels and the
   suggested order from the estimates; a suggestion that fails it is not shown.
 - **The LLM cannot override Python:** an answer is shown only if verify_order passes. After 2 failed
   revisions, MenuSnap shows a plain summary built from the optimizer's top order instead.

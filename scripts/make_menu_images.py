@@ -9,6 +9,7 @@ Run:  uv run python scripts/make_menu_images.py
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -139,4 +140,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    try:  # Windows consoles default to cp1252, which cannot print Chinese dish names
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError, OSError):  # not a reconfigurable text stream: keep it as is
+        pass
     main()
