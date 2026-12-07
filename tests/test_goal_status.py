@@ -26,7 +26,7 @@ def totals(kcal, protein):
     return {"kcal": dict(zip(("low", "typical", "high"), kcal)), "protein_g": dict(zip(("low", "typical", "high"), protein))}
 
 
-# The bilingual demo menu (static/demo_menu.png).
+# The bilingual eval menu (eval/images/menu_bilingual.png; the demo photo before the 24-dish one).
 DEMO = [("酸辣汤", "Hot & Sour Soup", 5.5), ("宫保鸡丁", "Kung Pao Chicken", 15.95), ("西兰花牛肉", "Beef with Broccoli", 16.95),
         ("麻婆豆腐", "Mapo Tofu", 12.95), ("椒盐虾", "Salt & Pepper Shrimp", 19.95), ("蒜蓉小白菜", "Garlic Bok Choy", 11.95),
         ("蛋炒饭", "Egg Fried Rice", 10.95), ("白饭", "Steamed Rice", 2.0)]

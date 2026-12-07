@@ -114,7 +114,7 @@ def test_duplicate_and_empty_orders_fail(case):
 
 # --- status labels: meets / likely / fails --------------------------------------------------------
 
-# The bilingual demo menu, goals 800 kcal / 35 g, no pork: full Salt & Pepper Shrimp + half Steamed
+# The bilingual eval menu (the old demo photo), goals 800 kcal / 35 g, no pork: full Salt & Pepper Shrimp + half Steamed
 # Rice is 386-787 kcal and 33/42/51 g protein -> "Likely meets (protein could dip to 33 g)".
 DEMO = [("Hot & Sour Soup", 5.5), ("Kung Pao Chicken", 15.95), ("Beef with Broccoli", 16.95), ("Mapo Tofu", 12.95),
         ("Salt & Pepper Shrimp", 19.95), ("Garlic Bok Choy", 11.95), ("Egg Fried Rice", 10.95), ("Steamed Rice", 2.0)]

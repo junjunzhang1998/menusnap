@@ -11,37 +11,43 @@ nutrition number is labeled as an estimate.
 
 ## Try it: 3 tasks for graders
 
-1. **Photo → order.** Click *use the demo menu*, set Max kcal 900, Min protein 35,
-   Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect a green *Meets your goals*
-   chip and half Hot & Sour Soup + full Salt & Pepper Shrimp: about 540 kcal (range 352–767),
-   about 45 g protein (range 35–56), $25.45. It is the only order that meets every goal even at the
-   cautious end; *Other options* (collapsed) shows two *Likely meets* orders (full shrimp with half
-   steamed rice or half bok choy, whose protein could dip to 33 g or 32 g). *Good to know* lists Kung
-   Pao Chicken as not recommended (peanuts). Open *How this was generated* to see the extracted menu,
+1. **Photo → order.** Tap the first example chip, *🥡 Demo menu · 900 kcal · 35 g protein · $35 · no
+   peanuts* (or press *🖼️ Demo* under the chat box, fill in those goals and press *Send*). The demo
+   photo is a 24-dish bilingual menu (福满楼 Fortune House: cold starters, dim sum, soups, Sichuan,
+   Cantonese, home-style dishes, noodles and rice). Your request shows up as a chat bubble with the
+   menu thumbnail, and the answer arrives as the reply below it. Expect a green *Meets your goals* chip
+   and full Salted Edamame + full Salt & Pepper Shrimp: about 580 kcal (range 385–806), about 53 g
+   protein (range 40–65), $28.45. *Other options* (collapsed) shows two more orders that also meet
+   every goal. Tap one to swap it into the answer. *Good to know* lists Kung Pao Chicken and Dan Dan
+   Noodles as not recommended (peanuts). Open *How this was generated* to see the extracted menu,
    matched recipes, per-dish estimates, the optimizer's ranked options with their status, and the
-   critic's verify_order checks.
-2. **Impossible goals and missing prices.** Switch to *Type dishes* → *Load the sample menu and
-   goals*, change Min protein to 80, keep Max kcal 900. Expect a red *Doesn't meet* chip, the protein
+   critic's verify_order checks. The next two chips run the same menu at 800 kcal / 40 g / no pork
+   (*Likely meets*: about 47 g typical protein, but the low end could dip to 36 g) and at 800 kcal /
+   80 g (*Doesn't meet*), so each status can be seen in one click.
+2. **Impossible goals and missing prices.** Tap the *📝 Typed sample menu* chip. It fills the chat
+   box with the sample menu and goals and sends it. Then change Min protein to 80, keep Max kcal 900,
+   and press *Send* again (the menu text stays in the box). Expect a red *Doesn't meet* chip, the protein
    box saying "About 47 g, short of the 80 g goal", and the closest order that still keeps the
    900 kcal cap (full Salt & Pepper Shrimp + half Smashed Cucumber Salad + half Hot & Sour Soup),
    with a *Closing the gap* line saying no single change would reach 80 g. Peking Duck is shown as
    *no match* in step 2 of *How this was generated* (not in the knowledge base, never ordered), and
    because the shrimp has no price on the menu the cost box says "Can't confirm: no price for Salt &
    Pepper Shrimp" rather than within budget.
-3. **Half portions to fit a tight calorie cap.** Switch to *Type dishes* and enter:
+3. **Half portions to fit a tight calorie cap.** Tap the *🍗 Half portions under 650 kcal* chip, or
+   type these lines into the chat box:
    ```
    General Tso's Chicken 15.00
    Sweet and Sour Pork 15.00
    Plain Congee 5.00
    ```
-   Set Max kcal 650 and Min protein 12, leave Budget empty, then *Recommend my order*. A full
+   with Max kcal 650 and Min protein 12, Budget empty, then press *Send*. A full
    portion of either fried dish has a high estimate over 650 kcal, so the optimizer has to use half
    portions. Expected (the optimizer's option 1; offline scenario `s20`): **half General Tso's
    Chicken + half Plain Congee** (*Meets your goals*), about 422 kcal (range 250–631) and 19 g
    protein (range 12–26), cost $20.00; *Good to know* notes that each half portion is still charged
    the full price. In *How this was generated*, step 4 shows the ranked options and step 5 shows
-   verify_order recomputing the totals. Then change *Portion size at this restaurant* to **Large**
-   and run it again: a Large General Tso's order is assumed to be 400–800 g, so even half of it has a
+   verify_order recomputing the totals. Then change the portion-size selector in the chat box
+   (*Regular (200–400 g)*) to **Large** and press *Send* again: a Large General Tso's order is assumed to be 400–800 g, so even half of it has a
    high estimate of 1123 kcal (over the strict 650 kcal cap). No order meets both goals, so the chip
    says *Doesn't meet*, and the closest order is the one that keeps the cap: a full Plain Congee,
    about 4 g protein, short of the 12 g goal.
@@ -164,7 +170,7 @@ ablation study: **A** = generator only (the LLM picks dishes and adds up numbers
 `uv run python -m eval.run_live` (real Gemini, costs tokens). Results from the last run
 (2026-12-07, after the meets / likely / fails status levels) are in
 [eval/results/live_results.md](eval/results/live_results.md). It uses the Regular profile and 25
-scenarios: the original 24 plus `s25_likely_protein` (the demo menu at 800 kcal / 35 g, no pork, the
+scenarios: the original 24 plus `s25_likely_protein` (the bilingual eval menu, the old demo photo, at 800 kcal / 35 g, no pork, the
 case that used to come back as infeasible). "Goals met" now means every goal reaches an acceptable
 status (calorie cap strict, protein typical), so these numbers are not directly comparable with the
 previous run, which used the old pass rule. In short:
@@ -197,7 +203,7 @@ contradict the computed result. But this eval did not show a measurable benefit 
 | **Offline eval** | [eval/scenarios.json](eval/scenarios.json) (25 scenarios), [eval/checks.py](eval/checks.py), [eval/run_offline.py](eval/run_offline.py), [eval/fakes.py](eval/fakes.py), results in [eval/results/offline_results.md](eval/results/offline_results.md): scenarios, retrieval hit@k/MRR per channel, USDA FNDDS reference check |
 | **Live eval / ablation** | [eval/run_live.py](eval/run_live.py) → [eval/results/live_results.md](eval/results/live_results.md): A/B/C metrics, LLM matcher accuracy, photo extraction precision/recall ([eval/images/](eval/images/), drawn by [scripts/make_menu_images.py](scripts/make_menu_images.py)) |
 | **Portion profiles and USDA restaurant references** | [data/portion_profiles.json](data/portion_profiles.json), [menusnap/kb.py](menusnap/kb.py) (`portion_factor`, `serving_grams`, `full_serving_nutrition(dish, profile)`), [data/restaurant_portion_references.json](data/restaurant_portion_references.json), [scripts/build_restaurant_references.py](scripts/build_restaurant_references.py), [scripts/audit_portions.py](scripts/audit_portions.py), [eval/run_portion_eval.py](eval/run_portion_eval.py) → [eval/results/portion_sensitivity.md](eval/results/portion_sensitivity.md), [tests/test_portions.py](tests/test_portions.py) |
-| **Web UI** | [static/index.html](static/index.html) (one status chip, the order, three stat boxes and a 1–2 sentence explanation; *Other options*, *Good to know* and *How this was generated* collapsed), [app.py](app.py) (production API, always mode C) |
+| **Web UI** | [static/index.html](static/index.html) (a centered chat: example chips, your request as a bubble, the answer as the reply with one status chip, the order, three stat boxes and a 1–2 sentence explanation; *Other options*, *Good to know* and *How this was generated* collapsed; the composer with goals, photo and demo buttons stays at the bottom), [static/demo_menu.png](static/demo_menu.png) (the 24-dish demo photo, drawn by `scripts/make_menu_images.py --demo-only`), [app.py](app.py) (production API, always mode C) |
 
 ## Run locally
 

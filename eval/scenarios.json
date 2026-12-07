@@ -337,7 +337,7 @@
     },
     {
       "id": "s25_likely_protein",
-      "title": "Typical estimate meets the protein goal, the low end does not (demo menu, no pork)",
+      "title": "Typical estimate meets the protein goal, the low end does not (bilingual eval menu, the old demo photo, no pork)",
       "tags": ["kcal", "protein", "likely", "preferences"],
       "menu": [
         {"name_original": "酸辣汤", "name_en": "Hot & Sour Soup", "price": 5.50},
