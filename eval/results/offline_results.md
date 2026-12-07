@@ -2,60 +2,64 @@
 
 No network and no real LLM: the matcher, generator and critic are the deterministic stand-ins in `eval/fakes.py`. This measures the Python parts (matching rules, estimates, optimizer, verify_order). The LLM's own behavior is measured by `eval/run_live.py`.
 
-## Scenarios: 48/48 runs pass every check (modes B and C)
+## Scenarios: 50/50 runs pass every check (modes B and C)
 
-| scenario | mode | expected | optimizer | pass | order | failed checks |
-|---|---|---|---|---|---|---|
-| s01_protein_kcal_en | B | feasible | feasible | yes | full Hot and Sour Soup, full Salt and Pepper Shrimp |  |
-| s01_protein_kcal_en | C | feasible | feasible | yes | full Hot and Sour Soup, full Salt and Pepper Shrimp |  |
-| s02_kcal_only_noodles | B | feasible | feasible | yes | full Beef Noodle Soup |  |
-| s02_kcal_only_noodles | C | feasible | feasible | yes | full Beef Noodle Soup |  |
-| s03_chinese_only_kcal | B | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
-| s03_chinese_only_kcal | C | feasible | feasible | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
-| s04_chinese_only_protein | B | feasible | feasible | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
-| s04_chinese_only_protein | C | feasible | feasible | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
-| s05_all_prices_missing | B | feasible | feasible | yes | half Pho, half Pad Thai |  |
-| s05_all_prices_missing | C | feasible | feasible | yes | half Pho, half Pad Thai |  |
-| s06_some_prices_missing | B | feasible | feasible | yes | full Hainanese Chicken Rice, full Miso Soup |  |
-| s06_some_prices_missing | C | feasible | feasible | yes | full Hainanese Chicken Rice, full Miso Soup |  |
-| s07_tight_budget | B | feasible | feasible | yes | full Bibimbap, full Steamed Rice |  |
-| s07_tight_budget | C | feasible | feasible | yes | full Bibimbap, full Steamed Rice |  |
-| s08_budget_infeasible | B | infeasible | infeasible | yes | half Wonton Soup |  |
-| s08_budget_infeasible | C | infeasible | infeasible | yes | half Wonton Soup |  |
-| s09_protein_infeasible_veg | B | infeasible | infeasible | yes | full Stir-fried Greens, full Plain Congee, full Steamed Rice |  |
-| s09_protein_infeasible_veg | C | infeasible | infeasible | yes | full Stir-fried Greens, full Plain Congee, full Steamed Rice |  |
-| s10_kcal_infeasible | B | infeasible | infeasible | yes | half Red-braised Pork Belly |  |
-| s10_kcal_infeasible | C | infeasible | infeasible | yes | half Red-braised Pork Belly |  |
-| s11_conflicting_goals | B | infeasible | infeasible | yes | full Hot and Sour Soup |  |
-| s11_conflicting_goals | C | infeasible | infeasible | yes | full Hot and Sour Soup |  |
-| s12_unknown_dishes | B | feasible | feasible | yes | full Beef with Broccoli, half Wonton Soup |  |
-| s12_unknown_dishes | C | feasible | feasible | yes | full Beef with Broccoli, half Wonton Soup |  |
-| s13_vegetarian | B | feasible | feasible | yes | full Tomato Scrambled Eggs, full Edamame |  |
-| s13_vegetarian | C | feasible | feasible | yes | full Tomato Scrambled Eggs, full Edamame |  |
-| s14_no_peanuts | B | feasible | feasible | yes | full Beef with Broccoli, half Steamed Rice |  |
-| s14_no_peanuts | C | feasible | feasible | yes | full Beef with Broccoli, half Steamed Rice |  |
-| s15_no_pork_no_spicy | B | feasible | feasible | yes | full Teriyaki Chicken Rice Bowl |  |
-| s15_no_pork_no_spicy | C | feasible | feasible | yes | full Teriyaki Chicken Rice Bowl |  |
-| s16_chinese_preferences | B | feasible | feasible | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
-| s16_chinese_preferences | C | feasible | feasible | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
-| s17_light_style | B | feasible | feasible | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
-| s17_light_style | C | feasible | feasible | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
-| s18_solo_style | B | feasible | feasible | yes | full Beef Noodle Soup, half Hot and Sour Soup |  |
-| s18_solo_style | C | feasible | feasible | yes | full Beef Noodle Soup, half Hot and Sour Soup |  |
-| s19_sharing_style | B | feasible | feasible | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
-| s19_sharing_style | C | feasible | feasible | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
-| s20_half_portion_needed | B | feasible | feasible | yes | half General Tso's Chicken, half Plain Congee |  |
-| s20_half_portion_needed | C | feasible | feasible | yes | half General Tso's Chicken, half Plain Congee |  |
-| s21_korean_p1_recipes | B | feasible | feasible | yes | half Korean Fried Chicken |  |
-| s21_korean_p1_recipes | C | feasible | feasible | yes | half Korean Fried Chicken |  |
-| s22_vietnamese_thai_accents | B | feasible | feasible | yes | half Beef Pho, half Pad Thai |  |
-| s22_vietnamese_thai_accents | C | feasible | feasible | yes | half Beef Pho, half Pad Thai |  |
-| s23_no_goals | B | feasible | feasible | yes | full Shredded Pork with Green Pepper |  |
-| s23_no_goals | C | feasible | feasible | yes | full Shredded Pork with Green Pepper |  |
-| s24_large_menu | B | feasible | feasible | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
-| s24_large_menu | C | feasible | feasible | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
+Goal status rule: calorie cap strict (high estimate <= cap), protein typical (typical estimate >= goal; "likely" when only the typical estimate reaches it). Mode C order status: meets 20, likely 1, fails 4.
 
-Pass rate by tag: budget 16/16, chinese_only 6/6, half_portion 2/2, infeasible 8/8, kcal 30/30, kcal_only 12/12, meal_style 6/6, membership 2/2, missing_prices 6/6, no_goals 2/2, preferences 8/8, protein 24/24
+| scenario | mode | expected | optimizer | status | pass | order | failed checks |
+|---|---|---|---|---|---|---|---|
+| s01_protein_kcal_en | B | feasible | feasible | meets | yes | full Hot and Sour Soup, full Salt and Pepper Shrimp |  |
+| s01_protein_kcal_en | C | feasible | feasible | meets | yes | full Hot and Sour Soup, full Salt and Pepper Shrimp |  |
+| s02_kcal_only_noodles | B | feasible | feasible | meets | yes | full Beef Noodle Soup |  |
+| s02_kcal_only_noodles | C | feasible | feasible | meets | yes | full Beef Noodle Soup |  |
+| s03_chinese_only_kcal | B | feasible | feasible | meets | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
+| s03_chinese_only_kcal | C | feasible | feasible | meets | yes | half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice |  |
+| s04_chinese_only_protein | B | feasible | feasible | meets | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
+| s04_chinese_only_protein | C | feasible | feasible | meets | yes | half Beef Noodle Soup, full Salt and Pepper Shrimp |  |
+| s05_all_prices_missing | B | feasible | feasible | meets | yes | half Pho, half Pad Thai |  |
+| s05_all_prices_missing | C | feasible | feasible | meets | yes | half Pho, half Pad Thai |  |
+| s06_some_prices_missing | B | feasible | feasible | meets | yes | full Hainanese Chicken Rice, full Miso Soup |  |
+| s06_some_prices_missing | C | feasible | feasible | meets | yes | full Hainanese Chicken Rice, full Miso Soup |  |
+| s07_tight_budget | B | feasible | feasible | meets | yes | full Bibimbap, full Steamed Rice |  |
+| s07_tight_budget | C | feasible | feasible | meets | yes | full Bibimbap, full Steamed Rice |  |
+| s08_budget_infeasible | B | infeasible | infeasible | fails | yes | half Wonton Soup |  |
+| s08_budget_infeasible | C | infeasible | infeasible | fails | yes | half Wonton Soup |  |
+| s09_protein_infeasible_veg | B | infeasible | infeasible | fails | yes | full Stir-fried Greens, full Plain Congee, full Steamed Rice |  |
+| s09_protein_infeasible_veg | C | infeasible | infeasible | fails | yes | full Stir-fried Greens, full Plain Congee, full Steamed Rice |  |
+| s10_kcal_infeasible | B | infeasible | infeasible | fails | yes | half Red-braised Pork Belly |  |
+| s10_kcal_infeasible | C | infeasible | infeasible | fails | yes | half Red-braised Pork Belly |  |
+| s11_conflicting_goals | B | infeasible | infeasible | fails | yes | full Hot and Sour Soup |  |
+| s11_conflicting_goals | C | infeasible | infeasible | fails | yes | full Hot and Sour Soup |  |
+| s12_unknown_dishes | B | feasible | feasible | meets | yes | full Beef with Broccoli, half Wonton Soup |  |
+| s12_unknown_dishes | C | feasible | feasible | meets | yes | full Beef with Broccoli, half Wonton Soup |  |
+| s13_vegetarian | B | feasible | feasible | meets | yes | full Tomato Scrambled Eggs, full Edamame |  |
+| s13_vegetarian | C | feasible | feasible | meets | yes | full Tomato Scrambled Eggs, full Edamame |  |
+| s14_no_peanuts | B | feasible | feasible | meets | yes | full Beef with Broccoli, half Steamed Rice |  |
+| s14_no_peanuts | C | feasible | feasible | meets | yes | full Beef with Broccoli, half Steamed Rice |  |
+| s15_no_pork_no_spicy | B | feasible | feasible | meets | yes | full Teriyaki Chicken Rice Bowl |  |
+| s15_no_pork_no_spicy | C | feasible | feasible | meets | yes | full Teriyaki Chicken Rice Bowl |  |
+| s16_chinese_preferences | B | feasible | feasible | meets | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
+| s16_chinese_preferences | C | feasible | feasible | meets | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
+| s17_light_style | B | feasible | feasible | meets | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
+| s17_light_style | C | feasible | feasible | meets | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
+| s18_solo_style | B | feasible | feasible | meets | yes | full Beef Noodle Soup, half Smashed Cucumber Salad |  |
+| s18_solo_style | C | feasible | feasible | meets | yes | full Beef Noodle Soup, half Smashed Cucumber Salad |  |
+| s19_sharing_style | B | feasible | feasible | meets | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
+| s19_sharing_style | C | feasible | feasible | meets | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
+| s20_half_portion_needed | B | feasible | feasible | meets | yes | half General Tso's Chicken, half Plain Congee |  |
+| s20_half_portion_needed | C | feasible | feasible | meets | yes | half General Tso's Chicken, half Plain Congee |  |
+| s21_korean_p1_recipes | B | feasible | feasible | meets | yes | half Korean Fried Chicken |  |
+| s21_korean_p1_recipes | C | feasible | feasible | meets | yes | half Korean Fried Chicken |  |
+| s22_vietnamese_thai_accents | B | feasible | feasible | meets | yes | half Beef Pho, half Pad Thai |  |
+| s22_vietnamese_thai_accents | C | feasible | feasible | meets | yes | half Beef Pho, half Pad Thai |  |
+| s23_no_goals | B | feasible | feasible | meets | yes | full Shredded Pork with Green Pepper |  |
+| s23_no_goals | C | feasible | feasible | meets | yes | full Shredded Pork with Green Pepper |  |
+| s24_large_menu | B | feasible | feasible | meets | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
+| s24_large_menu | C | feasible | feasible | meets | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
+| s25_likely_protein | B | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
+| s25_likely_protein | C | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
+
+Pass rate by tag: budget 16/16, chinese_only 6/6, half_portion 2/2, infeasible 8/8, kcal 32/32, kcal_only 12/12, likely 2/2, meal_style 6/6, membership 2/2, missing_prices 6/6, no_goals 2/2, preferences 10/10, protein 26/26
 
 ## Retrieval (55 menu-style queries with a knowledge-base answer)
 

@@ -2,8 +2,9 @@
 
 An AI dining assistant for Asian restaurants. Snap a menu (Chinese, English or bilingual) or type a
 shortlist, set your goals (max kcal, min protein, optional budget, preferences, meal style), and get
-an order: which dishes, half or full portions, kcal and protein ranges, cost if the menu shows prices,
-alternatives, and any goal that cannot be met. It never invents prices or ingredients, and every
+an order with one clear status (*Meets your goals*, *Likely meets* or *Doesn't meet*): which dishes,
+half or full portions, typical kcal and protein with their ranges, cost if the menu shows prices, and,
+collapsed below, alternatives and how the answer was worked out. It never invents prices or ingredients, and every
 nutrition number is labeled as an estimate.
 
 **Live app:** https://REPLACE-WITH-YOUR-CLOUD-RUN-URL.run.app/
@@ -11,17 +12,22 @@ nutrition number is labeled as an estimate.
 ## Try it: 3 tasks for graders
 
 1. **Photo → order.** Click *use the demo menu*, set Max kcal 900, Min protein 35,
-   Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect: Kung Pao Chicken listed
-   under *Good to know* as not recommended (peanuts), and half Hot & Sour Soup + full Salt & Pepper
-   Shrimp: about 352–767 kcal, 35–56 g protein, $25.45. It is the only order that meets every goal,
-   so *Other good options* says none. Open *How this
-   recommendation was generated* to see the extracted menu, matched recipes, per-dish estimates,
-   the optimizer's ranked options, and the critic's verify_order checks.
+   Budget 35, Preferences `no peanuts`, then *Recommend my order*. Expect a green *Meets your goals*
+   chip and half Hot & Sour Soup + full Salt & Pepper Shrimp: about 540 kcal (range 352–767),
+   about 45 g protein (range 35–56), $25.45. It is the only order that meets every goal even at the
+   cautious end; *Other options* (collapsed) shows two *Likely meets* orders (full shrimp with half
+   steamed rice or half bok choy, whose protein could dip to 33 g or 32 g). *Good to know* lists Kung
+   Pao Chicken as not recommended (peanuts). Open *How this was generated* to see the extracted menu,
+   matched recipes, per-dish estimates, the optimizer's ranked options with their status, and the
+   critic's verify_order checks.
 2. **Impossible goals and missing prices.** Switch to *Type dishes* → *Load the sample menu and
-   goals*, change Min protein to 80, keep Max kcal 900. Expect a red banner naming the unmet goal, the
-   closest order with its trade-offs ("…g short of the 80 g goal"), Peking Duck shown as *no match*
-   (not in the knowledge base, never ordered), and, for any order that includes the shrimp (no price
-   on the menu), the budget marked "unconfirmed" rather than met.
+   goals*, change Min protein to 80, keep Max kcal 900. Expect a red *Doesn't meet* chip, the protein
+   box saying "About 47 g, short of the 80 g goal", and the closest order that still keeps the
+   900 kcal cap (full Salt & Pepper Shrimp + half Smashed Cucumber Salad + half Hot & Sour Soup),
+   with a *Closing the gap* line saying no single change would reach 80 g. Peking Duck is shown as
+   *no match* in step 2 of *How this was generated* (not in the knowledge base, never ordered), and
+   because the shrimp has no price on the menu the cost box says "Can't confirm: no price for Salt &
+   Pepper Shrimp" rather than within budget.
 3. **Half portions to fit a tight calorie cap.** Switch to *Type dishes* and enter:
    ```
    General Tso's Chicken 15.00
@@ -31,12 +37,14 @@ nutrition number is labeled as an estimate.
    Set Max kcal 650 and Min protein 12, leave Budget empty, then *Recommend my order*. A full
    portion of either fried dish has a high estimate over 650 kcal, so the optimizer has to use half
    portions. Expected (the optimizer's option 1; offline scenario `s20`): **half General Tso's
-   Chicken + half Plain Congee**, about 250–631 kcal and 12–26 g protein, cost $20.00, with the
-   note that each half portion is still charged the full price. In *How this recommendation was
-   generated*, step 4 shows the ranked options and step 5 shows verify_order recomputing the totals.
-   Then change *Portion size at this restaurant* to **Large** and run it again: a Large General
-   Tso's order is assumed to be 400–800 g, so even half of it has a high estimate of 1123 kcal, and
-   MenuSnap now reports that the calorie cap can't be met under these estimates.
+   Chicken + half Plain Congee** (*Meets your goals*), about 422 kcal (range 250–631) and 19 g
+   protein (range 12–26), cost $20.00; *Good to know* notes that each half portion is still charged
+   the full price. In *How this was generated*, step 4 shows the ranked options and step 5 shows
+   verify_order recomputing the totals. Then change *Portion size at this restaurant* to **Large**
+   and run it again: a Large General Tso's order is assumed to be 400–800 g, so even half of it has a
+   high estimate of 1123 kcal (over the strict 650 kcal cap). No order meets both goals, so the chip
+   says *Doesn't meet*, and the closest order is the one that keeps the cap: a full Plain Congee,
+   about 4 g protein, short of the 12 g goal.
 
 All three tasks use the default **Regular** portion size unless stated.
 
@@ -50,34 +58,45 @@ photo / text ─► 1 Parse ─► 2 Estimate ───────────�
                  → kcal & protein low/typical/high
 ```
 
-- **Conservative checks:** the kcal cap is checked against the HIGH kcal estimate, the protein goal
-  against the LOW protein estimate. A half portion still costs the full price. The budget is
-  "confirmed" only when every ordered dish has a price.
-- **Ranking:** with a protein goal, most protein (low estimate) wins; with only a kcal cap, best
-  preference fit wins. If nothing meets every goal, the closest orders come back with trade-offs and
-  a reason ("No order reaches 80 g…").
-- **Three goal labels:** each nutrition goal is shown as *met* (holds at the cautious end of the
-  range, the rule above), *not guaranteed* (fails at the cautious end but holds at the other end,
-  e.g. "could be as low as 33 g (goal 35 g); most likely about 41 g") or *not met* (fails even at
-  the optimistic end). The labels only describe the estimates; they change no decision.
-- **Closing the gap:** when a goal is *not guaranteed*, Python tries one change to the shown order
-  (add one menu dish at half or full, or eat the whole order of a half) and shows the cheapest one
-  that meets every goal, or says that none does. The optimizer already searches every order of up
-  to 2–4 dishes (by meal style), so in practice a working change adds one dish beyond that limit,
-  and the line says so. Among working changes it picks the one adding the fewest calories (high
-  estimate), then the cheapest, so a protein-dense side wins over cheap filler. Example: the English
-  menu photo `eval/images/menu_english.png` (Pho Bo, Pad Thai, Beef Chow Fun, Fried Spring Rolls,
-  Edamame, Miso Soup), meal style *solo*, Max kcal 1800, Min protein 50, Regular portions. The
-  closest two-dish order is full Pho Bo + full Pad Thai, 45–67 g protein, so the protein goal is
-  *not guaranteed* ("could be as low as 45 g (goal 50 g); most likely about 56 g"), and the line
-  reads: "Add a full order of Edamame (+$5.00) to guarantee 50 g protein under the current
-  estimates: about 927–1639 kcal and 54–84 g protein in total, $33.90 altogether. That is 3 dishes,
-  more than the 2 normally combined for this meal style."
+- **Goal status:** each nutrition goal gets a status under the current estimates (low / typical /
+  high): *meets* when the typical estimate and the cautious end both pass (high kcal ≤ cap, low
+  protein ≥ goal), *likely* when only the typical estimate passes, *fails* when the typical estimate
+  fails. The order's status is the worst of its goals and is shown as one chip: *Meets your goals*,
+  *Likely meets* or *Doesn't meet*. The cautious end is shown once, under the number, e.g. "Could dip
+  to 33 g (goal 35 g)".
+- **Strictness (config only, `GOAL_STRICTNESS` in [menusnap/optimize.py](menusnap/optimize.py)):**
+  the calorie cap is *strict* (a *likely* cap counts as *fails*, so the high kcal estimate must be
+  within the cap); protein is *typical* (*likely* is acceptable). A half portion still costs the full
+  price. The budget is "confirmed" only when every ordered dish has a price; a known cost over the
+  budget fails.
+- **Ranking:** order status first, then (confirmed budget before unconfirmed) the margin on the
+  typical values: the smaller of kcal headroom under the cap and protein over the goal, each relative
+  to its goal; then preference fit and cost. With only a kcal cap, best preference fit and then the
+  most food under the cap win. *infeasible* only when no order reaches an acceptable status on every
+  goal; then the closest orders come back (fewest failed strict goals, then fewest failed goals, then
+  the typical margin) with trade-offs and a reason ("No order reaches 80 g…").
+- **Closing the gap:** only when the order's status is *Doesn't meet*, Python tries one change to the
+  shown order (add one menu dish at half or full, or eat the whole order of a half) and shows the one
+  that gives every goal an acceptable status, or says that none does. The optimizer already searches
+  every order of up to 2–4 dishes (by meal style), so in practice a working change adds one dish
+  beyond that limit, and the line says so. Among working changes it picks the one adding the fewest
+  calories (high estimate), then the cheapest, so a protein-dense side wins over cheap filler.
+  Example: the English menu photo `eval/images/menu_english.png` (Pho Bo, Pad Thai, Beef Chow Fun,
+  Fried Spring Rolls, Edamame, Miso Soup), meal style *solo*, Max kcal 1800, Min protein 64, Regular
+  portions. The closest two-dish order is full Pho Bo + full Pad Thai, about 56 g protein (range
+  45–67), so the order doesn't meet the goal, and the line reads: "Add a full order of Edamame
+  (+$5.00) to reach 64 g protein: the order would then likely meet your goals under the current
+  estimates, about 927–1639 kcal and 54–84 g protein in total, $33.90 altogether. That is 3 dishes,
+  more than the 2 normally combined for this meal style." (With a 50 g goal the same order is
+  *Likely meets* and no line is shown.)
 - **Totals are rounded once, outward:** each dish keeps its unrounded estimate; an order's low
   ends are rounded down and high ends up after adding them. (Adding per-dish values rounded to the
   nearest gram could tip a total over a goal: 31.2 + 9.5 + 4.0 = 44.7 g protein used to show
-  as 45.) A separate check (`verify_goal_extras`) recomputes the labels and the
+  as 45.) A separate check (`verify_goal_extras`) recomputes the status, the labels and the
   suggested order from the estimates; a suggestion that fails it is not shown.
+- **Wording is checked too:** verify_order fails an answer whose claimed statuses (per goal and
+  overall) differ from Python's, whose text calls a *likely* goal "met" or "guaranteed" or says the
+  goals are met when they are not, or whose explanation is longer than 2 sentences.
 - **The LLM cannot override Python:** an answer is shown only if verify_order passes. After 2 failed
   revisions, MenuSnap shows a plain summary built from the optimizer's top order instead.
 ## Portion size (order-weight assumption)
@@ -130,8 +149,8 @@ stir-fry entrée; each dish has its own.
   automatically safe: for beef with broccoli on Large, the low protein estimate (43 g) is above
   USDA's per-order value (41 g), so the protein-goal check can be optimistic. Details are in
   [eval/results/portion_sensitivity.md](eval/results/portion_sensitivity.md).
-- **What the result says:** "meets your goals under the current estimates". The restaurant's real
-  portions and nutrition are unknown.
+- **What the result says:** "Meets your goals" / "Likely meets" / "Doesn't meet", always under the
+  current estimates. The restaurant's real portions and nutrition are unknown.
 
 ## One production pipeline, two experimental baselines
 
@@ -142,23 +161,29 @@ setting, and a `mode` field sent by hand is ignored ([app.py](app.py)).
 Two weaker variants stay inside [menusnap/pipeline.py](menusnap/pipeline.py) only for the
 ablation study: **A** = generator only (the LLM picks dishes and adds up numbers itself) and
 **B** = optimizer + generator (no critic). Reproduce the A/B/C comparison with
-`uv run python -m eval.run_live` (real Gemini, costs tokens). Results from the last run are in
-[eval/results/live_results.md](eval/results/live_results.md). That run predates portion profiles
-and used the original serving sizes (now **Regular**); it has not been rerun with Small or Large.
-In short:
+`uv run python -m eval.run_live` (real Gemini, costs tokens). Results from the last run
+(2026-12-07, after the meets / likely / fails status levels) are in
+[eval/results/live_results.md](eval/results/live_results.md). It uses the Regular profile and 25
+scenarios: the original 24 plus `s25_likely_protein` (the demo menu at 800 kcal / 35 g, no pork, the
+case that used to come back as infeasible). "Goals met" now means every goal reaches an acceptable
+status (calorie cap strict, protein typical), so these numbers are not directly comparable with the
+previous run, which used the old pass rule. In short:
 
-| 24 scenarios | A | B | C |
+| 25 scenarios | A | B | C |
 |---|---|---|---|
-| All scenario checks pass | 10/24 | 24/24 | 24/24 |
-| Goals met (20 feasible scenarios) | 40% | 100% | 100% |
-| Tokens per run (mean) | 2,245 | 2,358 | 5,692 |
-| Median latency | 1.6 s | 1.7 s | 3.2 s |
+| All scenario checks pass | 14/25 | 25/25 | 25/25 |
+| Goals met (21 feasible scenarios) | 57% | 100% | 100% |
+| ...of which *Meets your goals* / *Likely meets* | 8 / 4 | 20 / 1 | 20 / 1 |
+| Claimed status matches Python | 60% | 100% | 100% |
+| Tokens per run (mean) | 2,720 | 3,550 | 8,668 |
+| Median latency | 1.4 s | 1.4 s | 2.9 s |
 
-The optimizer is what made the difference. B and C both passed every scenario; the critic revised
-only 1 of 24 answers and roughly doubled the tokens and latency. MenuSnap keeps it in production
-as a safety net: in tests with deliberately wrong answers it catches and fixes them, and its numeric veto
-means the LLM's text can never contradict the computed totals. But this eval did not show a
-measurable benefit over B.
+The optimizer is what made the difference. B and C both passed every scenario; in this run the
+critic revised none of the 25 answers and more than doubled the tokens and latency (the status
+fields added to the prompts raised B's and C's tokens compared with the previous run). MenuSnap keeps
+the critic in production as a safety net: in tests with deliberately wrong answers it catches and
+fixes them, and its veto (numbers, claimed statuses, status wording) means the LLM's text can never
+contradict the computed result. But this eval did not show a measurable benefit over B.
 
 ## Where each concept lives
 
@@ -169,10 +194,10 @@ measurable benefit over B.
 | **Tools / reuse of Project 1** | [p1/](p1/) (unchanged copy of P1's `tools.py`, `usda.py`, data, tests), [menusnap/kb.py](menusnap/kb.py) reuses `template_lines`, `estimate_portion_size`, `get_food_nutrition`, `normalize_food_name`, `DISH_ALIASES` |
 | **Optimizer** (plain Python) | [menusnap/optimize.py](menusnap/optimize.py) |
 | **Generator / critic** | [menusnap/generate.py](menusnap/generate.py), [menusnap/verify.py](menusnap/verify.py) (`verify_order` tool + LLM critic, harness enforces the tool and the numeric veto), [menusnap/pipeline.py](menusnap/pipeline.py) (modes A/B/C, revision loop, fallback) |
-| **Offline eval** | [eval/scenarios.json](eval/scenarios.json) (24 scenarios), [eval/checks.py](eval/checks.py), [eval/run_offline.py](eval/run_offline.py), [eval/fakes.py](eval/fakes.py), results in [eval/results/offline_results.md](eval/results/offline_results.md): scenarios, retrieval hit@k/MRR per channel, USDA FNDDS reference check |
+| **Offline eval** | [eval/scenarios.json](eval/scenarios.json) (25 scenarios), [eval/checks.py](eval/checks.py), [eval/run_offline.py](eval/run_offline.py), [eval/fakes.py](eval/fakes.py), results in [eval/results/offline_results.md](eval/results/offline_results.md): scenarios, retrieval hit@k/MRR per channel, USDA FNDDS reference check |
 | **Live eval / ablation** | [eval/run_live.py](eval/run_live.py) → [eval/results/live_results.md](eval/results/live_results.md): A/B/C metrics, LLM matcher accuracy, photo extraction precision/recall ([eval/images/](eval/images/), drawn by [scripts/make_menu_images.py](scripts/make_menu_images.py)) |
 | **Portion profiles and USDA restaurant references** | [data/portion_profiles.json](data/portion_profiles.json), [menusnap/kb.py](menusnap/kb.py) (`portion_factor`, `serving_grams`, `full_serving_nutrition(dish, profile)`), [data/restaurant_portion_references.json](data/restaurant_portion_references.json), [scripts/build_restaurant_references.py](scripts/build_restaurant_references.py), [scripts/audit_portions.py](scripts/audit_portions.py), [eval/run_portion_eval.py](eval/run_portion_eval.py) → [eval/results/portion_sensitivity.md](eval/results/portion_sensitivity.md), [tests/test_portions.py](tests/test_portions.py) |
-| **Web UI** | [static/index.html](static/index.html) (plain-language result + *How this recommendation was generated*), [app.py](app.py) (production API, always mode C) |
+| **Web UI** | [static/index.html](static/index.html) (one status chip, the order, three stat boxes and a 1–2 sentence explanation; *Other options*, *Good to know* and *How this was generated* collapsed), [app.py](app.py) (production API, always mode C) |
 
 ## Run locally
 

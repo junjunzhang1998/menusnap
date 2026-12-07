@@ -12,9 +12,9 @@ import re
 import time
 
 from menusnap.estimate import match_and_estimate
-from menusnap.generate import fallback_output, generate, menu_payload, options_payload
+from menusnap.generate import fallback_output, generate, menu_payload, options_payload, plain_explanation
 from menusnap.llm import LLMError, Trace
-from menusnap.optimize import gap_suggestion, goal_states, optimize
+from menusnap.optimize import gap_suggestion, optimize
 from menusnap.parse import needs_clarification, parse_menu
 from menusnap.schemas import Dish, Goals
 from menusnap.verify import critic_review, verify_goal_extras, verify_order
@@ -98,7 +98,8 @@ def _recommendation(output, report: dict, opt_result: dict | None) -> dict:
         chosen = sorted((l.dish_id, l.portion) for l in output.order)
         for o in opt_result["options"]:
             if sorted((i["dish_id"], i["portion_label"]) for i in o["items"]) != chosen:
-                alternatives.append(o)
+                # Python's own one-line explanation, shown if the user swaps this option into the main card.
+                alternatives.append(dict(o, explanation=plain_explanation(o)))
     return {
         "items": report["items"],
         "totals": rec.get("totals"),
@@ -106,6 +107,10 @@ def _recommendation(output, report: dict, opt_result: dict | None) -> dict:
         "cost_known": rec.get("cost_known"),
         "missing_prices": rec.get("missing_prices", []),
         "checks": rec.get("checks"),
+        "order_status": rec.get("order_status"),
+        "order_label": rec.get("order_label"),
+        "has_goals": rec.get("has_goals"),
+        "goal_status": rec.get("goal_status", {}),
         "unmet": rec.get("unmet", []),
         "trade_offs": rec.get("trade_offs", []),
         "summary": output.summary,
@@ -229,22 +234,24 @@ def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, i
         else:
             final = verify_order(output, dishes, records, goals, payload, options)
             critic["measured_only"] = True  # A and B: reported, never used to change the answer
-    # Goal labels (met / not guaranteed / not met) and one "close the gap" change, both computed in
-    # Python from the final order and checked independently before they are shown.
-    states, suggestion, extra = {}, None, []
+    # The status shown on the page (meets / likely / fails) and, only when the order fails, one
+    # "close the gap" change: both computed in Python from the final order and checked
+    # independently before they are shown.
+    suggestion, extra = None, []
     if final["items"]:
-        states = goal_states(final["recomputed"]["totals"], goals)
+        ev = final["recomputed"]
+        status = {"order_status": ev["order_status"], "order_label": ev["order_label"], "goals": ev["goal_status"]}
         suggestion = gap_suggestion(final["items"], dishes, records, goals)
-        extra = verify_goal_extras(states, suggestion, final["items"], dishes, records, goals)
+        extra = verify_goal_extras(status, suggestion, final["items"], dishes, records, goals)
         if suggestion is not None and not all(c["passed"] for c in extra):
             result["warnings"].append("A suggested change failed its checks and is not shown.")
             suggestion = None
-            extra = verify_goal_extras(states, None, final["items"], dishes, records, goals)
+            extra = [c for c in verify_goal_extras(status, None, final["items"], dishes, records, goals)
+                     if c["name"] != "gap_suggestion_verified"]
     critic["checks"] = final["checks"] + extra
     critic["passed"] = final["passed"] and all(c["passed"] for c in extra)
     result["critic"] = critic
     result["recommendation"] = _recommendation(output, final, opt_result)
-    result["recommendation"]["goal_states"] = states
     result["recommendation"]["gap_suggestion"] = suggestion
     result["status_detail"] = opt_result["status"] if opt_result else ("infeasible" if final["recomputed"] and final["recomputed"]["unmet"] else "unchecked")
     result["metrics"] = {

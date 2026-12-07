@@ -1,5 +1,7 @@
-"""The optimizer: enumeration, conservative checks, budget rules, preferences, alternatives."""
+"""The optimizer: enumeration, goal statuses, budget rules, preferences, alternatives.
+Status logic, strictness and ranking are tested in detail in test_goal_status.py."""
 
+import math
 from itertools import combinations, product
 
 import pytest
@@ -20,31 +22,37 @@ MENU = [("Kung Pao Chicken", 15.0), ("Beef with Broccoli", 16.0), ("Hot and Sour
         ("Egg Fried Rice", 10.0), ("Salt and Pepper Shrimp", 19.0), ("Steamed Rice", 2.0)]
 
 
-def test_kcal_cap_uses_high_and_protein_uses_low(fake_llm, embedder):
+def test_kcal_cap_is_strict_and_protein_uses_typical(fake_llm, embedder):
     dishes, recs = setup(MENU, fake_llm, embedder)
     goals = Goals(max_kcal=950, min_protein_g=40)
     res = optimize(dishes, recs, goals)
     assert res["status"] == "feasible"
     for opt in res["options"]:
-        assert opt["totals"]["kcal"]["high"] <= 950
-        assert opt["totals"]["protein_g"]["low"] >= 40
+        assert opt["totals"]["kcal"]["high"] <= 950  # strict: the high estimate
+        assert opt["totals"]["protein_g"]["typical"] >= 40  # typical: "likely" is acceptable
+        assert opt["order_status"] == ("meets" if opt["totals"]["protein_g"]["low"] >= 40 else "likely")
 
 
 def test_best_option_matches_independent_brute_force(fake_llm, embedder):
-    """With a protein goal, option 1 has the most protein (low estimate) of any feasible order."""
+    """With a protein goal, option 1 has the best status, then the largest typical margin (the smaller
+    of kcal headroom and protein surplus, each relative to its goal) of any acceptable order."""
     dishes, recs = setup(MENU, fake_llm, embedder)
     goals = Goals(max_kcal=950, min_protein_g=30, budget=40)
     res = optimize(dishes, recs, goals)
-    best = 0
+    best = None
     for k in (1, 2, 3):
         for combo in combinations(dishes, k):
             for portions in product((0.5, 1.0), repeat=k):
-                kcal_hi = sum(round(recs[d.id]["estimate"]["full_serving"]["kcal"]["high"] * p) for d, p in zip(combo, portions))
-                prot_lo = sum(round(recs[d.id]["estimate"]["full_serving"]["protein_g"]["low"] * p) for d, p in zip(combo, portions))
-                cost = sum(d.price for d in combo)
-                if kcal_hi <= 950 and prot_lo >= 30 and cost <= 40:
-                    best = max(best, prot_lo)
-    assert res["options"][0]["totals"]["protein_g"]["low"] == best
+                s = lambda key, end: sum(recs[d.id]["estimate"]["full_serving"][key][end] * p for d, p in zip(combo, portions))  # noqa: E731
+                kcal_hi, kcal_typ = math.ceil(s("kcal", "high") - 1e-9), round(s("kcal", "typical"))
+                prot_lo, prot_typ = math.floor(s("protein_g", "low") + 1e-9), round(s("protein_g", "typical"))
+                if kcal_hi <= 950 and prot_typ >= 30 and sum(d.price for d in combo) <= 40:
+                    key = (prot_lo >= 30, round(min((950 - kcal_typ) / 950, (prot_typ - 30) / 30), 3))
+                    best = max(best or key, key)
+    top = res["options"][0]
+    t = top["totals"]
+    got = (top["order_status"] == "meets", round(min((950 - t["kcal"]["typical"]) / 950, (t["protein_g"]["typical"] - 30) / 30), 3))
+    assert got == best
 
 
 def test_half_portion_charges_full_price(fake_llm, embedder):
@@ -76,7 +84,7 @@ def test_infeasible_returns_closest_with_trade_offs(fake_llm, embedder):
     dishes, recs = setup([("Stir-fried Greens", 12.0), ("Plain Congee", 6.0)], fake_llm, embedder)
     res = optimize(dishes, recs, Goals(min_protein_g=50))
     assert res["status"] == "infeasible"
-    assert res["options"] and all("min_protein_g" in o["unmet"] for o in res["options"])
+    assert res["options"] and all("min_protein_g" in o["unmet"] and o["order_status"] == "fails" for o in res["options"])
     assert any("short of the 50 g goal" in t for t in res["options"][0]["trade_offs"])
     assert "No order" in res["diagnostics"]["why_infeasible"][0]
 

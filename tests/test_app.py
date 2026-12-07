@@ -48,7 +48,7 @@ def assert_production_pipeline(body: dict, stages: list[str]) -> None:
 def test_index_and_static_assets(client):
     page = client.get("/")
     assert page.status_code == 200 and "MenuSnap" in page.text
-    assert "How this recommendation was generated" in page.text
+    assert "How this was generated" in page.text
     assert 'data-mode' not in page.text  # no experimental mode selector for users
     assert client.get("/static/demo_menu.png").status_code == 200
     assert "宫保鸡丁" in client.get("/api/sample").json()["menu_text"]

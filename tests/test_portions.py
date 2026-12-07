@@ -115,7 +115,8 @@ def test_half_order_halves_nutrition_and_weight_but_not_price(fake_llm, embedder
 
 
 def test_larger_profile_changes_feasibility(fake_llm, embedder):
-    # Kung pao full order, high kcal / low protein: Small 647 / 17, Regular 996 / 26, Large 1992 / 52.
+    # Kung pao full order, high kcal / low / typical protein: Small 647 / 17 / 25, Regular 996 / 26 / 39,
+    # Large 1992 / 52 / 78.
     rows = [("Kung Pao Chicken", 15.0)]
     goals = {"max_kcal": 1100, "min_protein_g": 25}
     reg = optimize(*records_for(rows, "regular", fake_llm, embedder), Goals(**goals))
@@ -123,7 +124,10 @@ def test_larger_profile_changes_feasibility(fake_llm, embedder):
     small = optimize(*records_for(rows, "small", fake_llm, embedder), Goals(**goals, portion_profile="small"))
     assert reg["status"] == "feasible" and reg["options"][0]["items"][0]["portion"] == 1.0
     assert large["status"] == "feasible" and large["options"][0]["items"][0]["portion"] == 0.5  # a whole order is over the cap
-    assert small["status"] == "infeasible" and "min_protein_g" in small["options"][0]["unmet"]  # too little protein
+    # Small: typical 25 g reaches the goal but the low end (17 g) does not -> "likely", still acceptable
+    assert small["status"] == "feasible" and small["options"][0]["order_status"] == "likely"
+    tiny = optimize(*records_for(rows, "small", fake_llm, embedder), Goals(max_kcal=1100, min_protein_g=30, portion_profile="small"))
+    assert tiny["status"] == "infeasible" and "min_protein_g" in tiny["options"][0]["unmet"]  # too little protein
 
 
 def test_side_dishes_unaffected_in_optimizer(fake_llm, embedder):
@@ -154,7 +158,7 @@ def test_never_claims_cap_met_when_high_estimate_exceeds_it(embedder):
             dishes=dishes_from([("Kung Pao Chicken", 15.0)]))
     rec = r["recommendation"]
     assert rec["totals"]["kcal"]["high"] > 900
-    assert rec["claims"]["meets_kcal_cap"] is False and "max_kcal" in rec["unmet"]
+    assert rec["claims"]["kcal_cap"] == "fails" and rec["order_status"] == "fails" and "max_kcal" in rec["unmet"]
     assert r["critic"]["passed"]
 
 

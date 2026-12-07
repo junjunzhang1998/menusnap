@@ -89,10 +89,14 @@ class ClaimedTotals(BaseModel):
     cost: float | None = Field(description="Total cost if every ordered dish has a price, else null.")
 
 
+GoalClaim = Literal["meets", "likely", "fails", "no_goal"]
+
+
 class Claims(BaseModel):
-    meets_kcal_cap: bool | None = Field(description="true/false if a kcal cap was set, else null.")
-    meets_protein_goal: bool | None = Field(description="true/false if a protein goal was set, else null.")
+    kcal_cap: GoalClaim = Field(description="Status of the kcal cap: meets, likely or fails; no_goal if no cap was set.")
+    protein_goal: GoalClaim = Field(description="Status of the protein goal: meets, likely or fails; no_goal if none was set.")
     within_budget: Literal["yes", "no", "unconfirmed", "no_budget"]
+    overall: Literal["meets", "likely", "fails"] = Field(description="The order's status: the worst status of its goals.")
 
 
 class GeneratorOutput(BaseModel):
@@ -101,8 +105,8 @@ class GeneratorOutput(BaseModel):
     claimed_totals: ClaimedTotals
     claims: Claims
     summary: str = Field(description="One sentence: what to order.")
-    explanation: str = Field(description="Why this order fits the goals, under 120 words.")
-    uncertainty_note: str = Field(description="One or two sentences on what is estimated and what is unknown.")
+    explanation: str = Field(description="1-2 short sentences (under 50 words) on why this order fits; the page already shows the numbers.")
+    uncertainty_note: str = Field(description="One short sentence on what is estimated and what is unknown.")
 
 
 # --- verify (LLM critic) ----------------------------------------------------------------------

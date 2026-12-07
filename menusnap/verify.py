@@ -1,10 +1,12 @@
 """Step 5 (Verify): the verify_order tool and the LLM critic.
 
 verify_order is plain Python. It recomputes the order's totals from the estimates and checks:
-menu membership, estimates present, portions, no duplicates, avoided ingredients, the goals
-(kcal HIGH vs cap, protein LOW vs goal, budget only confirmed with every price known), that the
-answer's claims and totals match the recomputed ones, that every number in the text is one the
-system computed or was given, and that no off-menu dish is named.
+menu membership, estimates present, portions, no duplicates, avoided ingredients, the goal
+statuses (meets / likely / fails per goal and overall, see optimize.goal_status; budget only
+confirmed with every price known), that the answer's claimed statuses and totals match the
+recomputed ones, that the text never calls a "likely" goal "met" or "guaranteed", that the
+explanation is 1-2 sentences, that every number in the text is one the system computed or was
+given, and that no off-menu dish is named.
 
 The critic LLM is told to call verify_order first, and the tool is mandatory: if the model does not
 call it, the harness runs it anyway and hands the result to the critic. (tool_choice="auto", not
@@ -18,12 +20,22 @@ import re
 
 from menusnap.kb import KB
 from menusnap.llm import LLMError, Trace, structured
-from menusnap.optimize import _item, evaluate, parse_preferences
+from menusnap.optimize import GOAL_WORD, _item, evaluate, gap_suggestion, order_label, parse_preferences
 from menusnap.schemas import CriticVerdict, GeneratorOutput, Goals
 
 PORTIONS = {"half": 0.5, "full": 1.0}
 NUMBER = re.compile(r"(?<![\w.])\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])|(?<![\w.])\d+(?:\.\d+)?")
 SMALL_INT_OK = 10  # counts like "2 dishes" or "option 3"
+MAX_EXPLANATION_SENTENCES = 2
+MAX_EXPLANATION_WORDS = 50
+
+# Wording rules. A phrase counts only when no hedge ("likely", "not", "could", ...) comes shortly
+# before it in the same sentence: "Likely meets your goals" and "not guaranteed" are fine.
+HEDGE = re.compile(r"\b(?:likely|probably|may|might|could|not|never|no|cannot|without|typical(?:ly)?)\b|n't\b", re.I)
+GUARANTEE = re.compile(r"\bguarantee[sd]?\b", re.I)
+MEETS_GOALS = re.compile(r"\b(?:meets?|met|hits?|reach(?:es)?)\b(?:\s+\w+){0,3}?\s+goals\b|\bgoals\s+(?:are\s+|were\s+)?(?:all\s+)?met\b", re.I)
+GOAL_MET = re.compile(r"\b(?:met|meets?|guarantee[sd]?|within)\b", re.I)
+TOPIC = {"min_protein_g": re.compile(r"\bprotein\b", re.I), "max_kcal": re.compile(r"\b(?:calorie|kcal|cap)", re.I)}
 
 VERIFY_ORDER_TOOL = {
     "type": "function",
@@ -76,6 +88,40 @@ def _check(name: str, passed: bool, detail: str, kind: str = "hard") -> dict:
     return {"name": name, "passed": bool(passed), "detail": detail, "kind": kind}
 
 
+def _sentences(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", text.strip()) if x.strip()]
+
+
+def _unhedged(text: str, pattern: re.Pattern) -> list[str]:
+    hits = []
+    for sentence in _sentences(text):
+        for m in pattern.finditer(sentence):
+            if not HEDGE.search(sentence[max(0, m.start() - 40):m.start()]):
+                hits.append(m.group(0))
+    return hits
+
+
+def wording_problems(text: str, ev: dict) -> list[str]:
+    """The text must match the computed statuses: never call a "likely" goal "met" or
+    "guaranteed", and never say the goals are met unless the order's status is "meets"."""
+    problems = []
+    likely = [k for k, v in ev["goal_status"].items() if v.get("status") == "likely"]
+    if ev["order_status"] != "meets":
+        hits = _unhedged(text, MEETS_GOALS)
+        if hits:
+            problems.append(f"says the goals are met ({', '.join(hits)}) but the status is {ev['order_status']}")
+    if likely:
+        hits = _unhedged(text, GUARANTEE)
+        if hits:
+            problems.append(f"says '{hits[0]}' while {', '.join(GOAL_WORD[k] for k in likely)} is only likely")
+        for k in likely:
+            for sentence in _sentences(text):
+                if TOPIC[k].search(sentence) and not MEETS_GOALS.search(sentence) and _unhedged(sentence, GOAL_MET):
+                    problems.append(f"calls the {GOAL_WORD[k]} goal met in: '{sentence.strip()}'")
+                    break
+    return problems
+
+
 def verify_order(output: GeneratorOutput, dishes, records: dict[str, dict], goals: Goals,
                  payload: dict, options: list[dict] | None = None) -> dict:
     """Check one generator answer. Returns {"passed", "checks", "recomputed", "mismatched_numbers", ...}."""
@@ -120,16 +166,20 @@ def verify_order(output: GeneratorOutput, dishes, records: dict[str, dict], goal
     if recomputed:
         t = recomputed["totals"]
         c = recomputed["checks"]
-        # Goal checks: a failed goal is acceptable only when the answer says it is not met.
-        claim_map = {"kcal_cap": output.claims.meets_kcal_cap, "protein_goal": output.claims.meets_protein_goal}
-        labels = {"kcal_cap": f"High kcal {t['kcal']['high']} vs cap {goals.max_kcal}",
-                  "protein_goal": f"Low protein {t['protein_g']['low']} g vs goal {goals.min_protein_g} g"}
-        for key in ("kcal_cap", "protein_goal"):
-            if c[key] == "n/a":
+        # Goal checks: "meets" and an acceptable "likely" pass; a failed goal passes only when the
+        # answer says it fails.
+        claim_map = {"kcal_cap": output.claims.kcal_cap, "protein_goal": output.claims.protein_goal}
+        gs = recomputed["goal_status"]
+        for key, goal in (("kcal_cap", "max_kcal"), ("protein_goal", "min_protein_g")):
+            if goal not in gs:
                 continue
-            disclosed = c[key] == "fail" and claim_map[key] is False
-            checks.append(_check(key, c[key] == "pass" or disclosed,
-                                 f"{labels[key]}: {c[key]}" + (" (disclosed as not met)" if disclosed else ""), kind="goal"))
+            g = gs[goal]
+            disclosed = g["status"] == "fails" and claim_map[key] == "fails"
+            end_used = "high" if goal == "max_kcal" else "low"
+            detail = (f"{GOAL_WORD[goal].capitalize()} typical {g['typical']}, {end_used} {g[end_used]} vs "
+                      f"{'cap' if goal == 'max_kcal' else 'goal'} {round(g['goal'])} ({g['strictness']}): {g['status']}")
+            checks.append(_check(key, g["status"] != "fails" or disclosed,
+                                 detail + (" (disclosed as not met)" if disclosed else ""), kind="goal"))
         if c["budget"] != "n/a":
             claimed = output.claims.within_budget
             ok = (c["budget"] == "pass") or (c["budget"] == "fail" and claimed == "no") or (c["budget"] == "unconfirmed" and claimed == "unconfirmed")
@@ -138,16 +188,23 @@ def verify_order(output: GeneratorOutput, dishes, records: dict[str, dict], goal
                       "unconfirmed": f"Unconfirmed: no price for {', '.join(recomputed['missing_prices'])}."}[c["budget"]]
             checks.append(_check("budget", ok, detail + ("" if ok else f" Answer claimed within_budget={claimed}."), kind="goal"))
 
-        # Claims must match the recomputed checks.
+        # Claimed statuses must match the recomputed ones (per goal and overall).
         wrong_claims = []
-        if output.claims.meets_kcal_cap is not None and c["kcal_cap"] != "n/a" and output.claims.meets_kcal_cap != (c["kcal_cap"] == "pass"):
-            wrong_claims.append(f"meets_kcal_cap={output.claims.meets_kcal_cap} but the check is {c['kcal_cap']}")
-        if output.claims.meets_protein_goal is not None and c["protein_goal"] != "n/a" and output.claims.meets_protein_goal != (c["protein_goal"] == "pass"):
-            wrong_claims.append(f"meets_protein_goal={output.claims.meets_protein_goal} but the check is {c['protein_goal']}")
+        for key, goal in (("kcal_cap", "max_kcal"), ("protein_goal", "min_protein_g")):
+            expected = gs[goal]["status"] if goal in gs else "no_goal"
+            if claim_map[key] != expected:
+                wrong_claims.append(f"{key}={claim_map[key]} but the status is {expected}")
+        if output.claims.overall != recomputed["order_status"]:
+            wrong_claims.append(f"overall={output.claims.overall} but the order status is {recomputed['order_status']}")
         expected_budget = {"pass": "yes", "fail": "no", "unconfirmed": "unconfirmed", "n/a": "no_budget"}[c["budget"]]
         if output.claims.within_budget != expected_budget:
             wrong_claims.append(f"within_budget={output.claims.within_budget} but should be {expected_budget}")
         checks.append(_check("claims_match_checks", not wrong_claims, "Claims match the checks." if not wrong_claims else "; ".join(wrong_claims)))
+
+        text_all = " ".join([output.summary, output.explanation, output.uncertainty_note])
+        bad_words = wording_problems(text_all, recomputed)
+        checks.append(_check("status_wording", not bad_words,
+                             f"Wording matches the status ({recomputed['order_label']})." if not bad_words else "; ".join(bad_words)))
 
         ct = output.claimed_totals
         diffs = []
@@ -179,6 +236,12 @@ def verify_order(output: GeneratorOutput, dishes, records: dict[str, dict], goal
         checks.append(_check("numbers_in_text_match", not mismatched,
                              "Every number in the text matches a computed value." if not mismatched else
                              f"Numbers not found in the computed values: {', '.join(mismatched)}."))
+
+    n_sent, n_words = len(_sentences(output.explanation)), len(output.explanation.split())
+    short = 1 <= n_sent <= MAX_EXPLANATION_SENTENCES and n_words <= MAX_EXPLANATION_WORDS
+    checks.append(_check("explanation_is_short", short,
+                         f"Explanation: {n_sent} sentence(s), {n_words} words (limit {MAX_EXPLANATION_SENTENCES} and "
+                         f"{MAX_EXPLANATION_WORDS})."))
 
     # Off-menu dishes named in the text (knowledge-base dishes that are not on this menu).
     on_menu_kb = {records[d.id]["estimate"]["kb_id"] for d in dishes if records.get(d.id, {}).get("estimate")}
@@ -212,11 +275,14 @@ def verify_order(output: GeneratorOutput, dishes, records: dict[str, dict], goal
 
 CRITIC_SYSTEM = """You are the critic for MenuSnap, a dining assistant. You review one recommendation.
 First call the verify_order tool with the recommended order. It recomputes every number and checks
-the goals, the menu, the claims and the numbers in the text. Then judge what Python cannot:
+the goals, the goal statuses (meets / likely / fails per goal and overall), the menu, the claims,
+the status wording, the explanation length and the numbers in the text. Then judge what Python cannot:
 - Does the order fit the user's goals, preferences and meal style sensibly?
-- Is the uncertainty explained honestly: numbers given as estimated ranges, missing prices or
-  unconfirmed budget mentioned, unmet goals stated plainly?
-- Is the explanation clear and short, without numbers or dishes that were not provided?
+- Does the wording match the status? Use exactly: "Meets your goals" / "Likely meets (protein
+  could dip to 33 g)" / "Doesn't meet". A "likely" goal must never be called "met" or
+  "guaranteed"; a goal that fails must be stated plainly.
+- Is the explanation 1-2 short sentences, clear, without numbers or dishes that were not provided?
+  (The page shows the numbers, ranges and prices separately; missing prices are shown there too.)
 You must not approve if verify_order reports passed=false. Put concrete fixes in
 revision_instructions."""
 
@@ -260,29 +326,51 @@ def critic_review(llm, trace: Trace, output: GeneratorOutput, dishes, records, g
     return report, verdict, tool_info
 
 
-def verify_goal_extras(states: dict, suggestion: dict | None, items: list[dict], dishes, records: dict[str, dict],
+def verify_goal_extras(status: dict, suggestion: dict | None, items: list[dict], dishes, records: dict[str, dict],
                        goals: Goals) -> list[dict]:
-    """Checks for the goal labels and the "close the gap" line, recomputed independently from the
-    order: every number they show must be a computed value, and a suggested change must be one
-    change to the order, on this menu, that meets every goal at the pessimistic end."""
+    """Checks for the status shown on the page and the "Closing the gap" line, recomputed
+    independently from the order: the per-goal and overall statuses and labels must match, every
+    number they show must be a computed value, a "likely" goal's text must not call it met or
+    guaranteed, and a suggested change (only when the order fails) must be one change to the order,
+    on this menu, that gives every goal an acceptable status."""
     checks = []
-    t = evaluate(items, goals)["totals"] if items else None
-    expected = {}
-    if t:
-        if goals.max_kcal is not None:
-            expected["max_kcal"] = ("met" if t["kcal"]["high"] <= goals.max_kcal else
-                                    "not_guaranteed" if t["kcal"]["low"] <= goals.max_kcal else "not_met")
-        if goals.min_protein_g is not None:
-            expected["min_protein_g"] = ("met" if t["protein_g"]["low"] >= goals.min_protein_g else
-                                         "not_guaranteed" if t["protein_g"]["high"] >= goals.min_protein_g else "not_met")
-    got = {k: v["state"] for k, v in states.items()}
-    allowed = (_numbers_in(t) | _numbers_in(goals.model_dump())) if t else _numbers_in(goals.model_dump())
-    bad_numbers = [raw for s in states.values() for raw in NUMBER.findall(s["text"]) if not _matches(float(raw.replace(",", "")), allowed)]
-    ok = got == expected and not bad_numbers
-    checks.append(_check("goal_labels_match", ok, "Goal labels match the recomputed ranges." if ok else
-                         f"Goal labels {got} vs recomputed {expected}; unknown numbers {bad_numbers}."))
+    ev = evaluate(items, goals) if items else None
+    problems = []
+    if ev is None:
+        problems.append("no order to check")
+    else:
+        got = {k: v["status"] for k, v in status.get("goals", {}).items()}
+        want = {k: v["status"] for k, v in ev["goal_status"].items()}
+        if got != want:
+            problems.append(f"goal statuses {got} vs recomputed {want}")
+        if status.get("order_status") != ev["order_status"]:
+            problems.append(f"order status {status.get('order_status')} vs recomputed {ev['order_status']}")
+        nutrition = {k: v for k, v in ev["goal_status"].items() if k in GOAL_WORD}
+        if status.get("order_label") != order_label(ev["order_status"], nutrition):
+            problems.append(f"label '{status.get('order_label')}' vs recomputed '{ev['order_label']}'")
+        allowed = _numbers_in(ev["totals"]) | _numbers_in(goals.model_dump()) | {float(ev["cost"] or 0)}
+        if goals.budget and ev["cost"] is not None:
+            allowed.add(round(abs(goals.budget - ev["cost"]), 2))
+        texts = [status.get("order_label", "")] + [v.get("text", "") for v in status.get("goals", {}).values()]
+        texts += [v.get("cautious_text") or "" for v in status.get("goals", {}).values()]
+        bad_numbers = [raw for t in texts for raw in NUMBER.findall(t) if not _matches(float(raw.replace(",", "")), allowed)]
+        if bad_numbers:
+            problems.append(f"unknown numbers {bad_numbers}")
+        for k, v in status.get("goals", {}).items():
+            if v.get("status") == "likely" and (_unhedged(v.get("text", ""), GOAL_MET) or _unhedged(v.get("text", ""), GUARANTEE)):
+                problems.append(f"the {GOAL_WORD.get(k, k)} text calls a likely goal met: '{v['text']}'")
+        if _unhedged(status.get("order_label", ""), MEETS_GOALS) and ev["order_status"] != "meets":
+            problems.append("label says the goals are met")
+    checks.append(_check("goal_labels_match", not problems,
+                         f"Status '{ev['order_label']}' and goal labels match the recomputed ranges." if not problems and ev else
+                         "; ".join(problems)))
 
+    if ev is not None and ev["order_status"] != "fails" and suggestion is not None:
+        checks.append(_check("gap_suggestion_verified", False, "A 'Closing the gap' line is shown only when the order fails."))
+        return checks
     if suggestion is None:
+        if ev is not None and ev["order_status"] == "fails" and ev["unmet"] and gap_suggestion(items, dishes, records, goals) is not None:
+            checks.append(_check("gap_suggestion_verified", False, "The order fails but no 'Closing the gap' line is shown."))
         return checks
     problems = []
     if not suggestion["found"]:
@@ -313,17 +401,21 @@ def verify_goal_extras(states: dict, suggestion: dict | None, items: list[dict],
                     problems.append("added cost is not the dish's menu price")
             if not added and suggestion["added_cost"] not in (0, 0.0):
                 problems.append("an upsize should cost nothing extra")
-            ev = evaluate(new_items, goals)
-            if not ev["feasible"]:
-                problems.append(f"suggested order still misses {ev['unmet']}")
-            if ev["totals"] != suggestion["new_totals"] or ev["cost"] != suggestion["new_cost"]:
+            ev2 = evaluate(new_items, goals)
+            if not ev2["feasible"]:
+                problems.append(f"suggested order still misses {ev2['unmet']}")
+            if ev2["totals"] != suggestion["new_totals"] or ev2["cost"] != suggestion["new_cost"]:
                 problems.append("suggested totals do not match the recomputed ones")
-            allowed = (_numbers_in(ev["totals"]) | _numbers_in(goals.model_dump()) | {float(ev["cost"] or 0)}
+            if suggestion.get("new_status") != ev2["order_status"]:
+                problems.append("suggested status does not match the recomputed one")
+            if ev2["order_status"] == "likely" and _unhedged(suggestion["text"], GUARANTEE):
+                problems.append("a 'likely' result is called guaranteed")
+            allowed = (_numbers_in(ev2["totals"]) | _numbers_in(goals.model_dump()) | {float(ev2["cost"] or 0)}
                        | {float(suggestion["added_cost"] or 0)})
             bad = [raw for raw in NUMBER.findall(suggestion["text"]) if not _matches(float(raw.replace(",", "")), allowed)]
             if bad:
                 problems.append(f"unknown numbers {bad}")
     checks.append(_check("gap_suggestion_verified", not problems,
-                         "The suggested change was recomputed and meets every goal." if suggestion["found"] and not problems else
+                         "The suggested change was recomputed and reaches an acceptable status on every goal." if suggestion["found"] and not problems else
                          "No change suggested; the text uses only the goals." if not problems else "; ".join(problems)))
     return checks

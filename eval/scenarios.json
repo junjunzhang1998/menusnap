@@ -334,6 +334,23 @@
       ],
       "goals": {"portion_profile": "regular", "max_kcal": 950, "min_protein_g": 40, "budget": 30},
       "expect": {"status": "feasible", "budget_check": "pass"}
+    },
+    {
+      "id": "s25_likely_protein",
+      "title": "Typical estimate meets the protein goal, the low end does not (demo menu, no pork)",
+      "tags": ["kcal", "protein", "likely", "preferences"],
+      "menu": [
+        {"name_original": "酸辣汤", "name_en": "Hot & Sour Soup", "price": 5.50},
+        {"name_original": "宫保鸡丁", "name_en": "Kung Pao Chicken", "price": 15.95},
+        {"name_original": "西兰花牛肉", "name_en": "Beef with Broccoli", "price": 16.95},
+        {"name_original": "麻婆豆腐", "name_en": "Mapo Tofu", "price": 12.95},
+        {"name_original": "椒盐虾", "name_en": "Salt & Pepper Shrimp", "price": 19.95},
+        {"name_original": "蒜蓉小白菜", "name_en": "Garlic Bok Choy", "price": 11.95},
+        {"name_original": "蛋炒饭", "name_en": "Egg Fried Rice", "price": 10.95},
+        {"name_original": "白饭", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {"portion_profile": "regular", "max_kcal": 800, "min_protein_g": 35, "preferences": ["no pork"]},
+      "expect": {"status": "feasible", "order_status": "likely", "never_order": ["Hot & Sour Soup"]}
     }
   ]
 }

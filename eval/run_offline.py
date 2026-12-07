@@ -43,13 +43,15 @@ def eval_scenarios(modes=("B", "C")) -> dict:
             checks = run_checks(s, result)
             rows.append({"scenario": s["id"], "tags": s["tags"], "mode": mode, "expected": s["expect"]["status"],
                          "optimizer_status": result.get("optimizer", {}).get("status"),
+                         "order_status": (result.get("recommendation") or {}).get("order_status"),
                          "passed": all(c["passed"] for c in checks), "checks": checks,
                          "order": [(i["name_en"], i["portion_label"]) for i in (result.get("recommendation") or {}).get("items", [])]})
     by_tag: dict[str, list[bool]] = {}
     for r in rows:
         for t in r["tags"]:
             by_tag.setdefault(t, []).append(r["passed"])
-    return {"rows": rows, "passed": sum(r["passed"] for r in rows), "total": len(rows),
+    status_counts = {s: sum(r["order_status"] == s for r in rows if r["mode"] == "C") for s in ("meets", "likely", "fails")}
+    return {"rows": rows, "passed": sum(r["passed"] for r in rows), "total": len(rows), "order_status_mode_c": status_counts,
             "by_tag": {t: f"{sum(v)}/{len(v)}" for t, v in sorted(by_tag.items())}}
 
 
@@ -108,11 +110,14 @@ def to_markdown(scen: dict, ret: dict, fnd: dict) -> str:
              "`eval/fakes.py`. This measures the Python parts (matching rules, estimates, optimizer, verify_order). "
              "The LLM's own behavior is measured by `eval/run_live.py`.", "",
              f"## Scenarios: {scen['passed']}/{scen['total']} runs pass every check (modes B and C)", "",
-             "| scenario | mode | expected | optimizer | pass | order | failed checks |", "|---|---|---|---|---|---|---|"]
+             "Goal status rule: calorie cap strict (high estimate <= cap), protein typical (typical estimate >= goal; "
+             "\"likely\" when only the typical estimate reaches it). Mode C order status: "
+             + ", ".join(f"{k} {v}" for k, v in scen["order_status_mode_c"].items()) + ".", "",
+             "| scenario | mode | expected | optimizer | status | pass | order | failed checks |", "|---|---|---|---|---|---|---|---|"]
     for r in scen["rows"]:
         failed = "; ".join(f"{c['name']} ({c['detail']})" for c in r["checks"] if not c["passed"]) or ""
         order = ", ".join(f"{p} {n}" for n, p in r["order"])
-        lines.append(f"| {r['scenario']} | {r['mode']} | {r['expected']} | {r['optimizer_status']} | {'yes' if r['passed'] else 'NO'} | {order} | {failed} |")
+        lines.append(f"| {r['scenario']} | {r['mode']} | {r['expected']} | {r['optimizer_status']} | {r['order_status']} | {'yes' if r['passed'] else 'NO'} | {order} | {failed} |")
     lines += ["", "Pass rate by tag: " + ", ".join(f"{t} {v}" for t, v in scen["by_tag"].items()), "",
               f"## Retrieval ({ret['hybrid']['n']} menu-style queries with a knowledge-base answer)", "",
               "| channel | hit@1 | hit@3 | hit@5 | MRR |", "|---|---|---|---|---|"]

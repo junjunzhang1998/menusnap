@@ -59,6 +59,8 @@ def one_run(llm, embedder, scenario: dict, mode: str) -> dict:
         "llm_calls": (result.get("trace") or {}).get("llm_calls", 0),
         "order": [(i["name_en"], i["portion_label"]) for i in rec.get("items", [])],
         "unmet": rec.get("unmet"),
+        "order_status": rec.get("order_status"),
+        "claimed_status": (rec.get("claims") or {}).get("overall"),
         "constraints_satisfied": expected == "feasible" and result.get("status") == "ok" and not rec.get("unmet"),
         "infeasibility_detected": expected == "infeasible" and says_infeasible(result),
         "false_infeasible_claim": expected == "feasible" and says_infeasible(result),
@@ -101,6 +103,9 @@ def summarize(rows: list[dict]) -> dict:
             "runs_with_mismatched_numbers": (sum(bool(r["mismatched_numbers"]) for r in rs), len(rs)),
             "mismatched_numbers_total": sum(len(r["mismatched_numbers"]) for r in rs),
             "verify_passed": rate(rs, "verify_passed"),
+            "status_meets": rate([dict(r, x=r["order_status"] == "meets") for r in rs], "x", feas),
+            "status_likely": rate([dict(r, x=r["order_status"] == "likely") for r in rs], "x", feas),
+            "claimed_status_matches": rate([dict(r, x=r["claimed_status"] == r["order_status"]) for r in rs], "x"),
             "all_scenario_checks_pass": rate(rs, "all_checks_pass"),
             "latency_mean_s": round(statistics.mean(secs), 2),
             "latency_p50_s": secs[len(secs) // 2],
@@ -174,7 +179,8 @@ def to_markdown(meta, summary, rows, matcher, extraction) -> str:
          f"Run {meta['when']} with `{meta['model']}` and `{meta['embedding_model']}`. "
          f"{meta['scenarios']} scenarios x modes {', '.join(meta['modes'])}. All metrics are computed by Python from "
          "each answer. Numbers vary run to run because the model is not deterministic. Portion profile: as set "
-         "in eval/scenarios.json (Regular for every scenario).", ""]
+         "in eval/scenarios.json (Regular for every scenario). Goal rule: calorie cap strict (high estimate), protein "
+         "typical (\"likely\" counts as meeting it); see menusnap/optimize.py GOAL_STRICTNESS.", ""]
     if summary:
         modes = sorted(summary)
         L += ["## Ablation: A = generator only, B = optimizer + generator, C = B + critic", "",
@@ -190,6 +196,9 @@ def to_markdown(meta, summary, rows, matcher, extraction) -> str:
         row("Runs with mismatched numbers in the text", "runs_with_mismatched_numbers")
         row("Mismatched numbers (total)", "mismatched_numbers_total", str)
         row("verify_order passes on the final answer", "verify_passed")
+        row("Status 'Meets your goals' (feasible scenarios)", "status_meets")
+        row("Status 'Likely meets' (feasible scenarios)", "status_likely")
+        row("Claimed overall status matches Python", "claimed_status_matches")
         row("All scenario checks pass", "all_scenario_checks_pass")
         row("Latency mean (s)", "latency_mean_s", str)
         row("Latency median (s)", "latency_p50_s", str)

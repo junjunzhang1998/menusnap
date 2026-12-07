@@ -106,7 +106,7 @@ def test_mode_a_has_no_optimizer(embedder):
         from menusnap.schemas import ClaimedTotals, Claims, GeneratorOutput, OrderLine
         return GeneratorOutput(order=[OrderLine(dish_id="d99", portion="full")],
                                claimed_totals=ClaimedTotals(kcal_low=1, kcal_high=2, protein_low_g=3, protein_high_g=4, cost=5),
-                               claims=Claims(meets_kcal_cap=True, meets_protein_goal=True, within_budget="yes"),
+                               claims=Claims(kcal_cap="meets", protein_goal="meets", within_budget="yes", overall="meets"),
                                summary="Order the lobster.", explanation="Great.", uncertainty_note="")
     llm, _ = scripted([a_answer])
     r = run(llm, embedder, GOALS, mode="A", dishes=dishes_from(MENU))

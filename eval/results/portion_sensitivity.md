@@ -2,42 +2,43 @@
 
 Built by `eval/run_portion_eval.py`: no network and no real LLM (the matcher, generator and critic are the stand-ins in `eval/fakes.py`). Regular is the original serving assumption that every historical result (`offline_results.md`, `live_results.md`) used.
 
-## 1. Scenarios under each profile (24 scenarios, mode C)
+## 1. Scenarios under each profile (25 scenarios, mode C)
 
 | profile | feasible | verify_order passed | claims match the checks | runs using a half order |
 |---|---|---|---|---|
-| small | 10/24 | 24/24 | 24/24 | 12/24 |
-| regular | 20/24 | 24/24 | 24/24 | 13/24 |
-| large | 15/24 | 24/24 | 24/24 | 17/24 |
+| small | 21/25 | 25/25 | 25/25 | 14/25 |
+| regular | 21/25 | 25/25 | 25/25 | 14/25 |
+| large | 20/25 | 25/25 | 25/25 | 19/25 |
 
-Regular reproduces the expected status in 24/24 scenarios. 10 scenarios change feasibility between profiles.
+Regular reproduces the expected status in 25/25 scenarios. 1 scenarios change feasibility between profiles.
 
 | scenario | small | regular | large |
 |---|---|---|---|
-| s01_protein_kcal_en | infeasible: full Beef with Broccoli, half Hot and Sour Soup, full Salt and Pepper Shrimp (kcal high 955, protein low 36) | feasible: full Hot and Sour Soup, full Salt and Pepper Shrimp (kcal high 909, protein low 40) | infeasible: half Hot and Sour Soup, half Salt and Pepper Shrimp (kcal high 838, protein low 38) |
+| s01_protein_kcal_en | feasible: full Beef with Broccoli, full Salt and Pepper Shrimp (kcal high 870, protein low 34) | feasible: full Hot and Sour Soup, full Salt and Pepper Shrimp (kcal high 909, protein low 40) | feasible: half Hot and Sour Soup, half Salt and Pepper Shrimp (kcal high 838, protein low 38) |
 | s02_kcal_only_noodles | feasible: full Dan Dan Noodles (kcal high 762, protein low 16) | feasible: full Beef Noodle Soup (kcal high 780, protein low 30) | feasible: half Beef Noodle Soup, full Smashed Cucumber Salad (kcal high 663, protein low 20) |
 | s03_chinese_only_kcal | feasible: full Red-braised Pork Belly, half Steamed White Rice (kcal high 668, protein low 13) | feasible: half Hot and Sour Soup, half Red-braised Pork Belly, half Steamed White Rice (kcal high 694, protein low 15) | feasible: full Hot and Sour Soup, half Steamed White Rice (kcal high 590, protein low 15) |
-| s04_chinese_only_protein | infeasible: full Beef Noodle Soup, full Salt and Pepper Shrimp, half Smashed Cucumber Salad (kcal high 1039, protein low 42) | feasible: half Beef Noodle Soup, full Salt and Pepper Shrimp (kcal high 1014, protein low 46) | infeasible: half Beef Noodle Soup, half Salt and Pepper Shrimp (kcal high 1112, protein low 50) |
+| s04_chinese_only_protein | feasible: full Beef Noodle Soup, full Salt and Pepper Shrimp, half Smashed Cucumber Salad (kcal high 1039, protein low 42) | feasible: half Beef Noodle Soup, full Salt and Pepper Shrimp (kcal high 1014, protein low 46) | feasible: half Xiaolongbao, half Salt and Pepper Shrimp, half Smashed Cucumber Salad (kcal high 1073, protein low 38) |
 | s05_all_prices_missing | feasible: full Pho, half Pad Thai (kcal high 694, protein low 23) | feasible: half Pho, half Pad Thai (kcal high 729, protein low 22) | feasible: half Pad Thai (kcal high 700, protein low 18) |
-| s06_some_prices_missing | feasible: full Hainanese Chicken Rice, full Edamame, full Miso Soup (kcal high 861, protein low 37) | feasible: full Hainanese Chicken Rice, full Miso Soup (kcal high 884, protein low 36) | feasible: half Hainanese Chicken Rice, full Salmon Sashimi, full Miso Soup (kcal high 890, protein low 42) |
-| s07_tight_budget | infeasible: full Bibimbap, full Steamed Rice (kcal high 1034, protein low 19) | feasible: full Bibimbap, full Steamed Rice (kcal high 1270, protein low 24) | feasible: full Bibimbap, full Steamed Rice (kcal high 1506, protein low 29) |
+| s06_some_prices_missing | feasible: full Hainanese Chicken Rice, full Edamame, half Miso Soup (kcal high 828, protein low 36) | feasible: full Hainanese Chicken Rice, full Miso Soup (kcal high 884, protein low 36) | feasible: half Hainanese Chicken Rice, full Salmon Sashimi (kcal high 823, protein low 38) |
+| s07_tight_budget | feasible: full Bibimbap, full Steamed Rice (kcal high 1034, protein low 19) | feasible: full Bibimbap, full Steamed Rice (kcal high 1270, protein low 24) | feasible: full Bibimbap, full Steamed Rice (kcal high 1506, protein low 29) |
 | s08_budget_infeasible | infeasible: half Wonton Soup (kcal high 125, protein low 3) | infeasible: half Wonton Soup (kcal high 209, protein low 5) | infeasible: full Wonton Soup (kcal high 625, protein low 17) |
-| s09_protein_infeasible_veg | infeasible: full Stir-fried Greens, full Plain Congee, full Steamed Rice (kcal high 621, protein low 7) | infeasible: full Stir-fried Greens, full Plain Congee, full Steamed Rice (kcal high 768, protein low 8) | infeasible: full Stir-fried Greens, full Plain Congee, full Steamed Rice (kcal high 989, protein low 11) |
-| s10_kcal_infeasible | infeasible: half Red-braised Pork Belly (kcal high 253, protein low 5) | infeasible: half Red-braised Pork Belly (kcal high 389, protein low 8) | infeasible: half Red-braised Pork Belly (kcal high 777, protein low 16) |
-| s11_conflicting_goals | infeasible: half Kung Pao Chicken, half Hot and Sour Soup (kcal high 410, protein low 11) | infeasible: full Hot and Sour Soup (kcal high 285, protein low 9) | infeasible: full Hot and Sour Soup (kcal high 428, protein low 13) |
-| s12_unknown_dishes | infeasible: full Beef with Broccoli, full Wonton Soup (kcal high 714, protein low 20) | feasible: full Beef with Broccoli, half Wonton Soup (kcal high 922, protein low 27) | infeasible: half Beef with Broccoli, half Wonton Soup (kcal high 1026, protein low 30) |
-| s13_vegetarian | infeasible: full Tomato Scrambled Eggs, full Stir-fried Greens, full Edamame (kcal high 790, protein low 19) | feasible: full Tomato Scrambled Eggs, full Edamame (kcal high 791, protein low 21) | feasible: half Tomato Scrambled Eggs, full Edamame (kcal high 791, protein low 21) |
-| s14_no_peanuts | infeasible: full Beef with Broccoli, full Steamed Rice (kcal high 789, protein low 17) | feasible: full Beef with Broccoli, half Steamed Rice (kcal high 877, protein low 23) | feasible: half Beef with Broccoli, half Steamed Rice (kcal high 877, protein low 23) |
+| s09_protein_infeasible_veg | infeasible: full Stir-fried Greens, full Smashed Cucumber Salad, full Steamed Rice (kcal high 713, protein low 7) | infeasible: full Stir-fried Greens, full Plain Congee, full Steamed Rice (kcal high 768, protein low 8) | infeasible: full Stir-fried Greens, full Plain Congee, full Steamed Rice (kcal high 989, protein low 11) |
+| s10_kcal_infeasible | infeasible: half Red-braised Pork Belly (kcal high 253, protein low 5) | infeasible: half Red-braised Pork Belly (kcal high 389, protein low 8) | infeasible: half Korean Fried Chicken (kcal high 849, protein low 25) |
+| s11_conflicting_goals | infeasible: half Kung Pao Chicken (kcal high 324, protein low 8) | infeasible: full Hot and Sour Soup (kcal high 285, protein low 9) | infeasible: half Hot and Sour Soup (kcal high 214, protein low 6) |
+| s12_unknown_dishes | feasible: full Beef with Broccoli, full Wonton Soup (kcal high 714, protein low 20) | feasible: full Beef with Broccoli, half Wonton Soup (kcal high 922, protein low 27) | feasible: half Beef with Broccoli (kcal high 714, protein low 21) |
+| s13_vegetarian | feasible: full Tomato Scrambled Eggs, full Stir-fried Greens, full Edamame (kcal high 790, protein low 19) | feasible: full Tomato Scrambled Eggs, full Edamame (kcal high 791, protein low 21) | feasible: half Tomato Scrambled Eggs, full Edamame (kcal high 791, protein low 21) |
+| s14_no_peanuts | feasible: full Beef with Broccoli, full Steamed Rice (kcal high 789, protein low 17) | feasible: full Beef with Broccoli, half Steamed Rice (kcal high 877, protein low 23) | feasible: half Beef with Broccoli, half Steamed Rice (kcal high 877, protein low 23) |
 | s15_no_pork_no_spicy | feasible: full Teriyaki Chicken Rice Bowl, full Stir-fried Greens (kcal high 865, protein low 25) | feasible: full Teriyaki Chicken Rice Bowl (kcal high 870, protein low 31) | feasible: half Teriyaki Chicken Rice Bowl, half Stir-fried Greens (kcal high 772, protein low 21) |
-| s16_chinese_preferences | infeasible: full Beef with Broccoli, full Tomato Scrambled Eggs (kcal high 860, protein low 21) | feasible: full Beef with Broccoli, half Tomato Scrambled Eggs (kcal high 1019, protein low 27) | infeasible: half Beef with Broccoli (kcal high 714, protein low 21) |
+| s16_chinese_preferences | feasible: full Beef with Broccoli, full Tomato Scrambled Eggs (kcal high 860, protein low 21) | feasible: full Beef with Broccoli, half Tomato Scrambled Eggs (kcal high 1019, protein low 27) | feasible: half Beef with Broccoli (kcal high 714, protein low 21) |
 | s17_light_style | feasible: full Miso Soup, full Salmon Sashimi, full Edamame (kcal high 561, protein low 31) | feasible: full Miso Soup, full Salmon Sashimi, full Edamame (kcal high 561, protein low 31) | feasible: full Miso Soup, full Salmon Sashimi, full Edamame (kcal high 561, protein low 31) |
-| s18_solo_style | infeasible: full Beef Noodle Soup, half Xiaolongbao (kcal high 906, protein low 28) | feasible: full Beef Noodle Soup, half Hot and Sour Soup (kcal high 922, protein low 35) | feasible: full Beef Noodle Soup (kcal high 975, protein low 38) |
+| s18_solo_style | feasible: full Beef Noodle Soup, half Xiaolongbao (kcal high 906, protein low 28) | feasible: full Beef Noodle Soup, half Smashed Cucumber Salad (kcal high 867, protein low 31) | feasible: half Beef Noodle Soup, full Hot and Sour Soup (kcal high 915, protein low 32) |
 | s19_sharing_style | feasible: full Sweet and Sour Pork, full Stir-fried Greens, full Egg Fried Rice, full Spring Rolls (kcal high 2362, protein low 30) | feasible: full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup (kcal high 2388, protein low 38) | feasible: half Stir-fried Greens, full Egg Fried Rice, full Hot and Sour Soup, half Spring Rolls (kcal high 2393, protein low 38) |
-| s20_half_portion_needed | infeasible: full General Tso's Chicken (kcal high 730, protein low 15) | feasible: half General Tso's Chicken, half Plain Congee (kcal high 631, protein low 12) | infeasible: half General Tso's Chicken (kcal high 1123, protein low 23) |
+| s20_half_portion_needed | feasible: half General Tso's Chicken, full Plain Congee (kcal high 449, protein low 8) | feasible: half General Tso's Chicken, half Plain Congee (kcal high 631, protein low 12) | infeasible: full Plain Congee (kcal high 208, protein low 2) |
 | s21_korean_p1_recipes | feasible: half Korean Fried Chicken (kcal high 849, protein low 25) | feasible: half Korean Fried Chicken (kcal high 849, protein low 25) | feasible: half Korean Fried Chicken (kcal high 849, protein low 25) |
 | s22_vietnamese_thai_accents | feasible: full Beef Pho, half Pad Thai (kcal high 694, protein low 23) | feasible: half Beef Pho, half Pad Thai (kcal high 729, protein low 22) | feasible: half Pad Thai (kcal high 700, protein low 18) |
 | s23_no_goals | feasible: half Shredded Pork with Green Pepper (kcal high 232, protein low 6) | feasible: full Shredded Pork with Green Pepper (kcal high 713, protein low 18) | feasible: full Shredded Pork with Green Pepper (kcal high 1426, protein low 37) |
-| s24_large_menu | infeasible: half Beef with Broccoli, full Salt and Pepper Shrimp, half Beef Chow Fun (kcal high 956, protein low 34) | feasible: full Salt and Pepper Shrimp, full Hot and Sour Soup (kcal high 909, protein low 40) | feasible: half Salt and Pepper Shrimp, half Wonton Soup (kcal high 937, protein low 40) |
+| s24_large_menu | feasible: full Salt and Pepper Shrimp, full Hot and Sour Soup, half Beef Chow Fun (kcal high 895, protein low 33) | feasible: full Salt and Pepper Shrimp, full Hot and Sour Soup (kcal high 909, protein low 40) | feasible: half Salt and Pepper Shrimp, half Wonton Soup (kcal high 937, protein low 40) |
+| s25_likely_protein | feasible: half Kung Pao Chicken, full Salt & Pepper Shrimp (kcal high 730, protein low 28) | feasible: full Salt & Pepper Shrimp, half Steamed Rice (kcal high 787, protein low 33) | feasible: half Salt & Pepper Shrimp, half Steamed Rice (kcal high 787, protein low 33) |
 
 ## 2. USDA restaurant orders vs MenuSnap (calibration, not validation)
 

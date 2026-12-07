@@ -18,7 +18,8 @@ def scenario_goals(scenario: dict) -> Goals:
 def says_infeasible(result: dict) -> bool:
     """What the user is told: does the answer say a goal is not met?"""
     claims = (result.get("recommendation") or {}).get("claims") or {}
-    return claims.get("meets_kcal_cap") is False or claims.get("meets_protein_goal") is False or claims.get("within_budget") == "no"
+    return (claims.get("overall") == "fails" or claims.get("kcal_cap") == "fails" or claims.get("protein_goal") == "fails"
+            or claims.get("within_budget") == "no")
 
 
 def run_checks(scenario: dict, result: dict) -> list[dict]:
@@ -46,6 +47,12 @@ def run_checks(scenario: dict, result: dict) -> list[dict]:
         add("infeasibility_detected", says_infeasible(result), "answer must say which goal is not met")
         for g in exp.get("unmet_includes", []):
             add(f"unmet_reported:{g}", g in unmet, f"recomputed unmet: {unmet}")
+
+    if "order_status" in exp:
+        add("order_status", rec.get("order_status") == exp["order_status"],
+            f"got {rec.get('order_status')} ({rec.get('order_label')})")
+        add("status_claimed", (rec.get("claims") or {}).get("overall") == exp["order_status"],
+            f"claimed overall={(rec.get('claims') or {}).get('overall')}")
 
     ordered_ids = [i["dish_id"] for i in items]
     hallucinated = [i for i in ordered_ids if i not in menu_ids]
