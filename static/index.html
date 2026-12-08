@@ -259,7 +259,7 @@ $("#image").addEventListener("change", (e) => {
   useDemo = false;
   if (f) attach(URL.createObjectURL(f), f.name); else detach();
 });
-$("#demo").addEventListener("click", () => { $("#image").value = ""; useDemo = true; attach("/static/demo_menu.png", "Demo menu · 福满楼 Fortune House"); });
+$("#demo").addEventListener("click", () => { $("#image").value = ""; useDemo = true; attach("/static/demo_menu.png?v=fortune-house", "Demo menu · 福满楼 Fortune House"); });
 $("#detach").addEventListener("click", detach);
 const grow = () => { const t = $("#menu_text"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 144) + "px"; };
 $("#menu_text").addEventListener("input", grow);
