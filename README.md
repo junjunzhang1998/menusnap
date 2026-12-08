@@ -7,12 +7,14 @@ half or full portions, typical kcal and protein with their ranges, cost if the m
 collapsed below, alternatives and how the answer was worked out. It never invents prices or ingredients, and every
 nutrition number is labeled as an estimate.
 
-**Live app:** https://REPLACE-WITH-YOUR-CLOUD-RUN-URL.run.app/
+**Live app:** https://menusnap-git-410194130748.us-east1.run.app/
 
 ## Try it: 3 tasks for graders
 
-1. **Photo → order.** Tap the first example chip, *🥡 Demo menu · 900 kcal · 35 g protein · $35 · no
-   peanuts* (or press *🖼️ Demo* under the chat box, fill in those goals and press *Send*). The demo
+Each task is also a one-click button on the start page (*Try an example*: 1, 2, 3), which fills in exactly the inputs below and sends them.
+
+1. **Photo → order.** Press *🖼️ Demo* under the chat box, set Max kcal 900, Min protein 35,
+   Budget 35, Preferences `no peanuts`, and press *Send* (button *1 · Menu photo → order*). The demo
    photo is a 24-dish bilingual menu (福满楼 Fortune House: cold starters, dim sum, soups, Sichuan,
    Cantonese, home-style dishes, noodles and rice). Your request shows up as a chat bubble with the
    menu thumbnail, and the answer arrives as the reply below it. Expect a green *Meets your goals* chip
@@ -21,20 +23,20 @@ nutrition number is labeled as an estimate.
    every goal. Tap one to swap it into the answer. *Good to know* lists Kung Pao Chicken and Dan Dan
    Noodles as not recommended (peanuts). Open *How this was generated* to see the extracted menu,
    matched recipes, per-dish estimates, the optimizer's ranked options with their status, and the
-   critic's verify_order checks. The next two chips run the same menu at 800 kcal / 40 g / no pork
-   (*Likely meets*: about 47 g typical protein, but the low end could dip to 36 g) and at 800 kcal /
-   80 g (*Doesn't meet*), so each status can be seen in one click.
-2. **Impossible goals and missing prices.** Tap the *📝 Typed sample menu* chip. It fills the chat
-   box with the sample menu and goals and sends it. Then change Min protein to 80, keep Max kcal 900,
-   and press *Send* again (the menu text stays in the box). Expect a red *Doesn't meet* chip, the protein
+   critic's verify_order checks. The two smaller buttons under the tasks run the same menu at
+   800 kcal / 40 g / no pork (*Likely meets*: about 47 g typical protein, but the low end could dip
+   to 36 g) and at 800 kcal / 80 g (*Doesn't meet*), so each status can be seen in one click.
+2. **Impossible goals and missing prices.** Use the sample menu (the 8 typed dishes in
+   [static/sample_menu.txt](static/sample_menu.txt)) with Max kcal 900, Min protein **80**, Budget 30
+   and `no peanuts` (button *2 · Impossible goal + missing price*). Expect a red *Doesn't meet* chip, the protein
    box saying "About 47 g, short of the 80 g goal", and the closest order that still keeps the
    900 kcal cap (full Salt & Pepper Shrimp + half Smashed Cucumber Salad + half Hot & Sour Soup),
    with a *Closing the gap* line saying no single change would reach 80 g. Peking Duck is shown as
    *no match* in step 2 of *How this was generated* (not in the knowledge base, never ordered), and
    because the shrimp has no price on the menu the cost box says "Can't confirm: no price for Salt &
    Pepper Shrimp" rather than within budget.
-3. **Half portions to fit a tight calorie cap.** Tap the *🍗 Half portions under 650 kcal* chip, or
-   type these lines into the chat box:
+3. **Half portions to fit a tight calorie cap.** Type these lines into the chat box (button
+   *3 · Half portions under 650 kcal*):
    ```
    General Tso's Chicken 15.00
    Sweet and Sour Pork 15.00

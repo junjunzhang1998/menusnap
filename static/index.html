@@ -29,6 +29,11 @@ h1 span { color: var(--accent); }
 .example { font-size: .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .45rem 1rem; cursor: pointer; transition: border-color .15s, color .15s; }
 .example:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .example .emoji { margin-right: .35rem; }
+.examples-label { margin: 1.3rem 0 0; font-size: .82rem; color: var(--muted); }
+.examples-label + .examples { margin-top: .55rem; }
+.examples.more { margin-top: .55rem; align-items: center; }
+.examples.more .example { font-size: .82rem; padding: .3rem .8rem; }
+.more-label { font-size: .8rem; color: var(--muted); }
 
 /* --- conversation --- */
 #messages { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.8rem 0 2rem; border-top: 1px solid var(--line); }
@@ -56,9 +61,8 @@ h1 span { color: var(--accent); }
 .status.none { background: var(--soft); color: var(--muted); }
 .status-note { font-size: 12.5px; color: var(--muted); }
 .order { list-style: none; padding: 0; margin: 0 0 16px; }
-.order li { display: grid; grid-template-columns: 46px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.order li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .order li:first-child { border-top: 1px solid var(--line); }
-.dish-pic { width: 46px; height: 46px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 26px; }
 .dish .en { display: block; font-size: 18.5px; font-weight: 650; line-height: 1.3; }
 .dish .zh { display: block; font-size: 14px; color: var(--muted); }
 .badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
@@ -136,12 +140,12 @@ tr.chosen td { background: var(--soft); }
   #page { padding-top: 1.4rem; }
   .illustration { width: 160px; }
   h1 { font-size: 1.8rem; }
+  .examples:not(.more) { flex-direction: column; align-items: stretch; }
   #composer { position: static; }
   .goals { grid-template-columns: 1fr 1fr; }
   .bot { grid-template-columns: 1fr; } .avatar { display: none; }
   .entry { padding: 1rem; }
-  .order li { grid-template-columns: 38px 1fr auto auto; gap: 8px; }
-  .dish-pic { width: 38px; height: 38px; font-size: 21px; }
+  .order li { gap: 8px; }
   .dish .en { font-size: 16.5px; }
   .stats { gap: 6px; } .stat { padding: 10px; } .stat .v { font-size: 22px; } .stat .v small { font-size: 12px; } .stat .r { font-size: 11.5px; }
 }
@@ -174,12 +178,16 @@ tr.chosen td { background: var(--soft); }
     </svg>
     <h1>Menu<span>Snap</span></h1>
     <p class="tagline">Snap a Chinese, English or bilingual menu, tell me your goals, and I'll pick what to order: which dishes, half or full, and whether it fits.</p>
+    <p class="examples-label">Try an example: the three grader tasks from the README, one click each</p>
     <div class="examples">
-      <button class="example" type="button" data-example="demo-budget"><span class="emoji">🥡</span>Demo menu · 900 kcal · 35 g protein · $35 · no peanuts</button>
-      <button class="example" type="button" data-example="demo-close"><span class="emoji">⚖️</span>Demo menu · 800 kcal · 40 g protein · no pork</button>
-      <button class="example" type="button" data-example="demo-high"><span class="emoji">💪</span>Demo menu · 800 kcal · 80 g protein</button>
-      <button class="example" type="button" data-example="sample"><span class="emoji">📝</span>Typed sample menu</button>
-      <button class="example" type="button" data-example="half"><span class="emoji">🍗</span>Half portions under 650 kcal</button>
+      <button class="example" type="button" data-example="task1"><span class="emoji">📸</span>1 · Menu photo → order</button>
+      <button class="example" type="button" data-example="task2"><span class="emoji">🚫</span>2 · Impossible goal + missing price</button>
+      <button class="example" type="button" data-example="task3"><span class="emoji">½</span>3 · Half portions under 650 kcal</button>
+    </div>
+    <div class="examples more">
+      <span class="more-label">Same demo menu, other statuses:</span>
+      <button class="example" type="button" data-example="demo-close"><span class="emoji">⚠️</span>Likely meets</button>
+      <button class="example" type="button" data-example="demo-high"><span class="emoji">❌</span>Doesn't meet</button>
     </div>
   </header>
 
@@ -271,12 +279,16 @@ $("#new-btn").addEventListener("click", () => {
 });
 
 function setGoals(g) { for (const k of GOAL_FIELDS) $("#" + k).value = g[k] ?? (k === "meal_style" ? "any" : k === "portion_profile" ? "regular" : ""); }
+// Each grader task from the README, with its exact inputs (the README's expected results come from these).
 const EXAMPLES = {
-  "demo-budget": async () => { $("#menu_text").value = ""; $("#demo").click(); setGoals({ max_kcal: 900, min_protein_g: 35, budget: 35, preferences: "no peanuts" }); },
+  // Task 1: the demo photo, 900 kcal / 35 g / $35 / no peanuts.
+  "task1": async () => { $("#menu_text").value = ""; $("#demo").click(); setGoals({ max_kcal: 900, min_protein_g: 35, budget: 35, preferences: "no peanuts" }); },
+  // Task 2: the typed sample menu and goals, with Min protein raised to 80 (Max kcal stays 900).
+  "task2": async () => { detach(); const s = await (await fetch("/api/sample")).json(); $("#menu_text").value = s.menu_text; setGoals({ ...s.goals, min_protein_g: 80 }); },
+  // Task 3: three typed dishes, 650 kcal / 12 g, no budget, Regular portions.
+  "task3": async () => { detach(); $("#menu_text").value = "General Tso's Chicken 15.00\nSweet and Sour Pork 15.00\nPlain Congee 5.00"; setGoals({ max_kcal: 650, min_protein_g: 12 }); },
   "demo-close": async () => { $("#menu_text").value = ""; $("#demo").click(); setGoals({ max_kcal: 800, min_protein_g: 40, preferences: "no pork" }); },
   "demo-high": async () => { $("#menu_text").value = ""; $("#demo").click(); setGoals({ max_kcal: 800, min_protein_g: 80 }); },
-  "sample": async () => { detach(); const s = await (await fetch("/api/sample")).json(); $("#menu_text").value = s.menu_text; setGoals(s.goals); },
-  "half": async () => { detach(); $("#menu_text").value = "General Tso's Chicken 15.00\nSweet and Sour Pork 15.00\nPlain Congee 5.00"; setGoals({ max_kcal: 650, min_protein_g: 12 }); },
 };
 document.querySelectorAll(".example").forEach((b) => b.addEventListener("click", async () => {
   if (busy) return;
@@ -343,22 +355,6 @@ $("#composer").addEventListener("submit", async (e) => {
   }
 });
 
-// A picture for each dish, from its matched recipe and name.
-const DISH_EMOJI = [
-  [/shrimp|prawn|虾|wonton|馄饨/i, "🦐"], [/dumpling|xiaolongbao|饺|小笼/i, "🥟"], [/\bbao\b|\bbuns?\b|包/i, "🥟"],
-  [/spring roll|春卷/i, "🌯"], [/sashimi|sushi|salmon|刺身/i, "🍣"],
-  [/fried rice|炒饭|bibimbap|拌饭|chicken rice|鸡饭|rice bowl/i, "🍛"], [/congee|粥/i, "🥣"], [/rice|米饭|白饭/i, "🍚"],
-  [/pho|ramen|noodle|chow mein|chow fun|pad thai|面|河粉|牛河/i, "🍜"], [/soup|jjigae|汤/i, "🍲"],
-  [/scrambled egg|tomato.*egg|番茄炒蛋/i, "🍳"], [/tofu|豆腐/i, "🧈"], [/eggplant|茄子/i, "🍆"], [/green bean|四季豆|edamame|毛豆/i, "🫛"],
-  [/cucumber|黄瓜/i, "🥒"], [/greens|bok choy|青菜|broccoli|西兰花/i, "🥬"], [/pancake|饼/i, "🥞"], [/tteokbokki|年糕/i, "🍢"],
-  [/chicken|鸡/i, "🍗"], [/beef|bulgogi|牛/i, "🥩"], [/pork|char siu|叉烧|肉/i, "🍖"],
-];
-function dishEmoji(it) {
-  const s = `${it.kb_id || ""} ${it.kb_name || ""} ${it.name_en || ""} ${it.name_original || ""}`.replaceAll("_", " ");
-  for (const [re, e] of DISH_EMOJI) if (re.test(s)) return e;
-  return "🍽️";
-}
-
 // One status per order, computed by the server: meets / likely / fails under the current estimates.
 const STATUS_TEXT = { meets: "Meets your goals", likely: "Likely meets", fails: "Doesn't meet" };
 const STATUS_ICON = { meets: "✅", likely: "⚠️", fails: "❌", none: "🍽️" };
@@ -414,7 +410,7 @@ function mainCard(d, c, isRecommended) {
     const zh = it.name_original && it.name_original !== it.name_en ? `<span class="zh">${esc(it.name_original)}</span>` : "";
     const half = it.portion === 0.5;
     const price = it.price == null ? `<small>price not listed</small>` : `${money(it.price)}${half ? "<small>full price</small>" : ""}`;
-    h += `<li><span class="dish-pic" aria-hidden="true">${dishEmoji(it)}</span><span class="dish"><span class="en">${esc(dishName(it))}</span>${zh}</span>
+    h += `<li><span class="dish"><span class="en">${esc(dishName(it))}</span>${zh}</span>
       <span class="badge ${half ? "half" : ""}">${half ? "Half" : "Full"}</span><span class="price">${price}</span></li>`;
   }
   h += `</ul><div class="stats">`;
@@ -445,7 +441,7 @@ function otherOptions(d, others, id) {
   return `<p class="hint">Tap an option to show it above.</p><div class="alts">` + others.map(([o, i]) => {
     const t = o.totals || {};
     return `<button type="button" class="alt" data-m="${id}" data-i="${i}"><span class="mini ${statusClass(o)}">${o.recommended ? "⭐ Recommended · " : ""}${STATUS_ICON[statusClass(o)]} ${esc(statusText(o))}</span>
-      <span class="t">${(o.items || []).map((x) => `${dishEmoji(x)} ${x.portion === 0.5 ? "Half" : "Full"} ${esc(dishName(x))}`).join(" + ")}</span>
+      <span class="t">${(o.items || []).map((x) => `${x.portion === 0.5 ? "Half" : "Full"} ${esc(dishName(x))}`).join(" + ")}</span>
       <span class="m">~${t.kcal ? t.kcal.typical : "–"} kcal · ~${t.protein_g ? t.protein_g.typical : "–"} g · ${o.cost != null ? money(o.cost) : "cost unknown"}</span></button>`;
   }).join("") + `</div>`;
 }
