@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.checks import run_checks, scenario_dishes, scenario_goals  # noqa: E402
+from eval.checks import run_checks, scenario_dishes, scenario_fallback, scenario_goals  # noqa: E402
 from eval.fakes import cached_embedder, make_fake_llm  # noqa: E402
 from menusnap.kb import KB, full_serving_nutrition  # noqa: E402
 from menusnap.pipeline import run  # noqa: E402
@@ -39,7 +39,8 @@ def eval_scenarios(modes=("B", "C")) -> dict:
     rows = []
     for s in load("scenarios.json", "scenarios"):
         for mode in modes:
-            result = run(make_fake_llm(embedder), embedder, scenario_goals(s), mode=mode, dishes=scenario_dishes(s))
+            result = run(make_fake_llm(embedder), embedder, scenario_goals(s), mode=mode, dishes=scenario_dishes(s),
+                         fallback=scenario_fallback(s))
             checks = run_checks(s, result)
             rows.append({"scenario": s["id"], "tags": s["tags"], "mode": mode, "expected": s["expect"]["status"],
                          "optimizer_status": result.get("optimizer", {}).get("status"),

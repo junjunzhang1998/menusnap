@@ -28,6 +28,15 @@ EXTRA_FOODS = {
     "cucumber": (168409, ["cucumbers", "黄瓜"]),
     "miso": (172442, ["miso paste", "味噌"]),
     "edamame": (168411, ["soybeans in pods", "毛豆"]),
+    # Added for the recipe researcher (menusnap/agents/researcher.py): common Chinese-American
+    # ingredients no knowledge-base recipe uses. USDA has no tofu skin (yuba), so it stays out.
+    "snow peas": (170010, ["snow pea", "sugar snap peas", "snap peas", "edible-podded peas", "荷兰豆"]),
+    "water chestnuts": (170067, ["water chestnut", "sliced water chestnuts", "马蹄", "荸荠"]),
+    "bamboo shoots": (169212, ["bamboo shoot", "sliced bamboo shoots", "竹笋", "笋"]),
+    "hoisin sauce": (172886, ["hoisin", "海鲜酱"]),
+    "duck": (172409, ["roast duck", "roasted duck", "duck meat", "duck with skin", "鸭", "烤鸭"]),
+    "oyster sauce": (174529, ["蚝油"]),
+    "chicken broth": (174536, ["chicken stock", "鸡汤"]),
 }
 
 # knowledge-base dish id -> FNDDS food that describes the same dish

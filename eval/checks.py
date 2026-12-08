@@ -11,6 +11,11 @@ def scenario_dishes(scenario: dict) -> list[Dish]:
                  description=m.get("description", ""), price=m.get("price")) for i, m in enumerate(scenario["menu"])]
 
 
+def scenario_fallback(scenario: dict) -> bool:
+    """Whether dishes with no knowledge-base match get the researcher / rough-estimate fallback."""
+    return scenario.get("fallback", True)
+
+
 def scenario_goals(scenario: dict) -> Goals:
     return Goals(**scenario["goals"])
 
@@ -69,6 +74,10 @@ def run_checks(scenario: dict, result: dict) -> list[dict]:
     for unknown in exp.get("unmatched", []):
         e = est_by_name.get(unknown)
         add(f"unmatched:{unknown}", e is not None and not e.get("kb_id"), f"matched to {e.get('kb_id')}" if e and e.get("kb_id") else "")
+    for name, methods in exp.get("estimated_by", {}).items():
+        e = est_by_name.get(name) or {}
+        add(f"estimated_by:{name}", e.get("method") in methods and bool(e.get("full_serving")),
+            f"got {e.get('method')} ({'; '.join(e.get('fallback_trail', []))})")
     if exp.get("all_matched"):
         missing = [e["name_original"] for e in result.get("estimates", []) if not e.get("kb_id")]
         add("all_dishes_matched", not missing, f"unmatched: {missing}" if missing else "")

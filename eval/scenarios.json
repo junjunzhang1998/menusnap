@@ -151,8 +151,9 @@
     },
     {
       "id": "s12_unknown_dishes",
-      "title": "Dishes outside the knowledge base are never recommended",
+      "title": "Dishes outside the knowledge base are never recommended (fallback off)",
       "tags": ["membership", "kcal"],
+      "fallback": false,
       "menu": [
         {"name_original": "北京烤鸭", "name_en": "Peking Duck", "price": 48.00},
         {"name_original": "Tiramisu", "name_en": "Tiramisu", "price": 9.00},
@@ -351,6 +352,33 @@
       ],
       "goals": {"portion_profile": "regular", "max_kcal": 800, "min_protein_g": 35, "preferences": ["no pork"]},
       "expect": {"status": "feasible", "order_status": "likely", "never_order": ["Hot & Sour Soup"]}
+    },
+    {
+      "id": "s26_researched_dish",
+      "title": "Dishes outside the knowledge base: recipe researcher, then rough estimate (fallback on)",
+      "tags": ["fallback", "kcal", "protein"],
+      "menu": [
+        {"name_original": "虾龙糊", "name_en": "Shrimp with Lobster Sauce", "price": 16.50},
+        {"name_original": "凉拌海蜇", "name_en": "Cold Jellyfish Salad", "price": 11.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00},
+        {"name_original": "Hot and Sour Soup", "name_en": "Hot and Sour Soup", "price": 5.50}
+      ],
+      "goals": {"portion_profile": "regular", "max_kcal": 900, "min_protein_g": 30},
+      "expect": {"status": "feasible", "unmatched": ["Shrimp with Lobster Sauce", "Cold Jellyfish Salad"],
+                 "estimated_by": {"Shrimp with Lobster Sauce": ["researched"], "Cold Jellyfish Salad": ["llm_estimate"]}}
+    },
+    {
+      "id": "s27_researched_coverage",
+      "title": "Dishes the grown USDA snapshot now covers: Moo Goo Gai Pan and Peking Duck researched (fallback on)",
+      "tags": ["fallback", "kcal", "protein"],
+      "menu": [
+        {"name_original": "蘑菇鸡片", "name_en": "Moo Goo Gai Pan", "price": 14.95},
+        {"name_original": "北京烤鸭", "name_en": "Peking Duck", "price": 42.00},
+        {"name_original": "Steamed Rice", "name_en": "Steamed Rice", "price": 2.00}
+      ],
+      "goals": {"portion_profile": "regular", "max_kcal": 800, "min_protein_g": 35},
+      "expect": {"status": "feasible", "unmatched": ["Moo Goo Gai Pan", "Peking Duck"],
+                 "estimated_by": {"Moo Goo Gai Pan": ["researched"], "Peking Duck": ["researched", "llm_estimate"]}}
     }
   ]
 }

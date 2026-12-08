@@ -7,7 +7,9 @@ portion. Not ordering a dish is portion 0. Rules:
     meets   the typical estimate AND the cautious end pass (high kcal <= cap; low protein >= goal)
     likely  the typical estimate passes, the cautious end does not
     fails   the typical estimate fails
-  The order's status is the worst of its goals (meets > likely > fails).
+  The order's status is the worst of its goals (meets > likely > fails). It is capped at likely
+  when any ordered dish has a low-confidence estimate (a plain LLM guess, menusnap/fallback.py):
+  a guess can't back "Meets your goals". Medium (researched) and high (knowledge base) are not capped.
 - Strictness per goal is set in GOAL_STRICTNESS (config only): a "strict" goal treats likely as
   fails; a "typical" goal accepts likely. Calorie cap: strict. Protein: typical.
 - Avoid-preferences and the budget rule are unchanged: avoided dishes are never candidates, a
@@ -39,6 +41,8 @@ TOP_K = 3
 GOAL_STRICTNESS = {"max_kcal": "strict", "min_protein_g": "typical"}
 STATUS_RANK = {"fails": 0, "likely": 1, "meets": 2}
 ORDER_LABEL = {"meets": "Meets your goals", "likely": "Likely meets", "fails": "Doesn't meet"}
+# Estimates at this confidence cap the order status at "likely" (see evaluate).
+LOW_CONFIDENCE = "low"
 
 # --- preferences ---------------------------------------------------------------------------------
 
@@ -46,7 +50,9 @@ AVOID_WORDS = {
     "pork": {"pork"}, "bacon": {"pork"}, "猪肉": {"pork"}, "豬肉": {"pork"}, "猪": {"pork"}, "豬": {"pork"},
     "beef": {"beef"}, "牛肉": {"beef"}, "牛": {"beef"},
     "chicken": {"chicken"}, "鸡": {"chicken"}, "雞": {"chicken"}, "鸡肉": {"chicken"}, "雞肉": {"chicken"},
-    "meat": {"pork", "beef", "chicken"}, "red meat": {"pork", "beef"}, "肉": {"pork", "beef", "chicken"},
+    "meat": {"pork", "beef", "chicken", "other_meat"}, "red meat": {"pork", "beef", "other_meat"},
+    "肉": {"pork", "beef", "chicken", "other_meat"}, "duck": {"other_meat"}, "lamb": {"other_meat"}, "鸭": {"other_meat"},
+    "鴨": {"other_meat"}, "羊肉": {"other_meat"},
     "seafood": {"shellfish", "fish"}, "海鲜": {"shellfish", "fish"}, "海鮮": {"shellfish", "fish"},
     "shellfish": {"shellfish"}, "shrimp": {"shellfish"}, "prawn": {"shellfish"}, "虾": {"shellfish"}, "蝦": {"shellfish"},
     "fish": {"fish"}, "鱼": {"fish"}, "魚": {"fish"},
@@ -61,7 +67,7 @@ AVOID_TAGS = {"spicy": "spicy", "辣": "spicy", "fried": "fried", "deep-fried": 
 DIETS = {
     "vegetarian": (MEAT_FLAGS, set()), "veggie": (MEAT_FLAGS, set()), "素食": (MEAT_FLAGS, set()),
     "吃素": (MEAT_FLAGS, set()), "vegan": (MEAT_FLAGS | {"egg"}, set()),
-    "pescatarian": ({"pork", "beef", "chicken"}, set()),
+    "pescatarian": ({"pork", "beef", "chicken", "other_meat"}, set()),
     "mild": (set(), {"spicy"}), "not spicy": (set(), {"spicy"}), "不辣": (set(), {"spicy"}), "不吃辣": (set(), {"spicy"}),
 }
 AVOID_PATTERN = re.compile(r"^(?:no|avoid|without|not|nothing with|hold the|allergic to|allergy to|allergy:)\s+(.+)$")
@@ -143,6 +149,7 @@ def _item(dish: Dish, est: dict, portion: float) -> dict:
         "name_en": dish.name_en,
         "kb_id": est["kb_id"],
         "kb_name": est["kb_name"],
+        "confidence": est.get("confidence", "high"),
         "portion": portion,
         "portion_label": "half" if portion == 0.5 else "full",
         "kcal": r(full["kcal"]),
@@ -210,12 +217,15 @@ def goal_status(totals: dict, goals: Goals, strictness: dict | None = None) -> d
 GOAL_WORD = {"max_kcal": "calories", "min_protein_g": "protein"}
 
 
-def order_label(status: str, nutrition: dict) -> str:
-    """'Meets your goals' / 'Likely meets (protein could dip to 33 g)' / "Doesn't meet"."""
+def order_label(status: str, nutrition: dict, rough: list[str] | None = None) -> str:
+    """'Meets your goals' / 'Likely meets (protein could dip to 33 g)' / "Doesn't meet".
+    `rough` names ordered dishes with a low-confidence estimate (see LOW_CONFIDENCE)."""
     if status != "likely":
         return ORDER_LABEL[status]
     notes = [f"{GOAL_WORD[k]} {s['cautious_text'].split(',')[0]}" for k, s in nutrition.items()
              if s["status"] == "likely" and s["cautious_text"]]
+    if rough:
+        notes.append(f"rough estimate for {', '.join(rough)}")
     return ORDER_LABEL["likely"] + (f" ({'; '.join(notes)})" if notes else "")
 
 
@@ -269,6 +279,12 @@ def evaluate(items: list[dict], goals: Goals, strictness: dict | None = None) ->
     # Order status: the worst goal. An unconfirmed budget is said, but is not a failure (unchanged rule).
     statuses = [s["status"] for s in nutrition.values()] + (["fails"] if checks["budget"] == "fail" else [])
     status = min(statuses, key=STATUS_RANK.get) if statuses else "meets"
+    # A rough LLM guess can't back "Meets your goals": cap at likely. Goal statuses stay as computed,
+    # so a strict calorie cap is not turned into "fails" by the cap.
+    rough = [i["name_en"] or i["name_original"] for i in items if i.get("confidence") == LOW_CONFIDENCE]
+    capped = bool(rough) and status == "meets" and bool(statuses)
+    if capped:
+        status = "likely"
     goal_detail = dict(nutrition)
     if budget_status:
         goal_detail["budget"] = budget_status
@@ -280,7 +296,9 @@ def evaluate(items: list[dict], goals: Goals, strictness: dict | None = None) ->
         "checks": checks,
         "goal_status": goal_detail,
         "order_status": status,
-        "order_label": order_label(status, nutrition),
+        "order_label": order_label(status, nutrition, rough),
+        "low_confidence_dishes": rough,
+        "capped_by_confidence": capped,
         "has_goals": bool(statuses) or checks["budget"] == "unconfirmed",
         "feasible": not unmet,  # every goal reaches an acceptable status under GOAL_STRICTNESS
         "unmet": unmet,

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.checks import scenario_dishes, scenario_goals  # noqa: E402
+from eval.checks import scenario_dishes, scenario_fallback, scenario_goals  # noqa: E402
 from eval.fakes import cached_embedder, make_fake_llm  # noqa: E402
 from menusnap.kb import KB, USDA_RESTAURANT_REFS, full_serving_nutrition  # noqa: E402
 from menusnap.pipeline import run  # noqa: E402
@@ -37,7 +37,7 @@ def scenario_sensitivity() -> dict:
         row = {"scenario": s["id"], "expected_regular": s["expect"]["status"]}
         for p in PROFILES:
             goals = scenario_goals(s).model_copy(update={"portion_profile": p})
-            r = run(make_fake_llm(embedder), embedder, goals, mode="C", dishes=scenario_dishes(s))
+            r = run(make_fake_llm(embedder), embedder, goals, mode="C", dishes=scenario_dishes(s), fallback=scenario_fallback(s))
             rec = r.get("recommendation") or {}
             row[p] = {
                 "status": (r.get("optimizer") or {}).get("status"),

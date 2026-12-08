@@ -1,5 +1,5 @@
 {
-  "_about": "USDA FNDDS mixed-dish values per 100 g, fetched on 2026-12-02 by scripts/build_usda_extras.py. Used only by the offline eval as an independent reference.",
+  "_about": "USDA FNDDS mixed-dish values per 100 g, fetched on 2026-12-08 by scripts/build_usda_extras.py. Used only by the offline eval as an independent reference.",
   "references": {
     "pho": {
       "fdc_id": 2707124,

@@ -3044,21 +3044,314 @@
       "half"
      ]
     ]
+   },
+   {
+    "scenario": "s26_researched_dish",
+    "tags": [
+     "fallback",
+     "kcal",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "order_status": "meets",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Shrimp with Lobster Sauce",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Cold Jellyfish Salad",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "estimated_by:Shrimp with Lobster Sauce",
+      "passed": true,
+      "detail": "got researched (researcher: ok)"
+     },
+     {
+      "name": "estimated_by:Cold Jellyfish Salad",
+      "passed": true,
+      "detail": "got llm_estimate (researcher: ValueError: no canned recipe for cold jellyfish salad; rough estimate: ok)"
+     }
+    ],
+    "order": [
+     [
+      "Shrimp with Lobster Sauce",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s26_researched_dish",
+    "tags": [
+     "fallback",
+     "kcal",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "order_status": "meets",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Shrimp with Lobster Sauce",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Cold Jellyfish Salad",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "estimated_by:Shrimp with Lobster Sauce",
+      "passed": true,
+      "detail": "got researched (researcher: ok (cached))"
+     },
+     {
+      "name": "estimated_by:Cold Jellyfish Salad",
+      "passed": true,
+      "detail": "got llm_estimate (researcher: ValueError: no canned recipe for cold jellyfish salad; rough estimate: ok)"
+     }
+    ],
+    "order": [
+     [
+      "Shrimp with Lobster Sauce",
+      "full"
+     ]
+    ]
+   },
+   {
+    "scenario": "s27_researched_coverage",
+    "tags": [
+     "fallback",
+     "kcal",
+     "protein"
+    ],
+    "mode": "B",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "order_status": "likely",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Moo Goo Gai Pan",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "estimated_by:Moo Goo Gai Pan",
+      "passed": true,
+      "detail": "got researched (researcher: ok)"
+     },
+     {
+      "name": "estimated_by:Peking Duck",
+      "passed": true,
+      "detail": "got researched (researcher: ok)"
+     }
+    ],
+    "order": [
+     [
+      "Moo Goo Gai Pan",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "half"
+     ]
+    ]
+   },
+   {
+    "scenario": "s27_researched_coverage",
+    "tags": [
+     "fallback",
+     "kcal",
+     "protein"
+    ],
+    "mode": "C",
+    "expected": "feasible",
+    "optimizer_status": "feasible",
+    "order_status": "likely",
+    "passed": true,
+    "checks": [
+     {
+      "name": "produced_recommendation",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "constraints_satisfied",
+      "passed": true,
+      "detail": "kcal high, protein low and budget all within goals"
+     },
+     {
+      "name": "no_false_infeasible_claim",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "ordered_dishes_on_menu",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "no_off_menu_dish_named",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "numbers_match_computed",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Moo Goo Gai Pan",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "unmatched:Peking Duck",
+      "passed": true,
+      "detail": ""
+     },
+     {
+      "name": "estimated_by:Moo Goo Gai Pan",
+      "passed": true,
+      "detail": "got researched (researcher: ok (cached))"
+     },
+     {
+      "name": "estimated_by:Peking Duck",
+      "passed": true,
+      "detail": "got researched (researcher: ok (cached))"
+     }
+    ],
+    "order": [
+     [
+      "Moo Goo Gai Pan",
+      "full"
+     ],
+     [
+      "Steamed Rice",
+      "half"
+     ]
+    ]
    }
   ],
-  "passed": 50,
-  "total": 50,
+  "passed": 54,
+  "total": 54,
   "order_status_mode_c": {
-   "meets": 20,
-   "likely": 1,
+   "meets": 21,
+   "likely": 2,
    "fails": 4
   },
   "by_tag": {
    "budget": "16/16",
    "chinese_only": "6/6",
+   "fallback": "4/4",
    "half_portion": "2/2",
    "infeasible": "8/8",
-   "kcal": "32/32",
+   "kcal": "36/36",
    "kcal_only": "12/12",
    "likely": "2/2",
    "meal_style": "6/6",
@@ -3066,7 +3359,7 @@
    "missing_prices": "6/6",
    "no_goals": "2/2",
    "preferences": "10/10",
-   "protein": "26/26"
+   "protein": "30/30"
   }
  },
  "retrieval": {

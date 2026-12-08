@@ -14,6 +14,8 @@ STATUS_WORDING = """Status wording (when you mention the status, use exactly the
 - "Meets your goals": every goal holds even at the cautious end of its range.
 - "Likely meets": the typical estimate meets every goal, but the cautious end of a range does not,
   e.g. "Likely meets (protein could dip to 33 g)". Never call a "likely" goal "met" or "guaranteed".
+  An order that includes a dish with a rough (low-confidence) estimate is at best "Likely meets",
+  even when every goal holds: say the dish's numbers are a rough estimate.
 - "Doesn't meet": a goal fails; say which one and by how much (use trade_offs)."""
 
 RULES = """Rules:
@@ -42,7 +44,8 @@ preferences clearly favour another) and explain it in plain, friendly language.
 - Each option has order_status, order_label and goal_status (meets / likely / fails per goal),
   computed by Python: copy them into claims, never recompute them. The calorie cap is strict (it
   must hold at the high kcal estimate); the protein goal accepts "likely" (typical estimate meets
-  it, low estimate may not).
+  it, low estimate may not). order_status is capped at "likely" when an ordered dish has a rough
+  estimate (low_confidence_dishes), even if every goal_status is "meets": copy order_status as given.
 - If status is "infeasible", no option meets every goal: say which goals are not met, using the
   trade_offs and why_infeasible text.
 """ + RULES
@@ -53,7 +56,8 @@ serving; a half portion is half of those numbers but costs the full price. Order
 each as "half" or "full".
 - Goal status: a goal "meets" if it holds at the cautious end (HIGH kcal <= cap; LOW protein >=
   goal), is "likely" if only the typical estimate holds, and "fails" otherwise. The calorie cap is
-  strict: a "likely" kcal cap counts as "fails". overall is the worst status of the goals.
+  strict: a "likely" kcal cap counts as "fails". overall is the worst status of the goals, but at
+  most "likely" if any dish you order has "confidence": "low" (a rough estimate).
 - The budget is confirmed only if every ordered dish has a price.
 - Respect the preferences (e.g. "no pork", "vegetarian") using each dish's `contains` list.
 - Dishes with "estimate": null have no nutrition data: do not order them.
@@ -71,6 +75,7 @@ def _compact_option(opt: dict) -> dict:
         "cost": opt["cost"],
         "order_status": opt["order_status"],
         "order_label": opt["order_label"],
+        "low_confidence_dishes": opt.get("low_confidence_dishes", []),
         "has_goals": opt["has_goals"],
         "goal_status": {k: {f: v[f] for f in ("status", "goal", "low", "typical", "high", "cautious_text") if f in v} | (
                             {"text": v["text"]} if "text" in v else {}) for k, v in opt["goal_status"].items()},
@@ -107,6 +112,7 @@ def menu_payload(goals: Goals, dishes, records: dict[str, dict]) -> dict:
                 "full_order_grams": {"low": full["grams"]["low"], "high": full["grams"]["high"]},
                 "contains": est["contains"],
                 "tags": est["tags"],
+                "confidence": est.get("confidence", "high"),
             }
         rows.append(row)
     return {"goals": goals.model_dump(), "menu": rows}
@@ -136,6 +142,10 @@ def plain_explanation(option: dict) -> str:
         return "No goals were set, so this is the order that fits your preferences best under these estimates."
     if status == "meets":
         return "Meets your goals under these estimates, even at the cautious end of each range."
+    if status == "likely" and option.get("capped_by_confidence"):
+        names = " and ".join(option.get("low_confidence_dishes", []))
+        return (f"Likely meets your goals: the estimates reach every goal, but {names} only has a rough "
+                f"estimate, so the totals are less certain.")
     if status == "likely":
         likely = [("protein" if k == "min_protein_g" else "calories") for k, v in option.get("goal_status", {}).items()
                   if v.get("status") == "likely"]

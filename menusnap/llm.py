@@ -74,6 +74,7 @@ class Reply:
     content: str | None
     tool_calls: list[ToolCall]
     raw_message: Any = None  # the provider message, to send back in a tool conversation
+    grounding: list = field(default_factory=list)  # Vertex grounding metadata (Google Search), if any
 
 
 class LLM:
@@ -85,12 +86,12 @@ class LLM:
         self.location = location
 
     def chat(self, trace: Trace, stage: str, messages: list[dict], response_format: type[BaseModel] | None = None,
-             tools: list[dict] | None = None, tool_choice: str | None = None) -> Reply:
+             tools: list[dict] | None = None, tool_choice: str | None = None, timeout: float | None = None) -> Reply:
         import litellm
 
         litellm.drop_params = True  # drop any parameter a model does not support instead of failing
         # Vertex latency varies a lot; a stuck call becomes an LLMError the pipeline can handle.
-        kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "timeout": LLM_TIMEOUT_SECONDS}
+        kwargs: dict[str, Any] = {"model": self.model, "messages": messages, "timeout": timeout or LLM_TIMEOUT_SECONDS}
         if self.model.startswith("vertex_ai/"):
             kwargs["vertex_location"] = self.location
         if response_format is not None:
@@ -116,7 +117,7 @@ class LLM:
             except json.JSONDecodeError:
                 args = {"_unparsed": tc.function.arguments}
             calls.append(ToolCall(tc.id, tc.function.name, args))
-        return Reply(message.content, calls, message)
+        return Reply(message.content, calls, message, list(getattr(response, "vertex_ai_grounding_metadata", None) or []))
 
     def message_for_history(self, reply: Reply) -> dict:
         """The assistant message to append before sending tool results back."""
@@ -134,7 +135,8 @@ class FakeLLM:
         self.handler = handler
         self.log: list[tuple[str, list[dict]]] = []
 
-    def chat(self, trace: Trace, stage: str, messages: list[dict], response_format=None, tools=None, tool_choice=None) -> Reply:
+    def chat(self, trace: Trace, stage: str, messages: list[dict], response_format=None, tools=None, tool_choice=None,
+             timeout=None) -> Reply:
         self.log.append((stage, messages))
         out = self.handler(stage, messages, response_format, tools)
         trace.calls.append(CallRecord(stage, 0.0, 0, 0))
@@ -151,7 +153,8 @@ class FakeLLM:
         return reply.raw_message
 
 
-def structured(llm, trace: Trace, stage: str, messages: list[dict], schema: type[BaseModel], retries: int = 1) -> BaseModel:
+def structured(llm, trace: Trace, stage: str, messages: list[dict], schema: type[BaseModel], retries: int = 1,
+               timeout: float | None = None) -> BaseModel:
     """Call the model with a Pydantic response_format and validate the answer.
 
     On invalid JSON the error is sent back once so the model can correct itself.
@@ -159,7 +162,7 @@ def structured(llm, trace: Trace, stage: str, messages: list[dict], schema: type
     attempt_messages = list(messages)
     last_error = ""
     for _ in range(retries + 1):
-        reply = llm.chat(trace, stage, attempt_messages, response_format=schema)
+        reply = llm.chat(trace, stage, attempt_messages, response_format=schema, **({"timeout": timeout} if timeout else {}))
         text = (reply.content or "").strip()
         if text.startswith("```"):
             text = text.strip("`").removeprefix("json").strip()

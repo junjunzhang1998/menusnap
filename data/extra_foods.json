@@ -1,5 +1,5 @@
 {
-  "_about": "Per-100g USDA values for ingredients the MenuSnap knowledge base adds to Project 1's pinned list. Fetched by FDC ID on 2026-12-02 by scripts/build_usda_extras.py.",
+  "_about": "Per-100g USDA values for ingredients the MenuSnap knowledge base adds to Project 1's pinned list. Fetched by FDC ID on 2026-12-08 by scripts/build_usda_extras.py.",
   "foods": {
     "rice noodles": {
       "fdc_id": 168914,
@@ -111,6 +111,121 @@
       "aliases": [
         "soybeans in pods",
         "毛豆"
+      ]
+    },
+    "snow peas": {
+      "fdc_id": 170010,
+      "description": "Peas, edible-podded, raw",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 42,
+        "protein_g": 2.8,
+        "carbs_g": 7.5,
+        "fat_g": 0.2
+      },
+      "aliases": [
+        "snow pea",
+        "sugar snap peas",
+        "snap peas",
+        "edible-podded peas",
+        "荷兰豆"
+      ]
+    },
+    "water chestnuts": {
+      "fdc_id": 170067,
+      "description": "Waterchestnuts, chinese, canned, solids and liquids",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 50,
+        "protein_g": 0.9,
+        "carbs_g": 12.3,
+        "fat_g": 0.1
+      },
+      "aliases": [
+        "water chestnut",
+        "sliced water chestnuts",
+        "马蹄",
+        "荸荠"
+      ]
+    },
+    "bamboo shoots": {
+      "fdc_id": 169212,
+      "description": "Bamboo shoots, canned, drained solids",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 19,
+        "protein_g": 1.7,
+        "carbs_g": 3.2,
+        "fat_g": 0.4
+      },
+      "aliases": [
+        "bamboo shoot",
+        "sliced bamboo shoots",
+        "竹笋",
+        "笋"
+      ]
+    },
+    "hoisin sauce": {
+      "fdc_id": 172886,
+      "description": "Sauce, hoisin, ready-to-serve",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 220,
+        "protein_g": 3.3,
+        "carbs_g": 44.1,
+        "fat_g": 3.4
+      },
+      "aliases": [
+        "hoisin",
+        "海鲜酱"
+      ]
+    },
+    "duck": {
+      "fdc_id": 172409,
+      "description": "Duck, domesticated, meat and skin, cooked, roasted",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 337,
+        "protein_g": 19.0,
+        "carbs_g": 0.0,
+        "fat_g": 28.4
+      },
+      "aliases": [
+        "roast duck",
+        "roasted duck",
+        "duck meat",
+        "duck with skin",
+        "鸭",
+        "烤鸭"
+      ]
+    },
+    "oyster sauce": {
+      "fdc_id": 174529,
+      "description": "Sauce, oyster, ready-to-serve",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 51,
+        "protein_g": 1.4,
+        "carbs_g": 10.9,
+        "fat_g": 0.2
+      },
+      "aliases": [
+        "蚝油"
+      ]
+    },
+    "chicken broth": {
+      "fdc_id": 174536,
+      "description": "Soup, chicken broth, ready-to-serve",
+      "data_type": "SR Legacy",
+      "per_100g": {
+        "calories_kcal": 6,
+        "protein_g": 0.6,
+        "carbs_g": 0.4,
+        "fat_g": 0.2
+      },
+      "aliases": [
+        "chicken stock",
+        "鸡汤"
       ]
     }
   }

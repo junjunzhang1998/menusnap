@@ -346,7 +346,7 @@ def verify_goal_extras(status: dict, suggestion: dict | None, items: list[dict],
         if status.get("order_status") != ev["order_status"]:
             problems.append(f"order status {status.get('order_status')} vs recomputed {ev['order_status']}")
         nutrition = {k: v for k, v in ev["goal_status"].items() if k in GOAL_WORD}
-        if status.get("order_label") != order_label(ev["order_status"], nutrition):
+        if status.get("order_label") != order_label(ev["order_status"], nutrition, ev["low_confidence_dishes"]):
             problems.append(f"label '{status.get('order_label')}' vs recomputed '{ev['order_label']}'")
         allowed = _numbers_in(ev["totals"]) | _numbers_in(goals.model_dump()) | {float(ev["cost"] or 0)}
         if goals.budget and ev["cost"] is not None:

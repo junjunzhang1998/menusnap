@@ -104,7 +104,7 @@ def test_unmatched_dishes_are_excluded(fake_llm, embedder):
 
 
 @pytest.mark.parametrize("prefs,flags,tags", [
-    (["vegetarian"], {"pork", "beef", "chicken", "shellfish", "fish"}, set()),
+    (["vegetarian"], {"pork", "beef", "chicken", "shellfish", "fish", "other_meat"}, set()),
     (["no peanuts"], {"peanuts"}, set()),
     (["Avoid shellfish"], {"shellfish"}, set()),
     (["不吃猪肉"], {"pork"}, set()),

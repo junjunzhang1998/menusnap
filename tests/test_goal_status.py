@@ -8,7 +8,7 @@ from itertools import combinations, product
 import pytest
 
 from conftest import ROOT, dishes_from
-from eval.checks import scenario_dishes, scenario_goals
+from eval.checks import scenario_dishes, scenario_fallback, scenario_goals
 from eval.fakes import make_fake_llm
 from menusnap import optimize as opt_mod
 from menusnap.estimate import match_and_estimate
@@ -225,7 +225,8 @@ def test_statuses_agree_with_checks_in_every_scenario(embedder):
     scenarios = json.loads((ROOT / "eval" / "scenarios.json").read_text(encoding="utf-8"))["scenarios"]
     seen = set()
     for s in scenarios:
-        r = run(make_fake_llm(embedder), embedder, scenario_goals(s), mode="C", dishes=scenario_dishes(s))
+        r = run(make_fake_llm(embedder), embedder, scenario_goals(s), mode="C", dishes=scenario_dishes(s),
+                fallback=scenario_fallback(s))
         rec = r["recommendation"]
         as_check = {"meets": "pass", "likely": "likely", "fails": "fail"}
         for goal, check in (("max_kcal", "kcal_cap"), ("min_protein_g", "protein_goal")):
@@ -407,3 +408,43 @@ def test_frontend_renders_one_status_chip_and_collapsed_details():
         assert s in page, s
     assert "goal_states" not in page and "not_guaranteed" not in page
     assert "eat the whole order" not in page and "Estimated full restaurant order" not in page
+
+
+# --- confidence cap: a low-confidence (rough LLM) estimate caps the order at "Likely meets" -----------
+
+
+def _est(kcal, protein, confidence):
+    return {"kb_id": None, "kb_name": "", "confidence": confidence,
+            "full_serving": {"grams": {"low": 250, "typical": 300, "high": 350},
+                             "kcal": dict(zip(("low", "typical", "high"), kcal)),
+                             "protein_g": dict(zip(("low", "typical", "high"), protein))}}
+
+
+@pytest.mark.parametrize("confidence, status, capped", [("high", "meets", False), ("medium", "meets", False),
+                                                        ("low", "likely", True)])
+def test_low_confidence_caps_meets_at_likely(confidence, status, capped):
+    (d,) = dishes_from([("X", "Roast Thing", 20.0)])
+    ev = evaluate([_item(d, _est((400, 500, 600), (40, 45, 50), confidence), 1)], Goals(max_kcal=800, min_protein_g=30))
+    assert {k: v["status"] for k, v in ev["goal_status"].items()} == {"max_kcal": "meets", "min_protein_g": "meets"}
+    assert ev["order_status"] == status and ev["capped_by_confidence"] is capped and ev["feasible"]
+    assert ev["order_label"] == ("Likely meets (rough estimate for Roast Thing)" if capped else "Meets your goals")
+
+
+def test_low_confidence_never_upgrades_or_turns_a_strict_goal_into_a_failure():
+    (d,) = dishes_from([("X", "Roast Thing", 20.0)])
+    # likely stays likely (the rough dish is named alongside the cautious-end note)
+    ev = evaluate([_item(d, _est((400, 500, 600), (25, 35, 45), "low"), 1)], Goals(max_kcal=800, min_protein_g=30))
+    assert ev["order_status"] == "likely" and not ev["capped_by_confidence"]
+    assert ev["order_label"] == "Likely meets (protein could dip to 25 g; rough estimate for Roast Thing)"
+    # fails stays fails
+    ev = evaluate([_item(d, _est((700, 900, 1100), (40, 45, 50), "low"), 1)], Goals(max_kcal=800))
+    assert ev["order_status"] == "fails"
+    # the calorie cap itself stays "meets": the cap is on the order, not the strict goal
+    ev = evaluate([_item(d, _est((400, 500, 600), (40, 45, 50), "low"), 1)], Goals(max_kcal=800))
+    assert ev["goal_status"]["max_kcal"]["status"] == "meets" and ev["order_status"] == "likely"
+
+
+def test_no_goals_is_not_capped():
+    (d,) = dishes_from([("X", "Roast Thing", 20.0)])
+    ev = evaluate([_item(d, _est((400, 500, 600), (40, 45, 50), "low"), 1)], Goals())
+    assert ev["order_status"] == "meets" and not ev["capped_by_confidence"]

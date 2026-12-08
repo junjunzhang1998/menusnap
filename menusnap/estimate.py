@@ -49,6 +49,8 @@ def _estimate_for(kb_id: str, portion_profile: str = "regular") -> dict:
         "contains": entry["contains"],
         "vegetarian": entry["vegetarian"],
         "full_serving": numbers,
+        "confidence": "high",
+        "sources": [],
     }
 
 

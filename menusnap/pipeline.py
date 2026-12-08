@@ -12,6 +12,7 @@ import re
 import time
 
 from menusnap.estimate import match_and_estimate
+from menusnap.fallback import fill_missing
 from menusnap.generate import fallback_output, generate, menu_payload, options_payload, plain_explanation
 from menusnap.llm import LLMError, Trace
 from menusnap.optimize import gap_suggestion, optimize
@@ -75,12 +76,13 @@ def _estimates_view(dishes: list[Dish], records: dict) -> list[dict]:
         est = rec.get("estimate")
         row = {"dish_id": d.id, "name_original": d.name_original, "name_en": d.name_en, "price": d.price,
                "method": rec.get("method"), "caveat": rec.get("caveat", ""), "candidates": rec.get("candidates", []),
-               "reason": rec.get("reason", "")}
+               "reason": rec.get("reason", ""), "fallback_trail": rec.get("fallback_trail", [])}
         if est:
             full = est["full_serving"]
             row.update({
                 "kb_id": est["kb_id"], "kb_name": est["kb_name"], "kb_name_zh": est["kb_name_zh"],
                 "contains": est["contains"], "vegetarian": est["vegetarian"],
+                "confidence": est.get("confidence", "high"), "sources": est.get("sources", []),
                 "full_serving": {"kcal": {k: round(v) for k, v in full["kcal"].items()},
                                  "protein_g": {k: round(v) for k, v in full["protein_g"].items()},
                                  "grams": full["grams"]},
@@ -109,6 +111,8 @@ def _recommendation(output, report: dict, opt_result: dict | None) -> dict:
         "checks": rec.get("checks"),
         "order_status": rec.get("order_status"),
         "order_label": rec.get("order_label"),
+        "low_confidence_dishes": rec.get("low_confidence_dishes", []),
+        "capped_by_confidence": rec.get("capped_by_confidence", False),
         "has_goals": rec.get("has_goals"),
         "goal_status": rec.get("goal_status", {}),
         "unmet": rec.get("unmet", []),
@@ -124,8 +128,12 @@ def _recommendation(output, report: dict, opt_result: dict | None) -> dict:
 
 
 def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, image: bytes | None = None,
-        mime: str = "image/png", dishes: list[Dish] | None = None, retrieval_mode: str = "hybrid") -> dict:
-    """Run the whole pipeline. Pass `dishes` to skip parsing (used by the eval)."""
+        mime: str = "image/png", dishes: list[Dish] | None = None, retrieval_mode: str = "hybrid",
+        fallback: bool = True) -> dict:
+    """Run the whole pipeline. Pass `dishes` to skip parsing (used by the eval).
+
+    fallback: estimate dishes with no knowledge-base match (recipe researcher, then a rough LLM
+    estimate; menusnap/fallback.py). With False they are left out, as before."""
     mode = mode.upper()
     if mode not in ("A", "B", "C"):
         raise ValueError("mode must be A, B or C")
@@ -164,6 +172,9 @@ def run(llm, embedder, goals: Goals, mode: str = "C", text: str | None = None, i
     with Timer(trace, "estimate"):
         records = match_and_estimate(dishes, llm, embedder, trace, retrieval_mode=retrieval_mode,
                                      portion_profile=goals.portion_profile)
+    if fallback:
+        with Timer(trace, "fallback"):
+            result["fallback"] = fill_missing(dishes, records, llm, trace, portion_profile=goals.portion_profile)
     dishes = english_names(dishes, records)
     result["menu"]["dishes"] = [d.model_dump() for d in dishes]
     result["estimates"] = _estimates_view(dishes, records)

@@ -2,9 +2,9 @@
 
 No network and no real LLM: the matcher, generator and critic are the deterministic stand-ins in `eval/fakes.py`. This measures the Python parts (matching rules, estimates, optimizer, verify_order). The LLM's own behavior is measured by `eval/run_live.py`.
 
-## Scenarios: 50/50 runs pass every check (modes B and C)
+## Scenarios: 54/54 runs pass every check (modes B and C)
 
-Goal status rule: calorie cap strict (high estimate <= cap), protein typical (typical estimate >= goal; "likely" when only the typical estimate reaches it). Mode C order status: meets 20, likely 1, fails 4.
+Goal status rule: calorie cap strict (high estimate <= cap), protein typical (typical estimate >= goal; "likely" when only the typical estimate reaches it). Mode C order status: meets 21, likely 2, fails 4.
 
 | scenario | mode | expected | optimizer | status | pass | order | failed checks |
 |---|---|---|---|---|---|---|---|
@@ -58,8 +58,12 @@ Goal status rule: calorie cap strict (high estimate <= cap), protein typical (ty
 | s24_large_menu | C | feasible | feasible | meets | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
 | s25_likely_protein | B | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
 | s25_likely_protein | C | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
+| s26_researched_dish | B | feasible | feasible | meets | yes | full Shrimp with Lobster Sauce |  |
+| s26_researched_dish | C | feasible | feasible | meets | yes | full Shrimp with Lobster Sauce |  |
+| s27_researched_coverage | B | feasible | feasible | likely | yes | full Moo Goo Gai Pan, half Steamed Rice |  |
+| s27_researched_coverage | C | feasible | feasible | likely | yes | full Moo Goo Gai Pan, half Steamed Rice |  |
 
-Pass rate by tag: budget 16/16, chinese_only 6/6, half_portion 2/2, infeasible 8/8, kcal 32/32, kcal_only 12/12, likely 2/2, meal_style 6/6, membership 2/2, missing_prices 6/6, no_goals 2/2, preferences 10/10, protein 26/26
+Pass rate by tag: budget 16/16, chinese_only 6/6, fallback 4/4, half_portion 2/2, infeasible 8/8, kcal 36/36, kcal_only 12/12, likely 2/2, meal_style 6/6, membership 2/2, missing_prices 6/6, no_goals 2/2, preferences 10/10, protein 30/30
 
 ## Retrieval (55 menu-style queries with a knowledge-base answer)
 

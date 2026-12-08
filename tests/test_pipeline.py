@@ -5,7 +5,7 @@ import json
 import pytest
 
 from conftest import dishes_from, load_scenarios
-from eval.checks import run_checks, scenario_dishes, scenario_goals
+from eval.checks import run_checks, scenario_dishes, scenario_fallback, scenario_goals
 from eval.fakes import make_fake_llm
 from menusnap.generate import fallback_output
 from menusnap.llm import FakeLLM, ToolCall
@@ -149,6 +149,7 @@ def test_goals_written_in_text_fill_empty_fields(embedder):
 
 @pytest.mark.parametrize("scenario", load_scenarios(), ids=lambda s: s["id"])
 def test_offline_scenarios_pass_in_mode_c(scenario, embedder):
-    r = run(make_fake_llm(embedder), embedder, scenario_goals(scenario), mode="C", dishes=scenario_dishes(scenario))
+    r = run(make_fake_llm(embedder), embedder, scenario_goals(scenario), mode="C", dishes=scenario_dishes(scenario),
+            fallback=scenario_fallback(scenario))
     failed = [c for c in run_checks(scenario, r) if not c["passed"]]
     assert not failed, failed

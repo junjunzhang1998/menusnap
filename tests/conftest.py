@@ -29,6 +29,15 @@ def no_network(monkeypatch):
     monkeypatch.setattr(litellm, "embedding", blocked)
 
 
+@pytest.fixture(autouse=True)
+def clear_research_cache():
+    """The researcher caches recipes per dish name for the process; tests start empty."""
+    from menusnap.agents import researcher
+    researcher.clear_cache()
+    yield
+    researcher.clear_cache()
+
+
 @pytest.fixture(scope="session")
 def embedder():
     return cached_embedder()

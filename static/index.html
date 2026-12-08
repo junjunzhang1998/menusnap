@@ -71,6 +71,12 @@ h1 span { color: var(--accent); }
 .dish .zh { display: block; font-size: 14px; color: var(--muted); }
 .dish .item-stats { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .dish .item-stats em { font-style: normal; opacity: .8; }
+.est-tag { display: inline-block; margin-left: 8px; vertical-align: 2px; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.est-tag.researched { border-color: #6b8fd6; color: #3d63b0; }
+.est-tag.rough { border-color: #d6a35b; color: #9a6a1f; }
+.dish details.sub { margin-top: 2px; }
+.dish details.sub ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+.dish details.sub a { color: inherit; word-break: break-all; }
 .badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); text-align: center; white-space: nowrap; min-width: 92px; }
 .badge.half { border-color: var(--accent); color: var(--accent); }
 .price { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
@@ -446,15 +452,24 @@ function mainCard(d, c, isRecommended) {
   const gs = c.goal_status || {}, t = c.totals || {}, cls = statusClass(c);
   let h = `<div class="status-row"><span class="status ${cls}">${STATUS_ICON[cls]} ${esc(statusText(c))}</span>
     <span class="status-note">${isRecommended ? "" : `Option ${esc(c.rank)} (swapped in) · `}under the current estimates · ${esc(profileLabel(d))} portions</span></div>`;
+  if (c.capped_by_confidence) h += `<p class="status-note prose">Every goal holds on these numbers, but ${esc((c.low_confidence_dishes || []).join(" and "))} only has a rough estimate, so this is "Likely meets" rather than "Meets your goals".</p>`;
   h += `<ul class="order">`;
+  const estById = Object.fromEntries((d.estimates || []).map((e) => [e.dish_id, e]));
   for (const it of c.items || []) {
     const zh = it.name_original && it.name_original !== it.name_en ? `<span class="zh">${esc(it.name_original)}</span>` : "";
     const half = it.portion === 0.5;
     const nut = [it.kcal && `🔥 ~${it.kcal.typical} kcal`, it.protein_g && `💪 ~${it.protein_g.typical} g protein`].filter(Boolean);
     const stats = nut.length ? `<span class="item-stats">${nut.join(" · ")}${half ? " <em>(your half)</em>" : ""}</span>` : "";
+    const e = estById[it.dish_id] || {};
+    const tag = e.method === "researched" ? `<span class="est-tag researched" title="Not in the recipe database: recipe found by web search, nutrition totalled from USDA data">researched</span>`
+      : e.method === "llm_estimate" ? `<span class="est-tag rough" title="Not in the recipe database: rough model estimate, not computed from a recipe">rough estimate</span>` : "";
+    const srcs = (e.sources || []).map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a> <small>(${esc(s.kind)})</small></li>`).join("");
+    const details = tag ? `<details class="sub"><summary>Show details</summary><ul>
+      <li>Confidence: ${esc(e.confidence || "")}. ${e.method === "researched" ? "A typical recipe was found with Google Search; Python added up the ingredients from USDA data." : "The model estimated these numbers directly; no recipe was used."}</li>
+      ${srcs || (e.method === "researched" ? "<li>No source URLs were returned.</li>" : "")}</ul></details>` : "";
     const price = it.price == null ? `<small>price not listed</small>` : `${money(it.price)}${half ? "<small>full price</small>" : ""}`;
     h += `<li><span class="badge ${half ? "half" : ""}">${half ? "Half portion" : "Full portion"}</span>
-      <span class="dish"><span class="en">${esc(dishName(it))}</span>${zh}${stats}</span><span class="price">${price}</span></li>`;
+      <span class="dish"><span class="en">${esc(dishName(it))}${tag}</span>${zh}${stats}${details}</span><span class="price">${price}</span></li>`;
   }
   h += `</ul><div class="stats">`;
   h += statBox("🔥 Calories", t.kcal, " kcal", gs.max_kcal, "No calorie cap set");
@@ -522,15 +537,19 @@ function stepMenu(d) {
 }
 
 function stepRecipes(d) {
-  const how = { p1_recipe_alias: "Project 1 recipe (name match)", kb_exact_alias: "exact name in knowledge base", hybrid_rag: "hybrid RAG + LLM matcher" };
+  const how = { p1_recipe_alias: "Project 1 recipe (name match)", kb_exact_alias: "exact name in knowledge base", hybrid_rag: "hybrid RAG + LLM matcher",
+                researched: "no KB match → recipe researcher (Google Search)", llm_estimate: "no KB match → rough LLM estimate" };
   let h = `<div class="step"><h4>2 · Retrieved recipes (hybrid RAG)</h4>
     <p class="muted">Each dish is matched to one of 41 recipes. Known names match directly; otherwise dense (multilingual embeddings) and keyword search are fused with reciprocal rank fusion (RRF), and an LLM picks the right candidate or says "none".</p>
     <div class="scroll"><table><thead><tr><th>Menu dish</th><th>Matched recipe</th><th>How</th><th>Recipe source</th></tr></thead><tbody>`;
   for (const e of d.estimates || []) {
     const cands = (e.candidates || []).map((c) => `${esc(pretty(c.kb_id))} <small>(RRF ${c.rrf}${c.dense_score != null ? `, dense ${c.dense_score}` : ""}${c.keyword_score != null ? `, keyword ${c.keyword_score}` : ""})</small>`);
+    const trail = (e.fallback_trail || []).length ? `<br><small>Fallback: ${esc(e.fallback_trail.join(" → "))}</small>` : "";
     const matched = e.kb_id
       ? `${esc(e.kb_name)}${e.caveat ? `<br><small>${esc(e.caveat)}</small>` : ""}`
-      : `<i>no match</i><br><small>${esc(e.reason)}</small>`;
+      : e.full_serving
+        ? `<i>${e.method === "researched" ? "researched recipe" : "rough estimate"}</i> (confidence ${esc(e.confidence)})<br><small>KB: ${esc(e.reason || "no match")}</small>${trail}`
+        : `<i>no match</i><br><small>${esc(e.reason)}</small>${trail}`;
     h += `<tr><td>${esc(dishName(e))}${e.name_en !== e.name_original ? `<br><small>${esc(e.name_original)}</small>` : ""}</td>
       <td>${matched}${cands.length ? `<details class="sub"><summary>${cands.length} retrieved candidates</summary>${cands.join("<br>")}</details>` : ""}</td>
       <td>${esc(how[e.method] || e.method)}</td><td>${e.basis ? esc(e.basis) : "–"}</td></tr>`;
@@ -548,7 +567,8 @@ function stepNutrition(d) {
       `<li>USDA ${esc(r.match_quality)} reference: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.description)} (FDC ${r.fdc_id})</a>${r.order_grams ? ` — one order ${r.order_grams} g (${r.order_samples} samples), about ${r.per_order.kcal} kcal and ${r.per_order.protein_g} g protein` : " — no order weight"}. ${esc(r.limitations)} Calibration reference only, not a check of this restaurant.</li>`).join("");
     const portionNote = p.category
       ? `<li>Portion category: ${esc(p.category.replaceAll("_", " "))}, ×${p.factor} for ${esc(profileLabel(d))}. ${esc(p.basis)}</li>` : "";
-    h += `<tr><td>${esc(dishName(e))}<details class="sub"><summary>assumptions and sources</summary><ul class="plain">${portionNote}${refs}${(e.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul><small>${esc(e.label)}</small></details></td>
+    const srcs = (e.sources || []).map((x) => `<li>Recipe source (${esc(x.kind)}): <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title || x.url)}</a></li>`).join("");
+    h += `<tr><td>${esc(dishName(e))}${e.confidence && e.confidence !== "high" ? ` <small>(confidence ${esc(e.confidence)})</small>` : ""}<details class="sub"><summary>assumptions and sources</summary><ul class="plain">${portionNote}${refs}${srcs}${(e.assumptions || []).map((a) => `<li>${esc(a)}</li>`).join("")}</ul><small>${esc(e.label)}</small></details></td>
       <td>${f.grams.low}–${f.grams.high} g<br><small>${refs ? "USDA reference available" : "assumption"}</small></td><td>${range3(f.kcal, "")}</td><td>${range3(f.protein_g, "")}</td></tr>`;
   }
   return h + `</tbody></table></div></div>`;

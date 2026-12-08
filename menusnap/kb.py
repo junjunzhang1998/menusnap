@@ -80,7 +80,9 @@ CONTAINS_RULES = {
     "soy": ["soy sauce", "tofu", "miso", "edamame", "gochujang"],
     "gluten": ["wheat", "flour", "soy sauce", "gochujang"],
 }
-MEAT_FLAGS = {"pork", "beef", "chicken", "shellfish", "fish"}
+# "other_meat" (duck, lamb, ...) never comes from a knowledge-base recipe; researched and LLM-estimated
+# dishes can carry it (menusnap/agents/researcher.py), and it still makes a dish not vegetarian.
+MEAT_FLAGS = {"pork", "beef", "chicken", "shellfish", "fish", "other_meat"}
 
 
 def _contains(recipe: dict, tags: list[str]) -> list[str]:

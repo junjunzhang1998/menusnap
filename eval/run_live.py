@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.checks import run_checks, says_infeasible, scenario_dishes, scenario_goals  # noqa: E402
+from eval.checks import run_checks, says_infeasible, scenario_dishes, scenario_fallback, scenario_goals  # noqa: E402
 from eval.extraction import score_extraction  # noqa: E402
 from menusnap.estimate import match_and_estimate  # noqa: E402
 from menusnap.llm import EMBEDDING_MODEL, LLM, MODEL, Trace, VertexEmbedder  # noqa: E402
@@ -40,7 +40,8 @@ RESULTS = EVAL_DIR / "results"
 def one_run(llm, embedder, scenario: dict, mode: str) -> dict:
     start = time.perf_counter()
     try:
-        result = run(llm, embedder, scenario_goals(scenario), mode=mode, dishes=scenario_dishes(scenario))
+        result = run(llm, embedder, scenario_goals(scenario), mode=mode, dishes=scenario_dishes(scenario),
+                     fallback=scenario_fallback(scenario))
         error = None
     except Exception as e:  # keep going; an error is a result too
         result, error = {"status": "error", "message": f"{type(e).__name__}: {e}"}, traceback.format_exc(limit=2)
@@ -57,6 +58,10 @@ def one_run(llm, embedder, scenario: dict, mode: str) -> dict:
         "status": result.get("status"), "error": error or (result.get("message") if result.get("status") != "ok" else None),
         "seconds": seconds, "tokens": (result.get("trace") or {}).get("total_tokens", 0),
         "llm_calls": (result.get("trace") or {}).get("llm_calls", 0),
+        # Extra cost of the no-KB-match fallback (researcher + rough estimate) in this run.
+        "fallback": result.get("fallback") or {},
+        "fallback_tokens": (result.get("fallback") or {}).get("tokens", 0),
+        "estimated_by": {e["name_en"]: e.get("method") for e in result.get("estimates", []) if not e.get("kb_id")},
         "order": [(i["name_en"], i["portion_label"]) for i in rec.get("items", [])],
         "unmet": rec.get("unmet"),
         "order_status": rec.get("order_status"),
@@ -66,7 +71,8 @@ def one_run(llm, embedder, scenario: dict, mode: str) -> dict:
         "false_infeasible_claim": expected == "feasible" and says_infeasible(result),
         "hallucinated_dish": bool((result.get("metrics") or {}).get("hallucinated_dish_ids")) or
                              bool((result.get("metrics") or {}).get("off_menu_named")),
-        "ordered_unestimated_dish": any(i in est and not est[i].get("kb_id") for i in ordered),
+        "ordered_unestimated_dish": any(i in est and not est[i].get("full_serving") for i in ordered),
+        "ordered_fallback_dish": [est[i]["name_en"] for i in ordered if i in est and est[i].get("method") in ("researched", "llm_estimate")],
         "avoid_violation": any(not c["passed"] for c in critic.get("checks", []) if c["name"] == "respects_avoid_preferences"),
         "mismatched_numbers": mism,
         "verify_passed": critic.get("passed"),
@@ -112,6 +118,9 @@ def summarize(rows: list[dict]) -> dict:
             "latency_max_s": secs[-1],
             "tokens_mean": round(statistics.mean(r["tokens"] for r in rs)),
             "llm_calls_mean": round(statistics.mean(r["llm_calls"] for r in rs), 1),
+            "kb_fallback_runs": sum(bool(r["fallback"].get("attempted")) for r in rs),
+            "fallback_tokens_mean": round(statistics.mean(r["fallback_tokens"] for r in rs)),
+            "fallback_tokens_mean_when_used": round(statistics.mean([r["fallback_tokens"] for r in rs if r["fallback"].get("attempted")] or [0])),
         }
         if mode == "C":
             out[mode]["revisions_mean"] = round(statistics.mean(r["revisions"] or 0 for r in rs), 2)
@@ -205,12 +214,25 @@ def to_markdown(meta, summary, rows, matcher, extraction) -> str:
         row("Latency max (s)", "latency_max_s", str)
         row("Tokens per run (mean)", "tokens_mean", str)
         row("LLM calls per run (mean)", "llm_calls_mean", str)
+        row("Runs that used the no-KB-match fallback", "kb_fallback_runs", str)
+        row("Fallback tokens per run (mean, all runs)", "fallback_tokens_mean", str)
+        row("Fallback tokens per run (mean, runs that used it)", "fallback_tokens_mean_when_used", str)
         row("Errors", "errors", str)
         if "C" in summary:
             c = summary["C"]
             L += ["", f"Mode C: {c['runs_revised']} runs revised (mean {c['revisions_mean']} revisions), "
                       f"{c['fallback_runs']} fell back to the deterministic summary, verify_order called by the model "
                       f"itself in {fmt(c['tool_called_by_model'])} runs (otherwise the harness ran it)."]
+        fb = [r for r in rows if r["fallback"].get("attempted")]
+        if fb:
+            L += ["", "### No-KB-match fallback (recipe researcher -> rough LLM estimate)", "",
+                  "| scenario | mode | dishes -> method | researched / rough / unestimated | cache hits | extra tokens | extra calls | ordered |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for r in fb:
+                f = r["fallback"]
+                L.append(f"| {r['scenario']} | {r['mode']} | {', '.join(f'{k} -> {v}' for k, v in r['estimated_by'].items())} | "
+                         f"{f.get('researched')} / {f.get('rough')} / {f.get('unestimated')} | {f.get('cache_hits')} | "
+                         f"{r['fallback_tokens']} | {f.get('llm_calls')} | {', '.join(r['ordered_fallback_dish']) or '-'} |")
         L += ["", "### Failures by run", "", "| scenario | mode | order | failed checks | mismatched numbers |", "|---|---|---|---|---|"]
         for r in rows:
             if not r["all_checks_pass"] or r["mismatched_numbers"]:
@@ -258,7 +280,8 @@ def main() -> None:
             for r in pool.map(lambda job: one_run(llm, embedder, *job), jobs):
                 rows.append(r)
                 print(f"{r['scenario']:<30} {r['mode']} checks={'pass' if r['all_checks_pass'] else 'FAIL'} "
-                      f"mismatch={len(r['mismatched_numbers'])} {r['seconds']}s {r['tokens']} tok")
+                      f"mismatch={len(r['mismatched_numbers'])} {r['seconds']}s {r['tokens']} tok"
+                      + (f" (fallback {r['fallback_tokens']} tok: {r['estimated_by']})" if r["fallback"].get("attempted") else ""))
         summary = summarize(rows)
     matcher = None if args.skip_matcher else eval_matcher(llm, embedder)
     extraction = None if args.skip_extraction else eval_extraction(llm)
