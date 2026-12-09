@@ -1,5 +1,7 @@
 """Shared test helpers. Every test runs offline: FakeLLM, cached vectors, committed snapshots."""
 
+import os
+os.environ.setdefault("MENUSNAP_WARMUP", "0")  # no background researcher call from app startup in tests
 import json
 import sys
 from pathlib import Path
@@ -31,11 +33,14 @@ def no_network(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def clear_research_cache():
-    """The researcher caches recipes per dish name for the process; tests start empty."""
+    """The researcher caches recipes per dish name for the process; tests start empty and warm
+    (8 s researcher timeout; the cold-start test marks the process cold itself)."""
     from menusnap.agents import researcher
     researcher.clear_cache()
+    researcher.reset_first_call(True)
     yield
     researcher.clear_cache()
+    researcher.reset_first_call(True)
 
 
 @pytest.fixture(scope="session")

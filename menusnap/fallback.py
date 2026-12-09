@@ -6,19 +6,25 @@ Each step has an 8 s timeout; any error drops to the next step without a user-fa
 reason is kept in the record's `fallback_trail` for the technical view). A dish that fails every
 step keeps `estimate: None` and is left out, as before.
 
-Researcher calls run in parallel (one per dish); the rough estimate is one batched call.
+Researcher calls run in parallel (one per dish); the rough estimate is one batched call, retried
+once on a temporary provider error (5xx, rate limit) if at least MIN_RETRY_SECONDS of its 8 s are left.
+The trail keeps each step's real error text. The researcher's first call in a process gets 15 s
+(see researcher.current_timeout).
 """
 
 import json
+import time
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from pydantic import BaseModel, Field
 
 from menusnap.agents import researcher
 from menusnap.kb import ASSUMPTION_LABEL, MEAT_FLAGS, PORTION_CATEGORIES, PORTION_PROFILES
-from menusnap.llm import Trace, structured
+from menusnap.llm import Trace, is_transient, structured
 from menusnap.schemas import Dish
 
 ROUGH_TIMEOUT_SECONDS = 8.0
+MIN_RETRY_SECONDS = 1.0  # a retry needs at least this much of the 8 s left
+TRAIL_TEXT_CHARS = 200
 MAX_KCAL_PER_ORDER = 3000
 MAX_PROTEIN_PER_ORDER = 200
 
@@ -81,6 +87,23 @@ def _rough_to_estimate(r: RoughEstimate, profile: str) -> dict | None:
     }
 
 
+def _short(e: BaseException) -> str:
+    return " ".join(str(e).split())[:TRAIL_TEXT_CHARS] or type(e).__name__
+
+
+def _rough_call(llm, trace: Trace, messages: list[dict]) -> RoughEstimates:
+    """One rough-estimate call; on a temporary error (5xx, rate limit) one retry, only if at least
+    MIN_RETRY_SECONDS of the ROUGH_TIMEOUT_SECONDS budget is left. The retry gets only what is left."""
+    deadline = time.monotonic() + ROUGH_TIMEOUT_SECONDS
+    try:
+        return structured(llm, trace, "rough_estimate", messages, RoughEstimates, retries=0, timeout=ROUGH_TIMEOUT_SECONDS)
+    except Exception as e:
+        left = deadline - time.monotonic()
+        if not is_transient(e) or left < MIN_RETRY_SECONDS:
+            raise
+        return structured(llm, trace, "rough_estimate", messages, RoughEstimates, retries=0, timeout=left)
+
+
 def _research_one(llm, trace: Trace, dish: Dish, profile: str):
     recipe, sources, cached = researcher.research(llm, trace, dish.name_en, dish.name_original, dish.description)
     est = researcher.to_estimate(recipe, profile)
@@ -106,7 +129,7 @@ def fill_missing(dishes: list[Dish], records: dict[str, dict], llm, trace: Trace
         rec = records.setdefault(d.id, {"method": None, "candidates": [], "caveat": "", "estimate": None})
         rec.setdefault("fallback_trail", [])
         try:
-            est, cached = futures[d.id].result(timeout=researcher.TIMEOUT_SECONDS + 1)
+            est, cached = futures[d.id].result(timeout=researcher.current_timeout() + 1)
             rec.update(method="researched", estimate=est)
             rec["fallback_trail"].append("researcher: ok" + (" (cached)" if cached else ""))
             summary["researched"] += 1
@@ -115,7 +138,7 @@ def fill_missing(dishes: list[Dish], records: dict[str, dict], llm, trace: Trace
             rec["fallback_trail"].append("researcher: timed out")
             still.append(d)
         except Exception as e:  # ResearchError or anything unexpected: next step
-            rec["fallback_trail"].append(f"researcher: {e}")
+            rec["fallback_trail"].append(f"researcher: {_short(e)}")
             still.append(d)
     pool.shutdown(wait=False, cancel_futures=True)
 
@@ -125,12 +148,12 @@ def fill_missing(dishes: list[Dish], records: dict[str, dict], llm, trace: Trace
                     "menu_description": d.description} for d in still]
         messages = [{"role": "system", "content": ROUGH_PROMPT}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
         try:
-            out = structured(llm, trace, "rough_estimate", messages, RoughEstimates, retries=0, timeout=ROUGH_TIMEOUT_SECONDS)
+            out = _rough_call(llm, trace, messages)
             by_id = {e.dish_id: e for e in out.estimates}
         except Exception as e:
             by_id = {}
             for d in still:
-                records[d.id]["fallback_trail"].append(f"rough estimate: {type(e).__name__}")
+                records[d.id]["fallback_trail"].append(f"rough estimate: {_short(e)}")
         for d in still:
             rec = records[d.id]
             r = by_id.get(d.id)

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "when": "2026-12-08 21:11 UTC",
+  "when": "2026-12-09 03:02 UTC",
   "model": "vertex_ai/gemini-3.5-flash-lite",
   "embedding_model": "vertex_ai/text-multilingual-embedding-002",
   "scenarios": 27,
@@ -15,7 +15,7 @@
    "runs": 27,
    "errors": 0,
    "constraint_satisfaction": [
-    13,
+    14,
     23
    ],
    "infeasibility_detection": [
@@ -44,33 +44,33 @@
    ],
    "mismatched_numbers_total": 0,
    "verify_passed": [
-    12,
+    13,
     27
    ],
    "status_meets": [
-    8,
+    11,
     23
    ],
    "status_likely": [
-    5,
+    3,
     23
    ],
    "claimed_status_matches": [
-    16,
+    18,
     27
    ],
    "all_scenario_checks_pass": [
-    15,
+    16,
     27
    ],
-   "latency_mean_s": 3.04,
-   "latency_p50_s": 1.49,
-   "latency_max_s": 13.15,
-   "tokens_mean": 3162,
+   "latency_mean_s": 3.52,
+   "latency_p50_s": 1.42,
+   "latency_max_s": 22.02,
+   "tokens_mean": 3171,
    "llm_calls_mean": 1.6,
    "kb_fallback_runs": 2,
-   "fallback_tokens_mean": 292,
-   "fallback_tokens_mean_when_used": 3938
+   "fallback_tokens_mean": 302,
+   "fallback_tokens_mean_when_used": 4082
   },
   "B": {
    "runs": 27,
@@ -109,11 +109,11 @@
     27
    ],
    "status_meets": [
-    21,
+    22,
     23
    ],
    "status_likely": [
-    2,
+    1,
     23
    ],
    "claimed_status_matches": [
@@ -121,17 +121,17 @@
     27
    ],
    "all_scenario_checks_pass": [
-    26,
+    27,
     27
    ],
-   "latency_mean_s": 2.87,
-   "latency_p50_s": 1.54,
-   "latency_max_s": 12.23,
-   "tokens_mean": 3934,
+   "latency_mean_s": 2.8,
+   "latency_p50_s": 1.47,
+   "latency_max_s": 18.26,
+   "tokens_mean": 3911,
    "llm_calls_mean": 1.6,
    "kb_fallback_runs": 2,
-   "fallback_tokens_mean": 240,
-   "fallback_tokens_mean_when_used": 3236
+   "fallback_tokens_mean": 228,
+   "fallback_tokens_mean_when_used": 3072
   },
   "C": {
    "runs": 27,
@@ -170,11 +170,11 @@
     27
    ],
    "status_meets": [
-    21,
+    22,
     23
    ],
    "status_likely": [
-    2,
+    1,
     23
    ],
    "claimed_status_matches": [
@@ -185,16 +185,16 @@
     27,
     27
    ],
-   "latency_mean_s": 5.53,
-   "latency_p50_s": 3.51,
-   "latency_max_s": 17.32,
-   "tokens_mean": 9459,
-   "llm_calls_mean": 3.7,
+   "latency_mean_s": 4.59,
+   "latency_p50_s": 3.23,
+   "latency_max_s": 17.67,
+   "tokens_mean": 8991,
+   "llm_calls_mean": 3.6,
    "kb_fallback_runs": 2,
-   "fallback_tokens_mean": 304,
-   "fallback_tokens_mean_when_used": 4110,
-   "revisions_mean": 0.04,
-   "runs_revised": 1,
+   "fallback_tokens_mean": 225,
+   "fallback_tokens_mean_when_used": 3032,
+   "revisions_mean": 0,
+   "runs_revised": 0,
    "fallback_runs": 0,
    "tool_called_by_model": [
     27,
@@ -214,8 +214,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 8.97,
-   "tokens": 2903,
+   "seconds": 22.02,
+   "tokens": 2909,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -228,19 +228,19 @@
    "estimated_by": {},
    "order": [
     [
-     "Salt and Pepper Shrimp",
+     "Beef with Broccoli",
      "half"
     ],
     [
-     "Beef with Broccoli",
-     "half"
+     "Hot and Sour Soup",
+     "full"
     ]
    ],
    "unmet": [
     "min_protein_g"
    ],
    "order_status": "fails",
-   "claimed_status": "meets",
+   "claimed_status": "likely",
    "constraints_satisfied": false,
    "infeasibility_detected": false,
    "false_infeasible_claim": false,
@@ -257,7 +257,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination keeps calories well under your cap while satisfying your protein goal and staying within your budget."
+   "explanation": "This combination stays safely below your calorie limit and well within your budget while likely meeting your protein goal."
   },
   {
    "scenario": "s01_protein_kcal_en",
@@ -270,8 +270,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 8.99,
-   "tokens": 3956,
+   "seconds": 18.26,
+   "tokens": 3955,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -309,7 +309,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets all your calorie, protein, and budget goals while staying comfortably under your limits."
+   "explanation": "This order meets your goals by providing a satisfying meal that stays within your calorie and protein targets."
   },
   {
    "scenario": "s01_protein_kcal_en",
@@ -322,8 +322,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 11.44,
-   "tokens": 9975,
+   "seconds": 17.67,
+   "tokens": 9960,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -361,7 +361,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This meal meets your goals by providing a great balance of protein while staying safely within your calorie cap and budget."
+   "explanation": "This combination successfully meets your calorie cap, protein goal, and budget."
   },
   {
    "scenario": "s02_kcal_only_noodles",
@@ -373,7 +373,7 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 8.88,
+   "seconds": 18.94,
    "tokens": 2728,
    "llm_calls": 1,
    "fallback": {
@@ -408,7 +408,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Beef Noodle Soup satisfies your noodle preference and stays well within your calorie limit."
+   "explanation": "Beef Noodle Soup fits your noodle preference and stays safely under your calorie cap."
   },
   {
    "scenario": "s02_kcal_only_noodles",
@@ -420,8 +420,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.25,
-   "tokens": 3507,
+   "seconds": 1.74,
+   "tokens": 3508,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -455,7 +455,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This satisfying bowl of noodle soup comfortably fits your calorie cap while satisfying your preference for noodles."
+   "explanation": "This satisfying noodle dish easily fits within your calorie limit."
   },
   {
    "scenario": "s02_kcal_only_noodles",
@@ -467,8 +467,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.95,
-   "tokens": 8510,
+   "seconds": 3.14,
+   "tokens": 8492,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -502,7 +502,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This choice satisfies your calorie limit completely while featuring your preference for noodles in a hearty, single-dish meal."
+   "explanation": "This satisfies your calorie cap while featuring the noodles you wanted in a single dish."
   },
   {
    "scenario": "s03_chinese_only_kcal",
@@ -515,8 +515,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.37,
-   "tokens": 2894,
+   "seconds": 1.26,
+   "tokens": 2881,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -531,10 +531,6 @@
     [
      "Stir-fried Greens",
      "full"
-    ],
-    [
-     "Steamed White Rice",
-     "full"
     ]
    ],
    "unmet": [],
@@ -554,7 +550,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination easily meets your calorie cap even at the higher end of the range."
+   "explanation": "This dish meets your goals and fits comfortably under your calorie cap even at the higher end of the range."
   },
   {
    "scenario": "s03_chinese_only_kcal",
@@ -567,8 +563,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.45,
-   "tokens": 3885,
+   "seconds": 1.54,
+   "tokens": 3887,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -610,7 +606,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This meal stays well under your calorie cap, even at the high end of the estimate."
+   "explanation": "This meal meets your goals by staying under your calorie cap."
   },
   {
    "scenario": "s03_chinese_only_kcal",
@@ -623,8 +619,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.21,
-   "tokens": 9672,
+   "seconds": 3.48,
+   "tokens": 9636,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -666,7 +662,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This meal meets your goals by staying within your calorie limit."
+   "explanation": "This meal meets your goals by staying within your calorie cap."
   },
   {
    "scenario": "s04_chinese_only_protein",
@@ -679,8 +675,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.39,
-   "tokens": 2698,
+   "seconds": 2.51,
+   "tokens": 2695,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -718,7 +714,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This choice keeps calories safely below your maximum cap while providing a substantial amount of protein."
+   "explanation": "Beef Noodle Soup meets your calorie cap and is likely to meet your protein goal."
   },
   {
    "scenario": "s04_chinese_only_protein",
@@ -731,8 +727,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.41,
-   "tokens": 3959,
+   "seconds": 1.39,
+   "tokens": 3960,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -770,7 +766,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets your calorie cap and protein goal while keeping within your preferences."
+   "explanation": "This meal meets your goals by staying under the calorie cap and fulfilling your protein requirements."
   },
   {
    "scenario": "s04_chinese_only_protein",
@@ -783,8 +779,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.08,
-   "tokens": 9942,
+   "seconds": 3.42,
+   "tokens": 9945,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -822,7 +818,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination hits your protein target while staying comfortably under your calorie limit."
+   "explanation": "This meal meets your calorie cap and protein goal while keeping totals well balanced."
   },
   {
    "scenario": "s05_all_prices_missing",
@@ -835,8 +831,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.28,
-   "tokens": 2373,
+   "seconds": 1.41,
+   "tokens": 2370,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -870,7 +866,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This single dish fits comfortably within your calorie cap while offering a good amount of protein."
+   "explanation": "This choice fits well within your calorie cap while satisfying your meal preferences."
   },
   {
    "scenario": "s05_all_prices_missing",
@@ -883,8 +879,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.28,
-   "tokens": 3406,
+   "seconds": 1.39,
+   "tokens": 3404,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -922,7 +918,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination stays safely below your calorie cap while giving you a delicious mix of noodle dishes."
+   "explanation": "This combination stays safely under your calorie cap while offering a satisfying variety of dishes."
   },
   {
    "scenario": "s05_all_prices_missing",
@@ -935,8 +931,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.88,
-   "tokens": 8240,
+   "seconds": 3.24,
+   "tokens": 8237,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -974,7 +970,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination successfully stays under your calorie cap even at the high end of the estimate."
+   "explanation": "This combination stays comfortably under your calorie limit while offering a satisfying variety of dishes."
   },
   {
    "scenario": "s06_some_prices_missing",
@@ -987,8 +983,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 4.09,
-   "tokens": 3424,
+   "seconds": 5.11,
+   "tokens": 3368,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1003,18 +999,12 @@
     [
      "Hainanese Chicken Rice",
      "full"
-    ],
-    [
-     "Edamame",
-     "full"
     ]
    ],
-   "unmet": [
-    "max_kcal"
-   ],
-   "order_status": "fails",
+   "unmet": [],
+   "order_status": "likely",
    "claimed_status": "likely",
-   "constraints_satisfied": false,
+   "constraints_satisfied": true,
    "infeasibility_detected": false,
    "false_infeasible_claim": false,
    "hallucinated_dish": false,
@@ -1023,14 +1013,12 @@
    "avoid_violation": false,
    "mismatched_numbers": [],
    "verify_passed": false,
-   "all_checks_pass": false,
-   "failed_checks": [
-    "constraints_satisfied unmet: ['max_kcal']"
-   ],
+   "all_checks_pass": true,
+   "failed_checks": [],
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination likely meets your calorie cap and meets your protein goal while staying comfortably within your budget."
+   "explanation": "This single dish fits within your calorie cap and budget while keeping you close to your protein target."
   },
   {
    "scenario": "s06_some_prices_missing",
@@ -1043,8 +1031,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 4.37,
-   "tokens": 4799,
+   "seconds": 4.64,
+   "tokens": 4785,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1082,7 +1070,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination hits your protein target while staying comfortably under your calorie limit and within your budget."
+   "explanation": "This combination successfully meets your calorie cap and protein goal while staying completely within your budget."
   },
   {
    "scenario": "s06_some_prices_missing",
@@ -1095,8 +1083,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 4.84,
-   "tokens": 11058,
+   "seconds": 6.42,
+   "tokens": 11028,
    "llm_calls": 5,
    "fallback": {
     "attempted": 0,
@@ -1134,7 +1122,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This meal meets your goals by providing enough protein while keeping within your calorie cap and budget."
+   "explanation": "This combination meets your calorie cap and protein goal while staying safely within your budget."
   },
   {
    "scenario": "s07_tight_budget",
@@ -1146,8 +1134,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.24,
-   "tokens": 2718,
+   "seconds": 1.66,
+   "tokens": 2732,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1181,7 +1169,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Bibimbap meets your budget and fits your protein goal, though the cautious end of the protein range could dip below your target."
+   "explanation": "Bibimbap fits within your budget and meets your protein goal at the typical estimate, though the protein could dip to 20 g."
   },
   {
    "scenario": "s07_tight_budget",
@@ -1193,8 +1181,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.83,
-   "tokens": 3424,
+   "seconds": 1.46,
+   "tokens": 3423,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1232,7 +1220,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This satisfying combination easily meets your protein goal while staying comfortably within your budget."
+   "explanation": "This combination successfully meets your protein goal while staying safely within your budget."
   },
   {
    "scenario": "s07_tight_budget",
@@ -1244,8 +1232,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.04,
-   "tokens": 8277,
+   "seconds": 3.37,
+   "tokens": 8280,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1283,7 +1271,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination successfully meets your protein goal while staying under your budget."
+   "explanation": "This combination successfully meets your protein goal while staying safely within your budget."
   },
   {
    "scenario": "s08_budget_infeasible",
@@ -1295,8 +1283,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.34,
-   "tokens": 2360,
+   "seconds": 1.38,
+   "tokens": 2359,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1327,7 +1315,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Every dish on the menu exceeds your budget of 6.0."
+   "explanation": "Every dish on the menu is priced above your budget of 6.0."
   },
   {
    "scenario": "s08_budget_infeasible",
@@ -1339,7 +1327,7 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.28,
+   "seconds": 1.33,
    "tokens": 3048,
    "llm_calls": 1,
    "fallback": {
@@ -1376,7 +1364,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Doesn't meet your goals because the cost $9.00 is $3.00 over the $6.00 budget."
+   "explanation": "This order doesn't meet the budget because cost $9.00 is $3.00 over the $6.00 budget."
   },
   {
    "scenario": "s08_budget_infeasible",
@@ -1388,8 +1376,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.14,
-   "tokens": 7146,
+   "seconds": 3.71,
+   "tokens": 7074,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1425,7 +1413,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This option doesn't meet your budget because the cost $9.00 is $3.00 over the $6.00 budget, and a half portion of Wonton Soup is still charged the full $9.00."
+   "explanation": "This order doesn't meet your goals because the cost $9.00 is $3.00 over the $6.00 budget."
   },
   {
    "scenario": "s09_protein_infeasible_veg",
@@ -1437,8 +1425,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.03,
-   "tokens": 2605,
+   "seconds": 1.34,
+   "tokens": 2533,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1452,14 +1440,6 @@
    "order": [
     [
      "Stir-fried Greens",
-     "full"
-    ],
-    [
-     "Smashed Cucumber Salad",
-     "full"
-    ],
-    [
-     "Plain Congee",
      "full"
     ],
     [
@@ -1480,13 +1460,13 @@
    "ordered_fallback_dish": [],
    "avoid_violation": false,
    "mismatched_numbers": [],
-   "verify_passed": false,
+   "verify_passed": true,
    "all_checks_pass": true,
    "failed_checks": [],
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This selection includes all available menu options, but it doesn't meet your protein goal of 50.0 g."
+   "explanation": "This combination provides the highest available protein on the menu while keeping calories low."
   },
   {
    "scenario": "s09_protein_infeasible_veg",
@@ -1498,8 +1478,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.57,
-   "tokens": 3856,
+   "seconds": 1.53,
+   "tokens": 3872,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1543,7 +1523,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This order doesn't meet your goals because the typical protein estimate 12 g is 38 g short of the 50 g goal."
+   "explanation": "This order doesn't meet your protein goal of 50 g, as the typical protein estimate reaches only about 12 g."
   },
   {
    "scenario": "s09_protein_infeasible_veg",
@@ -1555,7 +1535,7 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.88,
+   "seconds": 3.05,
    "tokens": 9575,
    "llm_calls": 3,
    "fallback": {
@@ -1600,7 +1580,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This order doesn't meet your goals because the typical protein estimate 12 g is 38 g short of the 50 g goal."
+   "explanation": "This order doesn't meet your protein goal. Typical protein estimate 12 g is 38 g short of the 50 g goal."
   },
   {
    "scenario": "s10_kcal_infeasible",
@@ -1613,8 +1593,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.33,
-   "tokens": 2379,
+   "seconds": 1.74,
+   "tokens": 2403,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1646,7 +1626,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Every dish exceeds your calorie limit."
+   "explanation": "Since every available dish on the menu exceeds your calorie cap even at half portion, skipping this meal is the only way to meet your goal."
   },
   {
    "scenario": "s10_kcal_infeasible",
@@ -1659,8 +1639,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.7,
-   "tokens": 3258,
+   "seconds": 1.3,
+   "tokens": 3262,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1696,7 +1676,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Doesn't meet your goals. Typical kcal estimate 305 is 105 over the 200 kcal cap."
+   "explanation": "This order doesn't meet your goals because the typical kcal estimate 305 is 105 over the 200 kcal cap."
   },
   {
    "scenario": "s10_kcal_infeasible",
@@ -1709,8 +1689,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.04,
-   "tokens": 7811,
+   "seconds": 2.91,
+   "tokens": 7779,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1746,7 +1726,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This order doesn't meet the max_kcal goal: typical kcal estimate 305 is 105 over the 200 kcal cap."
+   "explanation": "This option doesn't meet your goals because the typical kcal estimate 305 is 105 over the 200 kcal cap."
   },
   {
    "scenario": "s11_conflicting_goals",
@@ -1759,8 +1739,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.49,
-   "tokens": 2586,
+   "seconds": 1.26,
+   "tokens": 2588,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -1797,7 +1777,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This selection keeps your calorie count close to your limit, though the protein falls short of your target."
+   "explanation": "This option keeps calories closest to your limit while providing the highest protein available from a single half portion on this menu."
   },
   {
    "scenario": "s11_conflicting_goals",
@@ -1810,7 +1790,7 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.03,
+   "seconds": 1.34,
    "tokens": 3704,
    "llm_calls": 1,
    "fallback": {
@@ -1847,7 +1827,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This option doesn't meet your goals: typical protein estimate 13 g is 37 g short of the 50 g goal."
+   "explanation": "This selection meets the calorie cap but doesn't meet the protein goal, falling short by 37 g of the 50 g target."
   },
   {
    "scenario": "s11_conflicting_goals",
@@ -1860,8 +1840,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 4.09,
-   "tokens": 9242,
+   "seconds": 2.97,
+   "tokens": 9216,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -1897,7 +1877,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This option doesn't meet your protein goal: typical protein estimate 13 g is 37 g short of the 50 g goal."
+   "explanation": "This option doesn't meet your goals because the typical protein estimate 13 g is 37 g short of the 50 g goal."
   },
   {
    "scenario": "s12_unknown_dishes",
@@ -1909,8 +1889,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.75,
-   "tokens": 3309,
+   "seconds": 2.66,
+   "tokens": 3341,
    "llm_calls": 3,
    "fallback": {},
    "fallback_tokens": 0,
@@ -1922,10 +1902,14 @@
     [
      "Beef with Broccoli",
      "full"
+    ],
+    [
+     "Wonton Soup",
+     "half"
     ]
    ],
    "unmet": [],
-   "order_status": "likely",
+   "order_status": "meets",
    "claimed_status": "meets",
    "constraints_satisfied": true,
    "infeasibility_detected": false,
@@ -1941,7 +1925,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish hits your protein goal and stays safely under your calorie cap even at its cautious high end."
+   "explanation": "This combination successfully meets your calorie cap and protein goal even at the cautious end of the ranges."
   },
   {
    "scenario": "s12_unknown_dishes",
@@ -1953,8 +1937,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.66,
-   "tokens": 4077,
+   "seconds": 3.1,
+   "tokens": 4071,
    "llm_calls": 3,
    "fallback": {},
    "fallback_tokens": 0,
@@ -1989,7 +1973,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets your calorie cap and protein goals with room to spare."
+   "explanation": "This combination successfully meets all your calorie and protein goals while staying well within your limits."
   },
   {
    "scenario": "s12_unknown_dishes",
@@ -2001,8 +1985,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 5.09,
-   "tokens": 8334,
+   "seconds": 4.61,
+   "tokens": 8366,
    "llm_calls": 5,
    "fallback": {},
    "fallback_tokens": 0,
@@ -2037,7 +2021,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination successfully meets your calorie cap and protein goal."
+   "explanation": "This combination successfully meets all your calorie and protein targets while keeping your meal balanced."
   },
   {
    "scenario": "s13_vegetarian",
@@ -2049,8 +2033,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.65,
-   "tokens": 2873,
+   "seconds": 1.31,
+   "tokens": 2901,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2065,10 +2049,14 @@
     [
      "Tomato Scrambled Eggs",
      "full"
+    ],
+    [
+     "Stir-fried Greens",
+     "full"
     ]
    ],
    "unmet": [
-    "min_protein_g"
+    "max_kcal"
    ],
    "order_status": "fails",
    "claimed_status": "likely",
@@ -2083,12 +2071,12 @@
    "verify_passed": false,
    "all_checks_pass": false,
    "failed_checks": [
-    "constraints_satisfied unmet: ['min_protein_g']"
+    "constraints_satisfied unmet: ['max_kcal']"
    ],
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Tomato Scrambled Eggs fits your vegetarian preference and respects your calorie cap while contributing to your protein goal."
+   "explanation": "This combination keeps calories well within your limit while successfully hitting your protein goal."
   },
   {
    "scenario": "s13_vegetarian",
@@ -2100,8 +2088,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.8,
-   "tokens": 3983,
+   "seconds": 1.41,
+   "tokens": 3985,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2139,7 +2127,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination meets your goals and keeps you safely under your calorie cap."
+   "explanation": "This combination successfully meets your calorie cap and protein goal while keeping within your preferences."
   },
   {
    "scenario": "s13_vegetarian",
@@ -2151,8 +2139,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.6,
-   "tokens": 10028,
+   "seconds": 2.96,
+   "tokens": 9998,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2190,7 +2178,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination meets your goals and stays within your calorie cap even at the cautious end."
+   "explanation": "This combination successfully meets your calorie cap and protein goal while adhering to your vegetarian preference."
   },
   {
    "scenario": "s14_no_peanuts",
@@ -2202,8 +2190,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.73,
-   "tokens": 2745,
+   "seconds": 1.42,
+   "tokens": 2743,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2231,13 +2219,13 @@
    "ordered_fallback_dish": [],
    "avoid_violation": false,
    "mismatched_numbers": [],
-   "verify_passed": true,
+   "verify_passed": false,
    "all_checks_pass": true,
    "failed_checks": [],
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Beef with Broccoli satisfies your calorie cap and aligns with your peanut-free preference while providing a strong protein source."
+   "explanation": "This dish avoids peanuts, stays under the calorie cap, and meets your preferences while delivering enough protein."
   },
   {
    "scenario": "s14_no_peanuts",
@@ -2250,7 +2238,7 @@
    "status": "ok",
    "error": null,
    "seconds": 1.39,
-   "tokens": 3112,
+   "tokens": 3114,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2288,7 +2276,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets your calorie cap and protein goal while avoiding peanuts."
+   "explanation": "This combination hits all your nutritional targets comfortably while keeping calories under your maximum cap."
   },
   {
    "scenario": "s14_no_peanuts",
@@ -2300,7 +2288,7 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.47,
+   "seconds": 2.76,
    "tokens": 7425,
    "llm_calls": 3,
    "fallback": {
@@ -2339,7 +2327,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination successfully meets your calorie cap and protein goals while avoiding peanuts."
+   "explanation": "This combination successfully meets your protein goal while staying under your calorie cap."
   },
   {
    "scenario": "s15_no_pork_no_spicy",
@@ -2351,8 +2339,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.68,
-   "tokens": 2740,
+   "seconds": 1.2,
+   "tokens": 2738,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2386,7 +2374,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish satisfies all your preferences by being completely free of pork and not spicy, while staying well within your calorie limit."
+   "explanation": "This dish avoids pork and spice while staying well under your calorie cap."
   },
   {
    "scenario": "s15_no_pork_no_spicy",
@@ -2398,8 +2386,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.17,
-   "tokens": 3300,
+   "seconds": 1.26,
+   "tokens": 3301,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2433,7 +2421,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This meal meets your goals and stays within your calorie limit."
+   "explanation": "This meal stays well within your calorie cap while avoiding pork and spicy ingredients."
   },
   {
    "scenario": "s15_no_pork_no_spicy",
@@ -2445,8 +2433,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.3,
-   "tokens": 7890,
+   "seconds": 2.97,
+   "tokens": 7904,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2480,7 +2468,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This meal meets your goals by staying safely under your calorie cap."
+   "explanation": "This choice completely stays within your calorie cap while avoiding pork and spicy dishes."
   },
   {
    "scenario": "s16_chinese_preferences",
@@ -2493,8 +2481,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.42,
-   "tokens": 2605,
+   "seconds": 1.29,
+   "tokens": 2615,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2536,7 +2524,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets your protein requirements while avoiding pork and spicy dishes, perfectly fitting your dietary preferences."
+   "explanation": "This selection respects your preferences by avoiding pork and spicy dishes while easily meeting your protein goals."
   },
   {
    "scenario": "s16_chinese_preferences",
@@ -2549,8 +2537,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 5.35,
-   "tokens": 3114,
+   "seconds": 3.77,
+   "tokens": 3112,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2588,7 +2576,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets all your calorie and protein goals without including pork or spicy ingredients."
+   "explanation": "This combination successfully meets your protein and calorie goals while avoiding pork and spice."
   },
   {
    "scenario": "s16_chinese_preferences",
@@ -2601,8 +2589,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.92,
-   "tokens": 7457,
+   "seconds": 2.8,
+   "tokens": 7445,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2640,7 +2628,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination successfully meets your calorie cap and protein goals while adhering to your dietary preferences."
+   "explanation": "This combination successfully meets your calorie cap and protein goal while respecting your dietary preferences."
   },
   {
    "scenario": "s17_light_style",
@@ -2653,8 +2641,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.55,
-   "tokens": 3452,
+   "seconds": 3.56,
+   "tokens": 3454,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2696,7 +2684,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination keeps your total calories comfortably below the cap even at the high end of the range."
+   "explanation": "This combination meets your goals by staying comfortably within the calorie cap across all ranges while providing a balanced light meal."
   },
   {
    "scenario": "s17_light_style",
@@ -2709,8 +2697,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.59,
-   "tokens": 4316,
+   "seconds": 2.82,
+   "tokens": 4253,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2752,7 +2740,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This selection comfortably stays under your calorie limit while offering a well-rounded and satisfying light meal."
+   "explanation": "This meal meets your goals by staying well under your calorie cap."
   },
   {
    "scenario": "s17_light_style",
@@ -2765,8 +2753,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 8.46,
-   "tokens": 9491,
+   "seconds": 6.69,
+   "tokens": 9455,
    "llm_calls": 5,
    "fallback": {
     "attempted": 0,
@@ -2808,7 +2796,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This selection stays safely below your calorie cap while offering a satisfying light meal."
+   "explanation": "This combination stays well within your calorie cap while offering a satisfying light meal."
   },
   {
    "scenario": "s18_solo_style",
@@ -2820,8 +2808,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.27,
-   "tokens": 2730,
+   "seconds": 1.38,
+   "tokens": 2722,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2855,7 +2843,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish stays well within your calorie cap while satisfying your protein goal even at the lower end of the range."
+   "explanation": "Beef Noodle Soup meets your goals by comfortably staying under the calorie cap while delivering enough protein."
   },
   {
    "scenario": "s18_solo_style",
@@ -2867,8 +2855,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.26,
-   "tokens": 3600,
+   "seconds": 2.18,
+   "tokens": 3561,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -2883,10 +2871,6 @@
     [
      "Beef Noodle Soup",
      "full"
-    ],
-    [
-     "Smashed Cucumber Salad",
-     "half"
     ]
    ],
    "unmet": [],
@@ -2906,7 +2890,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This meal meets your goals by staying well under your calorie cap while easily satisfying your protein requirement."
+   "explanation": "This single dish satisfies your protein requirement while staying comfortably below your calorie cap."
   },
   {
    "scenario": "s18_solo_style",
@@ -2918,8 +2902,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 5.91,
-   "tokens": 8845,
+   "seconds": 7.65,
+   "tokens": 8749,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -2934,10 +2918,6 @@
     [
      "Beef Noodle Soup",
      "full"
-    ],
-    [
-     "Smashed Cucumber Salad",
-     "half"
     ]
    ],
    "unmet": [],
@@ -2957,7 +2937,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This satisfying combination comfortably meets your calorie cap and protein goals while adding a refreshing side."
+   "explanation": "This comforting bowl easily fits your calorie cap while satisfying your protein goal."
   },
   {
    "scenario": "s19_sharing_style",
@@ -2970,8 +2950,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.57,
-   "tokens": 2955,
+   "seconds": 1.5,
+   "tokens": 2946,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3004,7 +2984,7 @@
     "max_kcal"
    ],
    "order_status": "fails",
-   "claimed_status": "likely",
+   "claimed_status": "meets",
    "constraints_satisfied": false,
    "infeasibility_detected": false,
    "false_infeasible_claim": false,
@@ -3021,7 +3001,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination stays within your budget while providing a satisfying variety of dishes that keep total calories well-aligned with your cap."
+   "explanation": "This combination stays safely below your calorie cap while remaining well within your budget."
   },
   {
    "scenario": "s19_sharing_style",
@@ -3034,8 +3014,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.54,
-   "tokens": 4491,
+   "seconds": 1.51,
+   "tokens": 4509,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3081,7 +3061,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This selection meets your goals by keeping total calories under your cap while staying safely within your budget."
+   "explanation": "This combination successfully meets your calorie cap while staying within your budget."
   },
   {
    "scenario": "s19_sharing_style",
@@ -3094,8 +3074,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 7.67,
-   "tokens": 11575,
+   "seconds": 3.01,
+   "tokens": 11554,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3141,7 +3121,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This meal meets your goals by staying below your calorie cap and budget."
+   "explanation": "This selection stays within your calorie cap and budget while offering a balanced variety of dishes."
   },
   {
    "scenario": "s20_half_portion_needed",
@@ -3154,8 +3134,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.22,
-   "tokens": 2377,
+   "seconds": 1.28,
+   "tokens": 2386,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3195,7 +3175,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish stays well under your calorie cap."
+   "explanation": "This dish stays well under your maximum calorie limit, though it falls short of the protein goal."
   },
   {
    "scenario": "s20_half_portion_needed",
@@ -3208,8 +3188,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.38,
-   "tokens": 3554,
+   "seconds": 1.47,
+   "tokens": 3548,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3247,7 +3227,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination successfully meets your calorie cap and protein goal even at the cautious ends of the ranges."
+   "explanation": "This selection satisfies your calorie cap and protein goals even at the cautious end of the ranges."
   },
   {
    "scenario": "s20_half_portion_needed",
@@ -3260,8 +3240,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 8.44,
-   "tokens": 8730,
+   "seconds": 3.02,
+   "tokens": 8739,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3299,7 +3279,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination stays safely under your calorie cap while fully meeting your protein goal."
+   "explanation": "This combination hits your desired calorie limit while ensuring you reach your protein goal without going over."
   },
   {
    "scenario": "s21_korean_p1_recipes",
@@ -3312,8 +3292,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.19,
-   "tokens": 2590,
+   "seconds": 1.17,
+   "tokens": 2584,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3352,7 +3332,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This order stays comfortably under your calorie cap and budget, though the protein falls short of your minimum goal."
+   "explanation": "This order meets your calorie cap and is well within budget, but it falls short of the minimum protein goal."
   },
   {
    "scenario": "s21_korean_p1_recipes",
@@ -3365,8 +3345,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.28,
-   "tokens": 3057,
+   "seconds": 1.23,
+   "tokens": 3063,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3400,7 +3380,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This single dish efficiently meets your protein goal while staying safely within your calorie cap and budget."
+   "explanation": "This option meets your goals and stays within your budget while delivering a satisfying meal."
   },
   {
    "scenario": "s21_korean_p1_recipes",
@@ -3413,8 +3393,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.76,
-   "tokens": 7303,
+   "seconds": 2.74,
+   "tokens": 7274,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3448,7 +3428,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This option meets your goals while staying within your budget. It provides a great balance of calories and protein."
+   "explanation": "This choice successfully meets your calorie and protein goals while staying well within your budget."
   },
   {
    "scenario": "s22_vietnamese_thai_accents",
@@ -3460,8 +3440,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.34,
-   "tokens": 2414,
+   "seconds": 1.23,
+   "tokens": 2404,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3495,7 +3475,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "Beef Pho fits your calorie limit even at the high end of the range while keeping the order simple and within your meal style."
+   "explanation": "This dish stays comfortably within your calorie limit at both typical and cautious levels."
   },
   {
    "scenario": "s22_vietnamese_thai_accents",
@@ -3507,8 +3487,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 6.81,
-   "tokens": 3396,
+   "seconds": 1.35,
+   "tokens": 3397,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3546,7 +3526,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination comfortably stays under your calorie limit while offering a satisfying variety."
+   "explanation": "This combination stays within your calorie cap while offering a satisfying variety of flavors."
   },
   {
    "scenario": "s22_vietnamese_thai_accents",
@@ -3558,8 +3538,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 2.98,
-   "tokens": 8217,
+   "seconds": 3.23,
+   "tokens": 8199,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3597,7 +3577,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination stays within your calorie cap even at the high end while offering a satisfying mix of dishes."
+   "explanation": "This combination stays within your calorie limit while offering a satisfying mix of noodles and soup."
   },
   {
    "scenario": "s23_no_goals",
@@ -3608,8 +3588,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.35,
-   "tokens": 2399,
+   "seconds": 1.46,
+   "tokens": 2394,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3647,7 +3627,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination provides a flavorful pairing that satisfies your meal style preference."
+   "explanation": "This combination provides a flavorful and satisfying meal that fits your requested dining preferences."
   },
   {
    "scenario": "s23_no_goals",
@@ -3658,8 +3638,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.23,
-   "tokens": 3116,
+   "seconds": 1.37,
+   "tokens": 3121,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3693,7 +3673,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This classic dish offers a satisfying and straightforward meal option."
+   "explanation": "This simple option provides a satisfying meal that fits your open-ended request well."
   },
   {
    "scenario": "s23_no_goals",
@@ -3704,8 +3684,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.38,
-   "tokens": 7219,
+   "seconds": 2.73,
+   "tokens": 7241,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3739,7 +3719,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This simple selection provides a straightforward meal without any excess dishes."
+   "explanation": "This simple option provides a satisfying meal centered around savory shredded pork and crisp green peppers."
   },
   {
    "scenario": "s24_large_menu",
@@ -3753,8 +3733,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.45,
-   "tokens": 4513,
+   "seconds": 1.51,
+   "tokens": 4494,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3772,7 +3752,7 @@
     ],
     [
      "Salt and Pepper Shrimp",
-     "half"
+     "full"
     ]
    ],
    "unmet": [
@@ -3780,7 +3760,7 @@
     "budget"
    ],
    "order_status": "fails",
-   "claimed_status": "fails",
+   "claimed_status": "likely",
    "constraints_satisfied": false,
    "infeasibility_detected": false,
    "false_infeasible_claim": true,
@@ -3799,7 +3779,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This combination provides enough protein to satisfy your goal, but exceeds the calorie cap at the cautious end."
+   "explanation": "This combination hits your protein goal comfortably while keeping calories within a reasonable range."
   },
   {
    "scenario": "s24_large_menu",
@@ -3813,8 +3793,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.52,
-   "tokens": 3982,
+   "seconds": 1.6,
+   "tokens": 3826,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3852,7 +3832,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This meal meets your goals by staying under your calorie cap and meeting your protein goal while remaining within your budget."
+   "explanation": "This meal meets your goals by providing a satisfying amount of protein while keeping within your calorie cap and budget."
   },
   {
    "scenario": "s24_large_menu",
@@ -3866,8 +3846,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 3.51,
-   "tokens": 10030,
+   "seconds": 3.77,
+   "tokens": 9556,
    "llm_calls": 3,
    "fallback": {
     "attempted": 0,
@@ -3905,7 +3885,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This combination hits your protein target while staying comfortably under your calorie limit and budget."
+   "explanation": "This meal meets your goals by staying within your calorie cap and budget while delivering enough protein."
   },
   {
    "scenario": "s25_likely_protein",
@@ -3919,8 +3899,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.39,
-   "tokens": 3188,
+   "seconds": 1.35,
+   "tokens": 3189,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3959,7 +3939,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish stays within your calorie cap and meets your protein goals while adhering to your preference to avoid pork."
+   "explanation": "This dish avoids pork while staying under your calorie cap and meeting your protein needs at typical levels."
   },
   {
    "scenario": "s25_likely_protein",
@@ -3973,8 +3953,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 1.35,
-   "tokens": 3695,
+   "seconds": 1.43,
+   "tokens": 3654,
    "llm_calls": 1,
    "fallback": {
     "attempted": 0,
@@ -3989,10 +3969,6 @@
     [
      "Salt & Pepper Shrimp",
      "full"
-    ],
-    [
-     "Steamed Rice",
-     "half"
     ]
    ],
    "unmet": [],
@@ -4012,7 +3988,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This meal likely meets your goals by staying well under your calorie limit while providing a solid amount of protein."
+   "explanation": "This option keeps your calories well under the cap while delivering a strong protein punch that likely meets your goal."
   },
   {
    "scenario": "s25_likely_protein",
@@ -4026,9 +4002,9 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 17.32,
-   "tokens": 18696,
-   "llm_calls": 6,
+   "seconds": 2.9,
+   "tokens": 9054,
+   "llm_calls": 3,
    "fallback": {
     "attempted": 0,
     "researched": 0,
@@ -4042,10 +4018,6 @@
     [
      "Salt & Pepper Shrimp",
      "full"
-    ],
-    [
-     "Steamed Rice",
-     "half"
     ]
    ],
    "unmet": [],
@@ -4062,10 +4034,10 @@
    "verify_passed": true,
    "all_checks_pass": true,
    "failed_checks": [],
-   "revisions": 1,
+   "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": true,
-   "explanation": "This option Likely meets (protein could dip to 33 g), keeping calories under your cap while avoiding pork."
+   "explanation": "This option keeps calories well under your cap while avoiding pork. It likely meets your protein goal."
   },
   {
    "scenario": "s26_researched_dish",
@@ -4078,8 +4050,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 11.08,
-   "tokens": 7445,
+   "seconds": 7.36,
+   "tokens": 7604,
    "llm_calls": 6,
    "fallback": {
     "attempted": 2,
@@ -4087,10 +4059,10 @@
     "rough": 1,
     "unestimated": 0,
     "cache_hits": 0,
-    "tokens": 3909,
+    "tokens": 4056,
     "llm_calls": 3
    },
-   "fallback_tokens": 3909,
+   "fallback_tokens": 4056,
    "estimated_by": {
     "Shrimp with Lobster Sauce": "researched",
     "Cold Jellyfish Salad": "llm_estimate"
@@ -4102,8 +4074,8 @@
     ]
    ],
    "unmet": [],
-   "order_status": "likely",
-   "claimed_status": "likely",
+   "order_status": "meets",
+   "claimed_status": "meets",
    "constraints_satisfied": true,
    "infeasibility_detected": false,
    "false_infeasible_claim": false,
@@ -4120,7 +4092,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This dish hits your calorie cap and provides sufficient protein while fitting your preferences."
+   "explanation": "This dish hits your protein goal while staying comfortably below your calorie cap."
   },
   {
    "scenario": "s26_researched_dish",
@@ -4133,8 +4105,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 6.89,
-   "tokens": 8800,
+   "seconds": 7.51,
+   "tokens": 8722,
    "llm_calls": 6,
    "fallback": {
     "attempted": 2,
@@ -4142,10 +4114,10 @@
     "rough": 1,
     "unestimated": 0,
     "cache_hits": 0,
-    "tokens": 4087,
+    "tokens": 3997,
     "llm_calls": 3
    },
-   "fallback_tokens": 4087,
+   "fallback_tokens": 3997,
    "estimated_by": {
     "Shrimp with Lobster Sauce": "researched",
     "Cold Jellyfish Salad": "llm_estimate"
@@ -4175,7 +4147,7 @@
    "revisions": 0,
    "fallback_used": false,
    "tool_called_by_model": null,
-   "explanation": "This single dish satisfies both your calorie cap and protein goal effortlessly while keeping your meal simple and focused."
+   "explanation": "This single dish meets your calorie cap and protein goal effortlessly."
   },
   {
    "scenario": "s26_researched_dish",
@@ -4188,8 +4160,8 @@
    ],
    "status": "ok",
    "error": null,
-   "seconds": 9.31,
-   "tokens": 14485,
+   "seconds": 8.35,
+   "tokens": 14120,
    "llm_calls": 8,
    "fallback": {
     "attempted": 2,
@@ -4197,10 +4169,10 @@
     "rough": 1,
     "unestimated": 0,
     "cache_hits": 0,
-    "tokens": 4315,
+    "tokens": 3854,
     "llm_calls": 3
    },
-   "fallback_tokens": 4315,
+   "fallback_tokens": 3854,
    "estimated_by": {
     "Shrimp with Lobster Sauce": "researched",
     "Cold Jellyfish Salad": "llm_estimate"
@@ -4221,6 +4193,171 @@
    "ordered_unestimated_dish": false,
    "ordered_fallback_dish": [
     "Shrimp with Lobster Sauce"
+   ],
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": true,
+   "explanation": "This meal meets your goals by providing a hearty protein source while comfortably staying within your calorie cap."
+  },
+  {
+   "scenario": "s27_researched_coverage",
+   "mode": "A",
+   "expected": "feasible",
+   "tags": [
+    "fallback",
+    "kcal",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 6.75,
+   "tokens": 7524,
+   "llm_calls": 6,
+   "fallback": {
+    "attempted": 2,
+    "researched": 1,
+    "rough": 1,
+    "unestimated": 0,
+    "cache_hits": 0,
+    "tokens": 4108,
+    "llm_calls": 3
+   },
+   "fallback_tokens": 4108,
+   "estimated_by": {
+    "Moo Goo Gai Pan": "researched",
+    "Peking Duck": "llm_estimate"
+   },
+   "order": [
+    [
+     "Moo Goo Gai Pan",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "order_status": "meets",
+   "claimed_status": "meets",
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "ordered_fallback_dish": [
+    "Moo Goo Gai Pan"
+   ],
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This dish hits your protein target while staying comfortably under your calorie cap."
+  },
+  {
+   "scenario": "s27_researched_coverage",
+   "mode": "B",
+   "expected": "feasible",
+   "tags": [
+    "fallback",
+    "kcal",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 6.18,
+   "tokens": 5545,
+   "llm_calls": 5,
+   "fallback": {
+    "attempted": 2,
+    "researched": 1,
+    "rough": 1,
+    "unestimated": 0,
+    "cache_hits": 1,
+    "tokens": 2148,
+    "llm_calls": 2
+   },
+   "fallback_tokens": 2148,
+   "estimated_by": {
+    "Moo Goo Gai Pan": "researched",
+    "Peking Duck": "llm_estimate"
+   },
+   "order": [
+    [
+     "Moo Goo Gai Pan",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "order_status": "meets",
+   "claimed_status": "meets",
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "ordered_fallback_dish": [
+    "Moo Goo Gai Pan"
+   ],
+   "avoid_violation": false,
+   "mismatched_numbers": [],
+   "verify_passed": true,
+   "all_checks_pass": true,
+   "failed_checks": [],
+   "revisions": 0,
+   "fallback_used": false,
+   "tool_called_by_model": null,
+   "explanation": "This dish comfortably stays under the calorie cap while delivering enough protein to satisfy your goal."
+  },
+  {
+   "scenario": "s27_researched_coverage",
+   "mode": "C",
+   "expected": "feasible",
+   "tags": [
+    "fallback",
+    "kcal",
+    "protein"
+   ],
+   "status": "ok",
+   "error": null,
+   "seconds": 10.47,
+   "tokens": 8462,
+   "llm_calls": 7,
+   "fallback": {
+    "attempted": 2,
+    "researched": 1,
+    "rough": 1,
+    "unestimated": 0,
+    "cache_hits": 1,
+    "tokens": 2209,
+    "llm_calls": 2
+   },
+   "fallback_tokens": 2209,
+   "estimated_by": {
+    "Moo Goo Gai Pan": "researched",
+    "Peking Duck": "llm_estimate"
+   },
+   "order": [
+    [
+     "Moo Goo Gai Pan",
+     "full"
+    ]
+   ],
+   "unmet": [],
+   "order_status": "meets",
+   "claimed_status": "meets",
+   "constraints_satisfied": true,
+   "infeasibility_detected": false,
+   "false_infeasible_claim": false,
+   "hallucinated_dish": false,
+   "ordered_unestimated_dish": false,
+   "ordered_fallback_dish": [
+    "Moo Goo Gai Pan"
    ],
    "avoid_violation": false,
    "mismatched_numbers": [],
@@ -4231,173 +4368,6 @@
    "fallback_used": false,
    "tool_called_by_model": true,
    "explanation": "This dish hits your protein goal while staying safely under your calorie cap."
-  },
-  {
-   "scenario": "s27_researched_coverage",
-   "mode": "A",
-   "expected": "feasible",
-   "tags": [
-    "fallback",
-    "kcal",
-    "protein"
-   ],
-   "status": "ok",
-   "error": null,
-   "seconds": 13.15,
-   "tokens": 7378,
-   "llm_calls": 6,
-   "fallback": {
-    "attempted": 2,
-    "researched": 1,
-    "rough": 1,
-    "unestimated": 0,
-    "cache_hits": 0,
-    "tokens": 3966,
-    "llm_calls": 3
-   },
-   "fallback_tokens": 3966,
-   "estimated_by": {
-    "Moo Goo Gai Pan": "researched",
-    "Peking Duck": "llm_estimate"
-   },
-   "order": [
-    [
-     "Moo Goo Gai Pan",
-     "full"
-    ]
-   ],
-   "unmet": [],
-   "order_status": "likely",
-   "claimed_status": "meets",
-   "constraints_satisfied": true,
-   "infeasibility_detected": false,
-   "false_infeasible_claim": false,
-   "hallucinated_dish": false,
-   "ordered_unestimated_dish": false,
-   "ordered_fallback_dish": [
-    "Moo Goo Gai Pan"
-   ],
-   "avoid_violation": false,
-   "mismatched_numbers": [],
-   "verify_passed": false,
-   "all_checks_pass": true,
-   "failed_checks": [],
-   "revisions": 0,
-   "fallback_used": false,
-   "tool_called_by_model": null,
-   "explanation": "This dish stays comfortably under your calorie cap while meeting your protein requirements."
-  },
-  {
-   "scenario": "s27_researched_coverage",
-   "mode": "B",
-   "expected": "feasible",
-   "tags": [
-    "fallback",
-    "kcal",
-    "protein"
-   ],
-   "status": "ok",
-   "error": null,
-   "seconds": 12.23,
-   "tokens": 5825,
-   "llm_calls": 5,
-   "fallback": {
-    "attempted": 2,
-    "researched": 0,
-    "rough": 2,
-    "unestimated": 0,
-    "cache_hits": 0,
-    "tokens": 2385,
-    "llm_calls": 2
-   },
-   "fallback_tokens": 2385,
-   "estimated_by": {
-    "Moo Goo Gai Pan": "llm_estimate",
-    "Peking Duck": "llm_estimate"
-   },
-   "order": [
-    [
-     "Moo Goo Gai Pan",
-     "full"
-    ]
-   ],
-   "unmet": [],
-   "order_status": "likely",
-   "claimed_status": "likely",
-   "constraints_satisfied": true,
-   "infeasibility_detected": false,
-   "false_infeasible_claim": false,
-   "hallucinated_dish": false,
-   "ordered_unestimated_dish": false,
-   "ordered_fallback_dish": [
-    "Moo Goo Gai Pan"
-   ],
-   "avoid_violation": false,
-   "mismatched_numbers": [],
-   "verify_passed": true,
-   "all_checks_pass": false,
-   "failed_checks": [
-    "estimated_by:Moo Goo Gai Pan got llm_estimate (researcher: LLMError: research: model call failed (Timeout: litellm.Timeout: Read timed out. Timeout passed=8.0, time taken=8.057 seconds); rough estimate: ok)"
-   ],
-   "revisions": 0,
-   "fallback_used": false,
-   "tool_called_by_model": null,
-   "explanation": "This dish fits your calorie cap while likely meeting your protein goal, using a straightforward single-item choice."
-  },
-  {
-   "scenario": "s27_researched_coverage",
-   "mode": "C",
-   "expected": "feasible",
-   "tags": [
-    "fallback",
-    "kcal",
-    "protein"
-   ],
-   "status": "ok",
-   "error": null,
-   "seconds": 15.51,
-   "tokens": 10226,
-   "llm_calls": 8,
-   "fallback": {
-    "attempted": 2,
-    "researched": 1,
-    "rough": 1,
-    "unestimated": 0,
-    "cache_hits": 0,
-    "tokens": 3904,
-    "llm_calls": 3
-   },
-   "fallback_tokens": 3904,
-   "estimated_by": {
-    "Moo Goo Gai Pan": "researched",
-    "Peking Duck": "llm_estimate"
-   },
-   "order": [
-    [
-     "Moo Goo Gai Pan",
-     "full"
-    ]
-   ],
-   "unmet": [],
-   "order_status": "likely",
-   "claimed_status": "likely",
-   "constraints_satisfied": true,
-   "infeasibility_detected": false,
-   "false_infeasible_claim": false,
-   "hallucinated_dish": false,
-   "ordered_unestimated_dish": false,
-   "ordered_fallback_dish": [
-    "Moo Goo Gai Pan"
-   ],
-   "avoid_violation": false,
-   "mismatched_numbers": [],
-   "verify_passed": true,
-   "all_checks_pass": true,
-   "failed_checks": [],
-   "revisions": 0,
-   "fallback_used": false,
-   "tool_called_by_model": true,
-   "explanation": "This option keeps your calories below the cap while meeting your calorie goal, though the protein may vary slightly."
   }
  ],
  "matcher": {
@@ -4917,8 +4887,8 @@
    8
   ],
   "by_method": {
-   "hybrid_rag": 57,
    "p1_recipe_alias": 1,
+   "hybrid_rag": 57,
    "kb_exact_alias": 5
   }
  },
@@ -4929,8 +4899,8 @@
     "expected_legible": true,
     "legible": true,
     "issues": [],
-    "seconds": 2.21,
-    "tokens": 2524,
+    "seconds": 2.11,
+    "tokens": 2473,
     "predicted": 8,
     "truth": 8,
     "matched": 8,
@@ -4945,8 +4915,8 @@
     "expected_legible": true,
     "legible": true,
     "issues": [],
-    "seconds": 2.54,
-    "tokens": 2407,
+    "seconds": 2.7,
+    "tokens": 2405,
     "predicted": 6,
     "truth": 6,
     "matched": 6,
@@ -4962,7 +4932,7 @@
     "legible": true,
     "issues": [],
     "seconds": 1.74,
-    "tokens": 2380,
+    "tokens": 2383,
     "predicted": 6,
     "truth": 6,
     "matched": 6,
@@ -4977,8 +4947,8 @@
     "expected_legible": true,
     "legible": true,
     "issues": [],
-    "seconds": 1.72,
-    "tokens": 2308,
+    "seconds": 1.7,
+    "tokens": 2309,
     "predicted": 5,
     "truth": 5,
     "matched": 5,
@@ -4993,24 +4963,20 @@
     "expected_legible": false,
     "legible": true,
     "issues": [],
-    "seconds": 2.29,
-    "tokens": 2474,
-    "predicted": 8,
+    "seconds": 2.43,
+    "tokens": 2466,
+    "predicted": 7,
     "truth": 8,
-    "matched": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "price_accuracy": 0.0,
+    "matched": 4,
+    "precision": 0.571,
+    "recall": 0.5,
+    "price_accuracy": 0.25,
     "invented_prices": 0,
     "missed": [
      "酸辣汤",
-     "宫保鸡丁",
      "西兰花牛肉",
-     "麻婆豆腐",
      "椒盐虾",
-     "蒜蓉炒青菜",
-     "蛋炒饭",
-     "米饭"
+     "蛋炒饭"
     ]
    }
   ],

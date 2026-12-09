@@ -42,8 +42,8 @@ Goal status rule: calorie cap strict (high estimate <= cap), protein typical (ty
 | s16_chinese_preferences | C | feasible | feasible | meets | yes | full Beef with Broccoli, half Tomato Scrambled Eggs |  |
 | s17_light_style | B | feasible | feasible | meets | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
 | s17_light_style | C | feasible | feasible | meets | yes | full Miso Soup, full Salmon Sashimi, full Edamame |  |
-| s18_solo_style | B | feasible | feasible | meets | yes | full Beef Noodle Soup, half Smashed Cucumber Salad |  |
-| s18_solo_style | C | feasible | feasible | meets | yes | full Beef Noodle Soup, half Smashed Cucumber Salad |  |
+| s18_solo_style | B | feasible | feasible | meets | yes | full Beef Noodle Soup |  |
+| s18_solo_style | C | feasible | feasible | meets | yes | full Beef Noodle Soup |  |
 | s19_sharing_style | B | feasible | feasible | meets | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
 | s19_sharing_style | C | feasible | feasible | meets | yes | full Sweet and Sour Pork, half Stir-fried Greens, full Egg Fried Rice, half Hot and Sour Soup |  |
 | s20_half_portion_needed | B | feasible | feasible | meets | yes | half General Tso's Chicken, half Plain Congee |  |
@@ -56,12 +56,12 @@ Goal status rule: calorie cap strict (high estimate <= cap), protein typical (ty
 | s23_no_goals | C | feasible | feasible | meets | yes | full Shredded Pork with Green Pepper |  |
 | s24_large_menu | B | feasible | feasible | meets | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
 | s24_large_menu | C | feasible | feasible | meets | yes | full Salt and Pepper Shrimp, full Hot and Sour Soup |  |
-| s25_likely_protein | B | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
-| s25_likely_protein | C | feasible | feasible | likely | yes | full Salt & Pepper Shrimp, half Steamed Rice |  |
+| s25_likely_protein | B | feasible | feasible | likely | yes | full Salt & Pepper Shrimp |  |
+| s25_likely_protein | C | feasible | feasible | likely | yes | full Salt & Pepper Shrimp |  |
 | s26_researched_dish | B | feasible | feasible | meets | yes | full Shrimp with Lobster Sauce |  |
 | s26_researched_dish | C | feasible | feasible | meets | yes | full Shrimp with Lobster Sauce |  |
-| s27_researched_coverage | B | feasible | feasible | likely | yes | full Moo Goo Gai Pan, half Steamed Rice |  |
-| s27_researched_coverage | C | feasible | feasible | likely | yes | full Moo Goo Gai Pan, half Steamed Rice |  |
+| s27_researched_coverage | B | feasible | feasible | likely | yes | full Moo Goo Gai Pan |  |
+| s27_researched_coverage | C | feasible | feasible | likely | yes | full Moo Goo Gai Pan |  |
 
 Pass rate by tag: budget 16/16, chinese_only 6/6, fallback 4/4, half_portion 2/2, infeasible 8/8, kcal 36/36, kcal_only 12/12, likely 2/2, meal_style 6/6, membership 2/2, missing_prices 6/6, no_goals 2/2, preferences 10/10, protein 30/30
 

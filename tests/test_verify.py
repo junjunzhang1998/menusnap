@@ -114,8 +114,8 @@ def test_duplicate_and_empty_orders_fail(case):
 
 # --- status labels: meets / likely / fails --------------------------------------------------------
 
-# The bilingual eval menu (the old demo photo), goals 800 kcal / 35 g, no pork: full Salt & Pepper Shrimp + half Steamed
-# Rice is 386-787 kcal and 33/42/51 g protein -> "Likely meets (protein could dip to 33 g)".
+# The bilingual eval menu (the old demo photo), goals 800 kcal / 35 g, no pork: full Salt & Pepper Shrimp is
+# 288-625 kcal and 31/39/47 g protein -> "Likely meets (protein could dip to 31 g)".
 DEMO = [("Hot & Sour Soup", 5.5), ("Kung Pao Chicken", 15.95), ("Beef with Broccoli", 16.95), ("Mapo Tofu", 12.95),
         ("Salt & Pepper Shrimp", 19.95), ("Garlic Bok Choy", 11.95), ("Egg Fried Rice", 10.95), ("Steamed Rice", 2.0)]
 
@@ -135,7 +135,7 @@ def test_likely_answer_passes_and_is_labeled(likely_case):
     report = run(likely_case, likely_case[5])
     assert report["passed"], failed(report)
     assert report["recomputed"]["order_status"] == "likely"
-    assert report["recomputed"]["order_label"] == "Likely meets (protein could dip to 33 g)"
+    assert report["recomputed"]["order_label"] == "Likely meets (protein could dip to 31 g)"
     out = likely_case[5]
     assert (out.claims.kcal_cap, out.claims.protein_goal, out.claims.overall) == ("meets", "likely", "likely")
 

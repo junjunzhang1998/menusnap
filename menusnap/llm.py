@@ -25,6 +25,16 @@ class LLMError(Exception):
     pass
 
 
+TRANSIENT_STATUS = {429, 500, 502, 503, 504}
+TRANSIENT_NAMES = {"RateLimitError", "InternalServerError", "ServiceUnavailableError", "APIConnectionError"}
+
+
+def is_transient(error: BaseException) -> bool:
+    """A provider error worth one retry: a 5xx or a rate limit (429). Looks through LLMError to its cause."""
+    e = error.__cause__ if isinstance(error, LLMError) and error.__cause__ is not None else error
+    return getattr(e, "status_code", None) in TRANSIENT_STATUS or type(e).__name__ in TRANSIENT_NAMES
+
+
 @dataclass
 class CallRecord:
     stage: str

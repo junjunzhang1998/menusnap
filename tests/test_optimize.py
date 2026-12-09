@@ -34,12 +34,13 @@ def test_kcal_cap_is_strict_and_protein_uses_typical(fake_llm, embedder):
 
 
 def test_best_option_matches_independent_brute_force(fake_llm, embedder):
-    """With a protein goal, option 1 has the best status, then the largest typical margin (the smaller
-    of kcal headroom and protein surplus, each relative to its goal) of any acceptable order."""
+    """With a protein goal, option 1 has the best status of any acceptable order, and it is clearly
+    better than every cheaper order with that status: more than 10% of the goal more protein, or
+    more than 10% of the cap fewer kcal, without being worse on the other goal."""
     dishes, recs = setup(MENU, fake_llm, embedder)
     goals = Goals(max_kcal=950, min_protein_g=30, budget=40)
     res = optimize(dishes, recs, goals)
-    best = None
+    orders = []
     for k in (1, 2, 3):
         for combo in combinations(dishes, k):
             for portions in product((0.5, 1.0), repeat=k):
@@ -47,12 +48,15 @@ def test_best_option_matches_independent_brute_force(fake_llm, embedder):
                 kcal_hi, kcal_typ = math.ceil(s("kcal", "high") - 1e-9), round(s("kcal", "typical"))
                 prot_lo, prot_typ = math.floor(s("protein_g", "low") + 1e-9), round(s("protein_g", "typical"))
                 if kcal_hi <= 950 and prot_typ >= 30 and sum(d.price for d in combo) <= 40:
-                    key = (prot_lo >= 30, round(min((950 - kcal_typ) / 950, (prot_typ - 30) / 30), 3))
-                    best = max(best or key, key)
+                    orders.append((prot_lo >= 30, round(sum(d.price for d in combo), 2), kcal_typ, prot_typ))
     top = res["options"][0]
     t = top["totals"]
-    got = (top["order_status"] == "meets", round(min((950 - t["kcal"]["typical"]) / 950, (t["protein_g"]["typical"] - 30) / 30), 3))
-    assert got == best
+    top_meets, top_k, top_p = top["order_status"] == "meets", t["kcal"]["typical"], t["protein_g"]["typical"]
+    assert top_meets == max(o[0] for o in orders)
+    for meets, cost, k, p in orders:
+        if meets == top_meets and cost < top["cost"]:
+            clearly = (top_p - p > 3 and top_k <= k) or (k - top_k > 95 and top_p >= p)
+            assert clearly, (cost, k, p, top["cost"], top_k, top_p)
 
 
 def test_half_portion_charges_full_price(fake_llm, embedder):

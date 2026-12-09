@@ -305,3 +305,205 @@ def test_rough_estimate_caps_meets_at_likely_end_to_end(embedder):
     assert opt["order_label"] == "Likely meets (rough estimate for Cumin Lamb)"
     assert r["recommendation"]["order_status"] == "likely"
     assert r["critic"]["passed"] and not r["critic"]["fallback_used"], r["critic"]
+
+
+# --- 1/2. rough estimate: one retry on a temporary error, real error text in the trail ---------------
+
+
+class InternalServerError(Exception):  # named like litellm's; is_transient also reads status_code
+    status_code = 500
+
+
+class RateLimitError(Exception):
+    status_code = 429
+
+
+def rough_llm(errors: list, log: list):
+    """The rough-estimate call raises errors[0], errors[1], ... in turn, then answers."""
+    def rough(_):
+        log.append("rough")
+        if errors:
+            raise errors.pop(0)
+        return RoughEstimates(estimates=[ROUGH_DUCK])
+    return llm_answering(research=fail, rough=rough)
+
+
+@pytest.mark.parametrize("error", [InternalServerError("Internal error encountered."), RateLimitError("quota exceeded")])
+def test_rough_estimate_retries_once_on_a_temporary_error(error):
+    log, dishes = [], dishes_from([("Peking Duck", 40.0)])
+    recs = no_estimate_records(dishes)
+    s = fill_missing(dishes, recs, rough_llm([error], log), Trace())
+    assert log == ["rough", "rough"] and recs["d1"]["method"] == "llm_estimate" and s["rough"] == 1
+    assert recs["d1"]["fallback_trail"][-1] == "rough estimate: ok"
+
+
+def test_rough_estimate_retries_only_once_and_keeps_the_error_text():
+    log, dishes = [], dishes_from([("Peking Duck", 40.0)])
+    recs = no_estimate_records(dishes)
+    fill_missing(dishes, recs, rough_llm([InternalServerError("Internal error encountered."),
+                                          InternalServerError("Internal error, again.")], log), Trace())
+    assert log == ["rough", "rough"] and recs["d1"]["estimate"] is None
+    assert recs["d1"]["fallback_trail"][-1] == "rough estimate: Internal error, again."
+
+
+def test_rough_estimate_does_not_retry_other_errors():
+    log, dishes = [], dishes_from([("Peking Duck", 40.0)])
+    recs = no_estimate_records(dishes)
+    fill_missing(dishes, recs, rough_llm([ValueError("bad request: schema rejected")], log), Trace())
+    assert log == ["rough"] and recs["d1"]["fallback_trail"][-1] == "rough estimate: bad request: schema rejected"
+
+
+def test_rough_estimate_retry_needs_time_left_and_gets_only_what_is_left(monkeypatch):
+    from menusnap import fallback
+    seen = []
+
+    class Spy(FakeLLM):
+        def chat(self, trace, stage, messages, response_format=None, tools=None, tool_choice=None, timeout=None):
+            if stage == "rough_estimate":
+                seen.append(timeout)
+            return super().chat(trace, stage, messages, response_format, tools, tool_choice, timeout)
+
+    def make(errors):
+        def handler(stage, messages, rf, tools):
+            if stage == "research":
+                raise RuntimeError("boom")
+            if errors:
+                time.sleep(0.05)  # the failed call uses some of the 8 s
+                raise errors.pop(0)
+            return RoughEstimates(estimates=[ROUGH_DUCK])
+        return Spy(handler)
+
+    dishes = dishes_from([("Peking Duck", 40.0)])
+    fill_missing(dishes, no_estimate_records(dishes), make([InternalServerError("x")]), Trace())
+    assert seen[0] == 8.0 and 7.0 < seen[1] < 7.99  # the retry gets what is left of the 8 s
+    seen.clear()
+    monkeypatch.setattr(fallback, "ROUGH_TIMEOUT_SECONDS", 0.5)  # less than MIN_RETRY_SECONDS left: no retry
+    recs = no_estimate_records(dishes)
+    fill_missing(dishes, recs, make([InternalServerError("x")]), Trace())
+    assert seen == [0.5] and recs["d1"]["estimate"] is None
+
+
+def test_is_transient_looks_through_llm_error():
+    from menusnap.llm import LLMError, is_transient
+    try:
+        try:
+            raise InternalServerError("500")
+        except InternalServerError as inner:
+            raise LLMError("rough_estimate: model call failed") from inner
+    except LLMError as e:
+        assert is_transient(e)
+    assert not is_transient(LLMError("rough_estimate: model did not return valid RoughEstimates"))
+    assert not is_transient(ValueError("400"))
+
+
+# --- 3. an ingredient name that ends with exactly one snapshot food -----------------------------------
+
+
+@pytest.mark.parametrize("name, food", [
+    ("whole duck", "duck"), ("roasted whole duck", "duck"), ("fresh snow peas", "snow peas"),
+    ("canned water chestnut", "water chestnuts"), ("boneless skinless chicken breast", "chicken breast"),
+    ("lean ground beef", None),        # "ground beef" and "beef": more than one food fits
+    ("homemade beef broth", None),     # "beef broth" and "beef"
+    ("egg noodles", None),             # egg is not the last word: egg noodles are not egg
+    ("potato starch", None), ("jellyfish", None),
+])
+def test_contained_food(name, food):
+    assert researcher._contained_food(name) == food
+
+
+def test_whole_duck_is_totalled_as_duck_and_chicken_broth_never_as_chicken():
+    est = to_estimate(recipe(("whole duck", 250), ("chicken broth", 50), ("scallion", 20)), "regular")
+    want = kcal("duck", 250) + kcal("chicken broth", 50) + kcal("scallion", 20)
+    assert est["full_serving"]["kcal"]["typical"] == pytest.approx(want)
+    assert "Left out" not in " ".join(est["full_serving"]["assumptions"])
+    assert researcher._lookup(ing("chicken broth", 50))[1] == "chicken broth"
+
+
+# --- 4. the "Not recommended" note names every step that failed ---------------------------------------
+
+
+def test_not_recommended_note_names_the_researcher_and_rough_estimate_failures():
+    from menusnap.optimize import optimize
+    dishes = dishes_from([("Peking Duck", 40.0), ("Steamed Rice", 2.0)])
+    recs = no_estimate_records(dishes[:1])
+    recs["d1"]["reason"] = "matcher: no candidate is the same dish"
+    duck = recipe(("duck", 250), ("mandarin pancakes", 80), ("scallion", 20), ("cucumber", 30))  # pancakes: 21%
+
+    def server_error(_):
+        raise InternalServerError("Internal error encountered.")
+    fill_missing(dishes[:1], recs, llm_answering(research=lambda _: duck, rough=server_error), Trace())
+    reason = next(x["reason"] for x in optimize(dishes[:1], recs, Goals(max_kcal=800))["excluded"])
+    assert reason == ("No nutrition estimate. Knowledge base: matcher: no candidate is the same dish; "
+                      "researcher: 21% of the order has no USDA snapshot entry (mandarin pancakes 80 g); "
+                      "rough estimate: Internal error encountered.")
+
+
+def test_not_recommended_note_without_fallback_is_unchanged():
+    from menusnap.optimize import optimize
+    dishes = dishes_from([("Peking Duck", 40.0)])
+    recs = no_estimate_records(dishes)
+    reason = optimize(dishes, recs, Goals(max_kcal=800))["excluded"][0]["reason"]
+    assert reason == "No nutrition estimate (no candidate)."
+
+
+# --- 6. cold start: background warm-up, 15 s for the process's first researcher call ------------------
+
+
+def test_first_researcher_call_gets_15s_then_8s():
+    seen = []
+
+    class Spy(FakeLLM):
+        def chat(self, trace, stage, messages, response_format=None, tools=None, tool_choice=None, timeout=None):
+            seen.append(timeout)
+            return super().chat(trace, stage, messages, response_format, tools, tool_choice, timeout)
+
+    researcher.reset_first_call(False)
+    calls = iter([RuntimeError("cold start failure"), MGGP])
+
+    def handler(*_):
+        out = next(calls)
+        if isinstance(out, Exception):
+            raise out
+        return out
+    with pytest.raises(ResearchError):  # the first call finishing, even with an error, ends the cold start
+        researcher.research(Spy(handler), Trace(), "Moo Goo Gai Pan", "")
+    researcher.research(Spy(handler), Trace(), "Moo Goo Gai Pan", "")
+    assert seen == [15.0, 8.0]
+
+
+def test_fallback_waits_for_the_longer_first_call(monkeypatch):
+    monkeypatch.setattr(researcher, "FIRST_CALL_TIMEOUT_SECONDS", 1.0)
+    monkeypatch.setattr(researcher, "TIMEOUT_SECONDS", 0.1)
+    researcher.reset_first_call(False)
+
+    def slowish(_):
+        time.sleep(0.5)  # over the warm 0.1 s (+1 s wait slack is not enough to matter here) but under the cold 1 s
+        return MGGP
+    dishes = dishes_from([("Moo Goo Gai Pan", 14.0)])
+    recs = no_estimate_records(dishes)
+    fill_missing(dishes, recs, llm_answering(research=slowish, rough=fail), Trace())
+    assert recs["d1"]["method"] == "researched"
+
+
+def test_warm_up_ignores_errors_and_caches_a_success():
+    researcher.warm_up(llm_answering(research=fail))  # no exception
+    log = []
+    researcher.warm_up(llm_answering(research=lambda _: MGGP, log=log))
+    _, _, cached = researcher.research(llm_answering(research=fail), Trace(), *researcher.WARMUP_DISH)
+    assert cached and len(log) == 1
+
+
+def test_app_startup_fires_one_background_warm_up(monkeypatch):
+    import threading
+
+    from fastapi.testclient import TestClient
+
+    import app as web
+    started = threading.Event()
+    monkeypatch.setenv("MENUSNAP_WARMUP", "1")
+    monkeypatch.setattr(researcher, "warm_up", lambda llm: (time.sleep(0.3), started.set()))
+    t0 = time.perf_counter()
+    with TestClient(web.app) as client:  # runs the lifespan (startup)
+        assert time.perf_counter() - t0 < 0.3  # startup did not wait for the warm-up call
+        assert client.get("/api/health").json()["ok"]
+        assert started.wait(2)

@@ -129,8 +129,9 @@ def test_demo_case_is_likely_not_infeasible(demo):
     res = optimize(dishes, recs, Goals(max_kcal=800, min_protein_g=35, preferences=["no pork"]))
     top = res["options"][0]
     assert res["status"] == "feasible"
-    assert [(i["portion_label"], i["name_en"]) for i in top["items"]] == [("full", "Salt & Pepper Shrimp"), ("half", "Steamed Rice")]
-    assert top["order_status"] == "likely" and top["totals"]["protein_g"] == {"low": 33, "typical": 42, "high": 51}
+    # Shrimp alone ($19.95) beats shrimp + half rice ($21.95): the rice adds 3 g protein, under 10% of the goal.
+    assert [(i["portion_label"], i["name_en"]) for i in top["items"]] == [("full", "Salt & Pepper Shrimp")]
+    assert top["order_status"] == "likely" and top["totals"]["protein_g"] == {"low": 31, "typical": 39, "high": 47}
     assert all(o["order_status"] == "likely" for o in res["options"])  # nothing meets both at the cautious end
 
 
@@ -154,15 +155,12 @@ def test_strict_protein_config_restores_the_old_rule(demo, monkeypatch):
 def test_ranking_status_first_then_margin(demo):
     dishes, recs = demo
     goals = Goals(max_kcal=1100, min_protein_g=42)
-    o = optimize(dishes, recs, goals)["options"]
-    # option 1 meets; option 2 is only likely even though its typical margin is larger
+    o = optimize(dishes, recs, goals, top_k=100)["options"]
+    # option 1 meets; "likely" options with a larger typical margin still rank below it
     assert o[0]["order_status"] == "meets" and o[1]["order_status"] == "likely"
-    assert typical_margin(o[1]["totals"], goals) > typical_margin(o[0]["totals"], goals)
+    assert max(typical_margin(x["totals"], goals) for x in o[1:]) > typical_margin(o[0]["totals"], goals)
     ranks = [opt_mod.STATUS_RANK[x["order_status"]] for x in o]
     assert ranks == sorted(ranks, reverse=True)
-    for a, b in zip(o, o[1:]):
-        if a["order_status"] == b["order_status"]:
-            assert round(typical_margin(a["totals"], goals), 3) >= round(typical_margin(b["totals"], goals), 3)
 
 
 def _brute_totals(recs, combo, portions):
@@ -208,7 +206,7 @@ def test_all_fails_is_infeasible(demo):
 
 
 @pytest.mark.parametrize("goals, status, label", [
-    (dict(max_kcal=800, min_protein_g=35), "likely", "Likely meets (protein could dip to 33 g)"),
+    (dict(max_kcal=800, min_protein_g=35), "likely", "Likely meets (protein could dip to 31 g)"),
     (dict(max_kcal=900, min_protein_g=30), "meets", "Meets your goals"),
     (dict(max_kcal=800, min_protein_g=80), "fails", "Doesn't meet"),
 ])
@@ -448,3 +446,50 @@ def test_no_goals_is_not_capped():
     (d,) = dishes_from([("X", "Roast Thing", 20.0)])
     ev = evaluate([_item(d, _est((400, 500, 600), (40, 45, 50), "low"), 1)], Goals())
     assert ev["order_status"] == "meets" and not ev["capped_by_confidence"]
+
+
+# --- ranking: the cheaper order wins a tie unless the pricier one is clearly better -----------------
+
+
+def _menu_est(kcal, protein, name):
+    e = _est(kcal, protein, "medium")
+    e.update(kb_name=name.lower(), kb_name_zh="", course="main", cuisine="", tags=[], contains=[], vegetarian=False)
+    return e
+
+
+def test_cheaper_order_wins_unless_clearly_better_moo_goo_gai_pan():
+    # The live result: three halves ($30.90) ranked first, over a full Moo Goo Gai Pan ($14.95) with the
+    # same status and almost the same numbers (577 vs 494 kcal, 41 vs 40 g protein).
+    dishes = dishes_from([("Moo Goo Gai Pan", 14.95), ("Chicken with Snow Peas", 13.95), ("Steamed Rice", 2.0)])
+    ests = [((358, 494, 664), (32, 40, 51)), ((293, 400, 533), (29, 37, 46)), ((195, 260, 325), (4, 5, 7))]
+    recs = {d.id: {"estimate": _menu_est(k, p, d.name_en)} for d, (k, p) in zip(dishes, ests)}
+    goals = Goals(max_kcal=800, min_protein_g=35)
+    ranked = optimize(dishes, recs, goals, top_k=100)["options"]
+    names = [sorted((i["portion_label"], i["name_en"]) for i in o["items"]) for o in ranked]
+    mggp = names.index([("full", "Moo Goo Gai Pan")])
+    halves = names.index([("half", "Chicken with Snow Peas"), ("half", "Moo Goo Gai Pan"), ("half", "Steamed Rice")])
+    assert ranked[mggp]["cost"] == 14.95 and ranked[halves]["cost"] == 30.9
+    assert ranked[mggp]["order_status"] == ranked[halves]["order_status"] == "likely"
+    assert mggp < halves
+    # The cheapest likely order wins outright: full Chicken with Snow Peas, $13.95, fewer kcal than Moo Goo Gai Pan.
+    assert names[0] == [("full", "Chicken with Snow Peas")]
+
+
+def test_pricier_order_wins_when_clearly_better():
+    # Two dishes, same status: the $20 one has 10 g more protein (over 10% of a 35 g goal) and no more kcal.
+    dishes = dishes_from([("Lean Dish", 20.0), ("Cheap Dish", 10.0)])
+    ests = [((300, 400, 500), (40, 50, 60)), ((300, 400, 500), (30, 40, 50))]
+    recs = {d.id: {"estimate": _menu_est(k, p, d.name_en)} for d, (k, p) in zip(dishes, ests)}
+    top = optimize(dishes, recs, Goals(max_kcal=800, min_protein_g=35), top_k=100)["options"]
+    singles = [o for o in top if len(o["items"]) == 1 and o["items"][0]["portion"] == 1]
+    assert [o["items"][0]["name_en"] for o in singles] == ["Lean Dish", "Cheap Dish"]
+
+
+def test_more_kcal_headroom_does_not_win_with_less_protein():
+    # The pricier order has 120 fewer kcal (over 10% of the cap) but less protein: the cheaper one wins.
+    dishes = dishes_from([("Light Dish", 20.0), ("Cheap Dish", 10.0)])
+    ests = [((200, 300, 400), (35, 38, 45)), ((300, 420, 550), (36, 40, 46))]
+    recs = {d.id: {"estimate": _menu_est(k, p, d.name_en)} for d, (k, p) in zip(dishes, ests)}
+    ranked = optimize(dishes, recs, Goals(max_kcal=800, min_protein_g=35), top_k=100)["options"]
+    singles = [o["items"][0]["name_en"] for o in ranked if len(o["items"]) == 1 and o["items"][0]["portion"] == 1]
+    assert singles.index("Cheap Dish") < singles.index("Light Dish")

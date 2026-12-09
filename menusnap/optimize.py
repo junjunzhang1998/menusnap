@@ -26,12 +26,14 @@ their trade-offs.
 
 import math
 import re
+from functools import cmp_to_key
 from itertools import combinations, product
 
 from menusnap.kb import MEAT_FLAGS
 from menusnap.schemas import Dish, Goals
 
 MAX_ITEMS = {"any": 3, "solo": 2, "light": 3, "sharing": 4}
+CLEARLY_BETTER = 0.10  # see _prefer_cheaper: margin gain (share of the goal) that justifies a pricier order
 MAX_CANDIDATES = 24  # 24 dishes x up to 4 items is about 170k orders: under a second
 TOP_K = 3
 
@@ -333,6 +335,42 @@ def typical_margin(totals: dict, goals: Goals) -> float:
     return min(m) if m else 0.0
 
 
+def _no_estimate_reason(rec: dict) -> str:
+    """Why a dish has no estimate: the knowledge-base reason, then each fallback step that failed
+    (menusnap/fallback.py records them in fallback_trail)."""
+    kb = rec.get("reason") or "not in knowledge base"
+    trail = rec.get("fallback_trail") or []
+    if not trail:
+        return f"No nutrition estimate ({kb})."
+    return f"No nutrition estimate. Knowledge base: {kb}; " + "; ".join(t.rstrip(".") for t in trail) + "."
+
+
+def _prefer_cheaper(goals: Goals):
+    """Comparator for feasible options (key, option), best first. Orders with the same status,
+    budget confirmation and preference fit and two known, different costs: the cheaper one wins
+    unless the pricier one is clearly better on a goal and no worse on the other: its typical protein
+    is more than 10% of the protein goal higher, or its typical kcal more than 10% of the cap lower.
+    (Without "no worse", 122 fewer kcal would let a pricier order with 6 g less protein win.)
+    Anything else keeps the usual key order (status, budget, margin, fit, cost)."""
+    def cmp(a, b):
+        (ka, oa), (kb, ob) = a, b
+        same = ka[0] == kb[0] and ka[1] == kb[1] and oa["preference_fit"] == ob["preference_fit"]
+        if same and oa["cost"] is not None and ob["cost"] is not None and oa["cost"] != ob["cost"]:
+            cheap, dear = (oa, ob) if oa["cost"] < ob["cost"] else (ob, oa)
+            more_protein = dear["totals"]["protein_g"]["typical"] - cheap["totals"]["protein_g"]["typical"]
+            fewer_kcal = cheap["totals"]["kcal"]["typical"] - dear["totals"]["kcal"]["typical"]
+            p_goal, k_cap = goals.min_protein_g, goals.max_kcal
+            better_p = bool(p_goal) and more_protein > CLEARLY_BETTER * p_goal
+            better_k = bool(k_cap) and fewer_kcal > CLEARLY_BETTER * k_cap
+            worse_p = bool(p_goal) and more_protein < 0
+            worse_k = bool(k_cap) and fewer_kcal < 0
+            better = (better_p and not worse_k) or (better_k and not worse_p)
+            winner = dear if better else cheap
+            return -1 if winner is oa else 1
+        return -1 if ka > kb else (1 if ka < kb else 0)
+    return cmp_to_key(cmp)
+
+
 def optimize(dishes: list[Dish], records: dict[str, dict], goals: Goals, top_k: int = TOP_K) -> dict:
     prefs = parse_preferences(goals.preferences)
     style = goals.meal_style
@@ -343,8 +381,7 @@ def optimize(dishes: list[Dish], records: dict[str, dict], goals: Goals, top_k: 
         rec = records.get(dish.id, {})
         est = rec.get("estimate")
         if est is None:
-            excluded.append({"dish_id": dish.id, "name": dish.name_en or dish.name_original,
-                             "reason": f"No nutrition estimate ({rec.get('reason') or 'not in knowledge base'})."})
+            excluded.append({"dish_id": dish.id, "name": dish.name_en or dish.name_original, "reason": _no_estimate_reason(rec)})
             continue
         bad_flags = sorted(set(est["contains"]) & set(prefs["avoid_flags"]))
         bad_tags = sorted(set(est["tags"]) & set(prefs["avoid_tags"]))
@@ -435,7 +472,10 @@ def optimize(dishes: list[Dish], records: dict[str, dict], goals: Goals, top_k: 
                         closest_by_set[dish_set] = (ckey, option)
 
     if best_by_set:
-        ranked = sorted(best_by_set.values(), key=lambda x: x[0], reverse=True)[:top_k]
+        ranked = sorted(best_by_set.values(), key=lambda x: x[0], reverse=True)
+        if has_protein:  # the margin-ranked case; kcal-only ranking (most food under the cap) is unchanged
+            ranked = sorted(ranked, key=_prefer_cheaper(goals))
+        ranked = ranked[:top_k]
         result["status"] = "feasible"
     else:
         ranked = sorted(closest_by_set.values(), key=lambda x: x[0], reverse=True)[:top_k]

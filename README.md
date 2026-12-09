@@ -61,14 +61,14 @@ The live eval ran 27 scenarios with `gemini-3.5-flash-lite` on 2026-12-08
 
 | | A | B | C |
 |---|---|---|---|
-| Goals met (23 feasible scenarios) | 57% | 100% | 100% |
-| All scenario checks pass | 15/27 | 26/27 | 27/27 |
-| Tokens per run (mean) | 3,162 | 3,934 | 9,459 |
-| Median latency | 1.5 s | 1.5 s | 3.5 s |
+| Goals met (23 feasible scenarios) | 61% | 100% | 100% |
+| All scenario checks pass | 16/27 | 27/27 | 27/27 |
+| Tokens per run (mean) | 3,171 | 3,911 | 8,991 |
+| Median latency | 1.4 s | 1.5 s | 3.2 s |
 
-The no-KB-match fallback (scenarios s26, s27) adds about 3,900–4,300 tokens and 3 calls to a run
-that uses it, and nothing to the others. Moo Goo Gai Pan is researched in 2 of 3 modes (B's
-researcher hit the 8 s timeout and fell back to the rough estimate, its one failed check). The optimizer makes the difference. The critic revised no answers in this run, but it is kept as a
+The no-KB-match fallback (scenarios s26, s27) adds about 3,900–4,100 tokens and 3 calls to a run
+that uses it (about 2,200 and 2 calls when the researched recipe is already cached), and nothing to
+the others. Moo Goo Gai Pan is researched in all three modes. The optimizer makes the difference. The critic revised no answers in this run, but it is kept as a
 safety net, because its veto stops the text from contradicting the computed result. In the offline
 eval (fake LLM, no network), all 54 scenario runs pass
 ([eval/results/offline_results.md](eval/results/offline_results.md)).

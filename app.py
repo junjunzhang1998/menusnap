@@ -6,6 +6,7 @@ menusnap/pipeline.py for the ablation study in eval/run_live.py; the public API 
 """
 
 import logging
+import os
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -14,6 +15,7 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from menusnap.agents import researcher
 from menusnap.llm import LLM, MODEL, VertexEmbedder
 from menusnap.pipeline import run
 from menusnap.schemas import Goals
@@ -33,6 +35,9 @@ log = logging.getLogger("menusnap")
 async def lifespan(_: FastAPI):
     # litellm takes a few seconds to import; do it before the first request needs it.
     threading.Thread(target=lambda: __import__("litellm"), daemon=True).start()
+    # One non-blocking researcher call so the first user request finds a warm process (errors ignored).
+    if os.environ.get("MENUSNAP_WARMUP", "1") != "0":
+        threading.Thread(target=lambda: researcher.warm_up(llm), daemon=True).start()
     yield
 
 
