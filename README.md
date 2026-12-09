@@ -15,8 +15,9 @@ goals, and get an order (dishes, half or full portions) with one clear status: *
    from the pinned USDA data (58 foods; confidence *medium*, tagged *researched*). If that fails, a
    rough LLM estimate is used (confidence *low*). A dish that fails both is never ordered.
 3. **Optimize.** Plain Python tries every order of up to 2–4 dishes at 0 / ½ / 1 portions and ranks
-   them by goal status, margin and cost. The calorie cap is checked at the high estimate, protein at
-   the typical one. An order with a rough (low-confidence) estimate is at best *Likely meets*.
+   them by goal status, then margin. On a tie in status the cheaper order wins, unless the pricier
+   one is clearly better on a goal (over 10% of the goal more protein or fewer kcal, and no worse
+   on the other). The calorie cap is checked at the high estimate, protein at the typical one. An order with a rough (low-confidence) estimate is at best *Likely meets*.
 4. **Generate.** An LLM picks one of the optimizer's options and explains it in 1–2 sentences.
 5. **Verify.** A critic LLM calls the `verify_order` tool, which recomputes every number and status.
    The answer is shown only if it passes, with up to 2 revisions and then a plain fallback summary.
@@ -43,7 +44,7 @@ per-dish estimates, the optimizer's ranked options and the critic's checks.
 | Multimodal input (menu photo + text in one call) | [menusnap/parse.py](menusnap/parse.py) |
 | Hybrid RAG (dense embeddings + keyword/alias channel, fused with RRF) + LLM matcher | [menusnap/retrieval.py](menusnap/retrieval.py), [menusnap/estimate.py](menusnap/estimate.py), [data/kb_dishes.json](data/kb_dishes.json), [data/kb_index.json](data/kb_index.json), [scripts/build_kb_index.py](scripts/build_kb_index.py) |
 | Tool calling (critic calls `verify_order`) | [menusnap/verify.py](menusnap/verify.py) |
-| Built-in tool use (Google Search grounding) + structured output, 8 s timeout, per-dish cache | [menusnap/agents/researcher.py](menusnap/agents/researcher.py) |
+| Built-in tool use (Google Search grounding) + structured output; 8 s timeout (15 s for a process's first call, warmed up in the background at startup), per-dish cache; the rough estimate retries once on a 5xx or rate limit | [menusnap/agents/researcher.py](menusnap/agents/researcher.py) |
 | Multi-agent pipeline (KB matcher → recipe researcher → rough estimator, each with one job; Python does all nutrition math) | [menusnap/estimate.py](menusnap/estimate.py), [menusnap/agents/researcher.py](menusnap/agents/researcher.py), [menusnap/fallback.py](menusnap/fallback.py) |
 | Generator–critic loop (reflection, ≤ 2 revisions, deterministic veto) | [menusnap/generate.py](menusnap/generate.py), [menusnap/verify.py](menusnap/verify.py), [menusnap/pipeline.py](menusnap/pipeline.py) |
 | Evaluation (offline scenarios + retrieval metrics; live A/B/C ablation) | [eval/run_offline.py](eval/run_offline.py), [eval/run_live.py](eval/run_live.py), [eval/scenarios.json](eval/scenarios.json), [eval/checks.py](eval/checks.py), [eval/results/](eval/results/) |
@@ -55,7 +56,7 @@ Project 1's nutrition tools ([p1/](p1/), [menusnap/kb.py](menusnap/kb.py)); port
 
 ## Evaluation
 
-The live eval ran 27 scenarios with `gemini-3.5-flash-lite` on 2026-12-08
+The live eval ran 27 scenarios with `gemini-3.5-flash-lite` on 2026-12-09
 ([eval/results/live_results.md](eval/results/live_results.md)). **A** = generator only,
 **B** = optimizer + generator, **C** = B + critic (production).
 
